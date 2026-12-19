@@ -4,3 +4,6 @@ build/
 .env
 .env.*
 !.env.example
+
+# Development tools - not part of SAES application
+agentic-awesome-skills/

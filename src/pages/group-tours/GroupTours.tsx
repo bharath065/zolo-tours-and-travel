@@ -49,40 +49,47 @@ export const GroupTours: React.FC = () => {
 
     return [...list].sort((a, b) => {
       if (sortBy === 'price-asc') return a.priceInr - b.priceInr;
-      if (sortBy === 'seats') return (b.seatCapacity - b.seatsUsed) - (a.seatCapacity - a.seatsUsed);
+      if (sortBy === 'seats') return b.seatCapacity - b.seatsUsed - (a.seatCapacity - a.seatsUsed);
       return a.departureDate.localeCompare(b.departureDate);
     });
   }, [destFilter, monthFilter, durationFilter, sortBy]);
 
   return (
-    <div className="bg-obsidian pb-20 pt-28 text-ivory">
+    <div className="bg-paper pb-20 pt-24 text-ink sm:pt-28">
       <SEO title="Group Tours & Fixed Departures" path="/group-tours" />
 
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col justify-between gap-6 border-b border-ivory/10 pb-8 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-ink/12 pb-8 md:flex-row md:items-end">
           <div>
-            <p className="font-tech text-[11px] text-gold">HOSTED SMALL-GROUP DEPARTURES</p>
-            <h1 className="mt-2 font-display text-5xl font-bold uppercase tracking-tight text-ivory sm:text-6xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta-dark">
+              Hosted Departure Schedule
+            </p>
+            <h1 className="mt-2 font-serif text-4xl font-medium tracking-tight text-ink sm:text-6xl">
               Group Tours &amp; Fixed Departures
             </h1>
-            <p className="mt-3 max-w-2xl text-sm text-slate-mist">
-              Join scheduled departures curated for Indian travellers. Sample departure dates and seat counts shown below are future-relative demonstration data—not live inventory holds.
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone">
+              Compare scheduled departures by date, hub, duration, and remaining batch seats. Sample departure dates and seat counts shown below are future-relative demonstration data—not live inventory holds.
             </p>
           </div>
-          <Badge variant="amber">Sample Seat Availability (Demo)</Badge>
+          <Badge variant="amber" tone="light">
+            Sample Seat Availability · Demo
+          </Badge>
         </div>
 
-        {/* Filters */}
-        <div className="mt-8 grid grid-cols-1 gap-4 rounded-3xl border border-ivory/10 bg-cinema-card p-5 sm:grid-cols-4">
+        {/* Departure Filter Bar */}
+        <div className="mt-8 grid grid-cols-1 gap-4 rounded-lg border border-ink/14 bg-cream p-5 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label htmlFor="grp-dest" className="mb-1.5 block font-tech text-[10px] text-gold">
+            <label
+              htmlFor="grp-dest"
+              className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+            >
               Destination
             </label>
             <select
               id="grp-dest"
               value={destFilter}
               onChange={(e) => setDestFilter(e.target.value)}
-              className="w-full rounded-xl border border-ivory/15 bg-midnight px-3 py-2.5 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3 py-2.5 text-sm text-ink focus:border-terracotta-dark focus:outline-none"
             >
               {destinations.map((d) => (
                 <option key={d} value={d}>
@@ -93,14 +100,17 @@ export const GroupTours: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="grp-month" className="mb-1.5 block font-tech text-[10px] text-gold">
+            <label
+              htmlFor="grp-month"
+              className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+            >
               Departure Month
             </label>
             <select
               id="grp-month"
               value={monthFilter}
               onChange={(e) => setMonthFilter(e.target.value)}
-              className="w-full rounded-xl border border-ivory/15 bg-midnight px-3 py-2.5 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3 py-2.5 text-sm text-ink focus:border-terracotta-dark focus:outline-none"
             >
               {months.map((m) => (
                 <option key={m} value={m}>
@@ -111,14 +121,17 @@ export const GroupTours: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="grp-dur" className="mb-1.5 block font-tech text-[10px] text-gold">
+            <label
+              htmlFor="grp-dur"
+              className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+            >
               Duration
             </label>
             <select
               id="grp-dur"
               value={durationFilter}
               onChange={(e) => setDurationFilter(e.target.value)}
-              className="w-full rounded-xl border border-ivory/15 bg-midnight px-3 py-2.5 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3 py-2.5 text-sm text-ink focus:border-terracotta-dark focus:outline-none"
             >
               <option value="all">All Durations</option>
               <option value="short">Up to 6 Days</option>
@@ -127,14 +140,17 @@ export const GroupTours: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="grp-sort" className="mb-1.5 block font-tech text-[10px] text-gold">
+            <label
+              htmlFor="grp-sort"
+              className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+            >
               Sort By
             </label>
             <select
               id="grp-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as 'date' | 'price-asc' | 'seats')}
-              className="w-full rounded-xl border border-ivory/15 bg-midnight px-3 py-2.5 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3 py-2.5 text-sm text-ink focus:border-terracotta-dark focus:outline-none"
             >
               <option value="date">Earliest Departure</option>
               <option value="price-asc">Price: Low to High</option>
@@ -143,11 +159,11 @@ export const GroupTours: React.FC = () => {
           </div>
         </div>
 
-        {/* Cards */}
+        {/* Departure Schedule Ledger */}
         {filtered.length === 0 ? (
           <div className="mt-10">
             <EmptyState
-              icon={<Users className="h-7 w-7" />}
+              icon={<Users className="h-6 w-6" />}
               title="No matching departures"
               description="Reset your destination or month filter to view all sample group departure batches."
               actionLabel="Reset Filters"
@@ -159,99 +175,107 @@ export const GroupTours: React.FC = () => {
             />
           </div>
         ) : (
-          <div className="mt-8 space-y-6">
+          <div className="mt-8 space-y-5">
             {filtered.map((tour) => {
               const remaining = tour.seatCapacity - tour.seatsUsed;
               const pctUsed = Math.round((tour.seatsUsed / tour.seatCapacity) * 100);
               const isExpanded = expandedId === tour.id;
 
               return (
-                <div
+                <article
                   key={tour.id}
-                  className="overflow-hidden rounded-3xl border border-ivory/12 bg-cinema-card shadow-cinema"
+                  className="overflow-hidden rounded-lg border border-ink/14 bg-cream"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12">
-                    <div className="relative min-h-[220px] lg:col-span-4">
+                    <div className="relative min-h-[200px] lg:col-span-3">
                       <SafeImage
                         src={tour.image}
                         alt={tour.title}
                         className="h-full w-full object-cover"
                       />
-                      <div className="absolute left-4 top-4">
-                        <Badge variant={remaining <= 5 ? 'amber' : 'emerald'}>
-                          {remaining} seats left (Demo)
+                      <div className="absolute left-3 top-3">
+                        <Badge
+                          variant={remaining <= 5 ? 'amber' : 'emerald'}
+                          tone="light"
+                          className="bg-cream/92 backdrop-blur-sm"
+                        >
+                          {remaining} left (Demo)
                         </Badge>
                       </div>
                     </div>
 
-                    <div className="flex flex-col justify-between p-6 lg:col-span-8">
-                      <div>
-                        <div className="flex flex-wrap items-start justify-between gap-4">
-                          <div>
-                            <p className="flex items-center gap-1.5 font-tech text-[10px] text-gold">
-                              <MapPin className="h-3 w-3" /> {tour.destination} • Departs from{' '}
-                              {tour.departureCity}
-                            </p>
-                            <h2 className="mt-1 font-display text-3xl uppercase text-ivory">
-                              {tour.title}
-                            </h2>
-                          </div>
-
-                          <div className="text-right">
-                            <span className="block font-tech text-[9px] text-muted-grey">
-                              Sample Fare
-                            </span>
-                            <PriceDisplay
-                              amountInr={tour.priceInr}
-                              suffix="/ person"
-                              className="font-display text-3xl font-bold text-gold"
-                            />
-                          </div>
+                    <div className="flex flex-col justify-between p-6 lg:col-span-9">
+                      <div className="flex flex-wrap items-start justify-between gap-4">
+                        <div>
+                          <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-stone">
+                            <MapPin className="h-3 w-3 text-terracotta-dark" aria-hidden="true" />
+                            {tour.destination} · Hub: {tour.departureCity}
+                          </p>
+                          <h2 className="mt-1 font-serif text-2xl font-medium text-ink sm:text-3xl">
+                            {tour.title}
+                          </h2>
                         </div>
 
-                        <div className="mt-4 flex flex-wrap gap-5 text-xs text-slate-mist">
-                          <span className="inline-flex items-center gap-1.5">
-                            <Calendar className="h-4 w-4 text-gold" />
-                            Departure: <strong className="text-ivory">{formatReadableDate(tour.departureDate)}</strong>
+                        <div className="text-left sm:text-right">
+                          <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
+                            Sample Fare
                           </span>
-                          <span>
-                            Duration: <strong className="text-ivory">{tour.nights} Nights / {tour.days} Days</strong>
+                          <PriceDisplay
+                            amountInr={tour.priceInr}
+                            suffix="/ person"
+                            className="font-mono text-2xl font-semibold text-ink"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="mt-4 grid grid-cols-1 gap-4 border-y border-ink/10 py-4 text-xs sm:grid-cols-3">
+                        <div>
+                          <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
+                            Departure Date
                           </span>
-                          <span>
-                            Batch Capacity: <strong className="text-ivory">{tour.seatsUsed}/{tour.seatCapacity}</strong>
+                          <span className="mt-1 inline-flex items-center gap-1.5 font-medium text-ink tabular-nums">
+                            <Calendar className="h-3.5 w-3.5 text-brass-dark" aria-hidden="true" />
+                            {formatReadableDate(tour.departureDate)}
                           </span>
                         </div>
-
-                        {/* Seat Availability Progress Bar */}
-                        <div className="mt-4">
-                          <div className="mb-1 flex justify-between text-[11px] text-muted-grey">
-                            <span>Demo Batch Fill ({pctUsed}%)</span>
-                            <span className="text-gold">{remaining} Seats Remaining</span>
+                        <div>
+                          <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
+                            Duration
+                          </span>
+                          <span className="mt-1 block font-mono font-medium text-ink tabular-nums">
+                            {tour.nights} Nights / {tour.days} Days
+                          </span>
+                        </div>
+                        <div>
+                          <div className="mb-1 flex justify-between font-mono text-[10px] text-stone tabular-nums">
+                            <span>Seats filled ({tour.seatsUsed}/{tour.seatCapacity})</span>
+                            <span className="font-medium text-terracotta-dark">{pctUsed}%</span>
                           </div>
-                          <div className="h-2 w-full overflow-hidden rounded-full bg-midnight">
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-paper">
                             <div
-                              className="h-full rounded-full bg-gradient-to-r from-gold-deep via-gold to-amber-300"
+                              className="h-full rounded-full bg-forest"
                               style={{ width: `${pctUsed}%` }}
                             />
                           </div>
                         </div>
                       </div>
 
-                      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-ivory/10 pt-4">
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                         <button
                           type="button"
+                          aria-expanded={isExpanded}
                           onClick={() => setExpandedId(isExpanded ? null : tour.id)}
-                          className="inline-flex items-center gap-1.5 text-xs font-medium text-gold hover:underline"
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-ink hover:text-terracotta-dark"
                         >
-                          <span>{isExpanded ? 'Hide Highlights' : 'Expand Highlights'}</span>
+                          <span>{isExpanded ? 'Hide Highlights' : 'Trip Highlights'}</span>
                           <ChevronDown
                             className={`h-4 w-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
                           />
                         </button>
 
-                        <div className="flex flex-wrap gap-3">
+                        <div className="flex flex-wrap gap-2.5">
                           <Link to={`/packages/${tour.packageSlug}`}>
-                            <Button variant="outline" size="sm">
+                            <Button variant="outline" tone="light" size="sm">
                               Package Details
                             </Button>
                           </Link>
@@ -266,12 +290,14 @@ export const GroupTours: React.FC = () => {
                       </div>
 
                       {isExpanded && (
-                        <div className="mt-4 rounded-2xl border border-ivory/10 bg-midnight/75 p-4">
-                          <span className="font-tech text-[10px] text-gold">Included Batch Highlights</span>
-                          <ul className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3 text-xs text-slate-mist">
+                        <div className="mt-4 rounded-md border border-ink/10 bg-paper p-4">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-brass-dark">
+                            Included Batch Highlights
+                          </span>
+                          <ul className="mt-2.5 grid grid-cols-1 gap-2 text-xs text-ink/85 sm:grid-cols-3">
                             {tour.highlights.map((h) => (
                               <li key={h} className="flex items-center gap-2">
-                                <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+                                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta-dark" />
                                 {h}
                               </li>
                             ))}
@@ -280,7 +306,7 @@ export const GroupTours: React.FC = () => {
                       )}
                     </div>
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>

@@ -220,7 +220,7 @@ export const AdminPackages: React.FC = () => {
                   <td className="px-4 py-3.5 uppercase font-mono text-xs">{pkg.category}</td>
                   <td className="px-4 py-3.5 text-right font-mono">{formatInrExact(pkg.priceInr)}</td>
                   <td className="px-4 py-3.5 text-xs">
-                    <Star className="inline h-3.5 w-3.5 fill-gold text-gold mr-1" />
+                    <Star className="mr-1 inline h-3.5 w-3.5 fill-[#8F6D34] text-[#8F6D34]" />
                     {pkg.rating}
                   </td>
                   <td className="px-4 py-3.5 space-x-1">
@@ -228,7 +228,7 @@ export const AdminPackages: React.FC = () => {
                       type="button"
                       onClick={() => updatePackage(pkg.id, { featured: !pkg.featured })}
                     >
-                      <Badge variant={pkg.featured ? 'gold' : 'slate'}>
+                      <Badge variant={pkg.featured ? 'gold' : 'slate'} tone="light">
                         {pkg.featured ? 'Featured' : 'Standard'}
                       </Badge>
                     </button>
@@ -236,7 +236,7 @@ export const AdminPackages: React.FC = () => {
                       type="button"
                       onClick={() => updatePackage(pkg.id, { trending: !pkg.trending })}
                     >
-                      <Badge variant={pkg.trending ? 'emerald' : 'slate'}>
+                      <Badge variant={pkg.trending ? 'emerald' : 'slate'} tone="light">
                         {pkg.trending ? 'Trending' : 'Regular'}
                       </Badge>
                     </button>
@@ -285,7 +285,7 @@ export const AdminPackages: React.FC = () => {
             placeholder="Package Title *"
             value={form.title}
             onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
-            className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+            className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
           />
           <div className="grid grid-cols-2 gap-3">
             <input
@@ -293,21 +293,21 @@ export const AdminPackages: React.FC = () => {
               placeholder="Destination *"
               value={form.destination}
               onChange={(e) => setForm((f) => ({ ...f, destination: e.target.value }))}
-              className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
             />
             <input
               type="text"
               placeholder="Country *"
               value={form.country}
               onChange={(e) => setForm((f) => ({ ...f, country: e.target.value }))}
-              className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
             />
           </div>
           <div className="grid grid-cols-3 gap-3">
             <select
               value={form.category}
               onChange={(e) => setForm((f) => ({ ...f, category: e.target.value as PackageCategory }))}
-              className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-3 py-2.5 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3 py-2.5 text-sm text-ink"
             >
               {PACKAGE_CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -322,7 +322,7 @@ export const AdminPackages: React.FC = () => {
               placeholder="Days"
               value={form.durationDays}
               onChange={(e) => setForm((f) => ({ ...f, durationDays: Number(e.target.value) }))}
-              className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-3 py-2.5 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3 py-2.5 text-sm text-ink"
             />
             <input
               type="number"
@@ -331,7 +331,7 @@ export const AdminPackages: React.FC = () => {
               placeholder="Price INR"
               value={form.priceInr}
               onChange={(e) => setForm((f) => ({ ...f, priceInr: Number(e.target.value) }))}
-              className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-3 py-2.5 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3 py-2.5 text-sm text-ink"
             />
           </div>
           <textarea
@@ -339,7 +339,7 @@ export const AdminPackages: React.FC = () => {
             placeholder="Overview..."
             value={form.overview}
             onChange={(e) => setForm((f) => ({ ...f, overview: e.target.value }))}
-            className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+            className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
           />
           <Button type="submit">{editingId ? 'Save Package Changes' : 'Create Package'}</Button>
         </form>

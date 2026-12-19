@@ -91,7 +91,7 @@ export const B2BBookings: React.FC = () => {
         </div>
       </div>
 
-      <Tabs activeId={statusFilter} onChange={setStatusFilter} tabs={STATUS_FILTERS} />
+      <Tabs tone="light" activeId={statusFilter} onChange={setStatusFilter} tabs={STATUS_FILTERS} />
 
       <div className="overflow-hidden rounded-3xl border border-obsidian/10 bg-white shadow-sm">
         <div className="overflow-x-auto">

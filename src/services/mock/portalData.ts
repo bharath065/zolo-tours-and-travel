@@ -203,7 +203,7 @@ export const INITIAL_ADMIN_USERS: AdminUserRecord[] = [
   },
   {
     id: 'usr-4',
-    name: 'SAES Operations Lead',
+    name: 'Zolo Operations Lead',
     email: 'admin@saestravels.com',
     role: 'admin',
     bookingCount: 0,
@@ -393,7 +393,7 @@ export const INITIAL_WEBSITE_PAGES: WebsitePageRecord[] = [
   },
   {
     id: 'pg-2',
-    title: 'About SAES Tours & Travels',
+    title: 'About Zolo tours & travels',
     route: '/about',
     summary: 'Brand story, mission, vision, 6 service values, and illustrative milestone figures.',
     status: 'published',
@@ -424,7 +424,7 @@ export const SAMPLE_TESTIMONIALS = [
     destination: 'Kerala Backwaters',
     rating: 5,
     quote:
-      'SAES crafted an unhurried Munnar and Alleppey itinerary for our family. Every chauffeur transfer and houseboat meal felt thoughtfully arranged.',
+      'Zolo crafted an unhurried Munnar and Alleppey itinerary for our family. Every chauffeur transfer and houseboat meal felt thoughtfully arranged.',
     avatar:
       'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80',
   },

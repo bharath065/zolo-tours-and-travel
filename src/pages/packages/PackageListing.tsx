@@ -32,7 +32,6 @@ export const PackageListing: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const packages = useCatalogStore((s) => s.packages);
 
-  // Detect category or /trending from URL path
   const isTrendingRoute = pathname === '/trending';
   const pathCategory = pathname.startsWith('/packages/')
     ? (pathname.replace('/packages/', '') as PackageCategory)
@@ -53,7 +52,6 @@ export const PackageListing: React.FC = () => {
   const [sortBy, setSortBy] = useState<SortOption>('popularity');
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  // Sync route category when navigating between /packages/* links
   React.useEffect(() => {
     if (isTrendingRoute) {
       setTrendingOnly(true);
@@ -67,7 +65,6 @@ export const PackageListing: React.FC = () => {
     }
   }, [pathname, pathCategory, isTrendingRoute]);
 
-  // Apply URL budget range hint on initial load if set
   React.useEffect(() => {
     if (initialBudget === '0-15000') setMaxPrice(15000);
     else if (initialBudget === '15000-30000') setMaxPrice(30000);
@@ -99,7 +96,6 @@ export const PackageListing: React.FC = () => {
       if (sortBy === 'price-desc') return b.priceInr - a.priceInr;
       if (sortBy === 'rating-desc') return b.rating - a.rating;
       if (sortBy === 'duration-asc') return a.durationDays - b.durationDays;
-      // popularity: trending + reviewCount
       return (b.trending ? 1000 : 0) + b.reviewCount - ((a.trending ? 1000 : 0) + a.reviewCount);
     });
   }, [packages, categoryFilter, trendingOnly, maxPrice, minRating, maxDuration, destinationQuery, sortBy]);
@@ -129,12 +125,12 @@ export const PackageListing: React.FC = () => {
       : CATEGORIES.find((c) => c.id === categoryFilter)?.label || 'Holiday Packages';
 
   const FilterPanel = (
-    <div className="space-y-6 rounded-3xl border border-ivory/10 bg-cinema-card p-6">
-      <div className="flex items-center justify-between">
-        <h2 className="flex items-center gap-2 font-display text-xl uppercase text-ivory">
-          <Filter className="h-4 w-4 text-gold" /> Filters
+    <div className="space-y-6 rounded-lg border border-ink/14 bg-cream p-5">
+      <div className="flex items-center justify-between border-b border-ink/10 pb-3">
+        <h2 className="flex items-center gap-2 font-serif text-lg font-medium text-ink">
+          <Filter className="h-4 w-4 text-brass-dark" aria-hidden="true" /> Filters
           {activeFilterCount > 0 && (
-            <span className="rounded-full bg-gold px-2 py-0.5 font-mono text-[10px] text-obsidian">
+            <span className="rounded-sm bg-terracotta-dark px-1.5 py-0.5 font-mono text-[10px] text-cream tabular-nums">
               {activeFilterCount}
             </span>
           )}
@@ -143,41 +139,45 @@ export const PackageListing: React.FC = () => {
           <button
             type="button"
             onClick={clearAllFilters}
-            className="text-xs text-gold hover:underline"
+            className="text-xs font-medium text-terracotta-dark hover:underline"
           >
             Clear All
           </button>
         )}
       </div>
 
-      {/* Destination Search */}
       <div>
-        <label htmlFor="pkg-filter-dest" className="mb-1.5 block font-tech text-[10px] text-gold">
+        <label
+          htmlFor="pkg-filter-dest"
+          className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+        >
           Destination / Keyword
         </label>
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-grey" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-stone" />
           <input
             id="pkg-filter-dest"
             type="text"
             value={destinationQuery}
             onChange={(e) => setDestinationQuery(e.target.value)}
             placeholder="Kerala, Bali, Swiss..."
-            className="w-full rounded-xl border border-ivory/15 bg-midnight py-2.5 pl-9 pr-3 text-sm text-ivory focus:border-gold focus:outline-none"
+            className="w-full rounded-md border border-ink/16 bg-paper py-2 pl-9 pr-3 text-sm text-ink placeholder:text-stone/70 focus:border-terracotta-dark focus:outline-none"
           />
         </div>
       </div>
 
-      {/* Category */}
       <div>
-        <label htmlFor="pkg-filter-cat" className="mb-1.5 block font-tech text-[10px] text-gold">
+        <label
+          htmlFor="pkg-filter-cat"
+          className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+        >
           Category
         </label>
         <select
           id="pkg-filter-cat"
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value as 'all' | PackageCategory)}
-          className="w-full rounded-xl border border-ivory/15 bg-midnight px-3 py-2.5 text-sm text-ivory focus:border-gold focus:outline-none"
+          className="w-full rounded-md border border-ink/16 bg-paper px-3 py-2 text-sm text-ink focus:border-terracotta-dark focus:outline-none"
         >
           {CATEGORIES.map((c) => (
             <option key={c.id} value={c.id}>
@@ -187,11 +187,14 @@ export const PackageListing: React.FC = () => {
         </select>
       </div>
 
-      {/* Max Price */}
       <div>
         <div className="mb-1.5 flex items-center justify-between text-xs">
-          <span className="font-tech text-[10px] text-gold">Max Price</span>
-          <span className="font-mono text-ivory">{formatInrExact(maxPrice)}</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-stone">
+            Max Price
+          </span>
+          <span className="font-mono font-medium text-ink tabular-nums">
+            {formatInrExact(maxPrice)}
+          </span>
         </div>
         <input
           type="range"
@@ -201,15 +204,16 @@ export const PackageListing: React.FC = () => {
           value={maxPrice}
           onChange={(e) => setMaxPrice(Number(e.target.value))}
           aria-label="Maximum package price"
-          className="w-full accent-gold"
+          className="w-full accent-[#9E5A3E]"
         />
       </div>
 
-      {/* Duration */}
       <div>
         <div className="mb-1.5 flex items-center justify-between text-xs">
-          <span className="font-tech text-[10px] text-gold">Max Duration</span>
-          <span className="font-mono text-ivory">{maxDuration} Days</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-stone">
+            Max Duration
+          </span>
+          <span className="font-mono font-medium text-ink tabular-nums">{maxDuration} Days</span>
         </div>
         <input
           type="range"
@@ -219,20 +223,22 @@ export const PackageListing: React.FC = () => {
           value={maxDuration}
           onChange={(e) => setMaxDuration(Number(e.target.value))}
           aria-label="Maximum package duration in days"
-          className="w-full accent-gold"
+          className="w-full accent-[#9E5A3E]"
         />
       </div>
 
-      {/* Minimum Rating */}
       <div>
-        <label htmlFor="pkg-filter-rating" className="mb-1.5 block font-tech text-[10px] text-gold">
+        <label
+          htmlFor="pkg-filter-rating"
+          className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+        >
           Minimum Rating
         </label>
         <select
           id="pkg-filter-rating"
           value={minRating}
           onChange={(e) => setMinRating(Number(e.target.value))}
-          className="w-full rounded-xl border border-ivory/15 bg-midnight px-3 py-2.5 text-sm text-ivory focus:border-gold focus:outline-none"
+          className="w-full rounded-md border border-ink/16 bg-paper px-3 py-2 text-sm text-ink focus:border-terracotta-dark focus:outline-none"
         >
           <option value={0}>Any Rating</option>
           <option value={4.5}>4.5 ★ &amp; above</option>
@@ -241,13 +247,12 @@ export const PackageListing: React.FC = () => {
         </select>
       </div>
 
-      {/* Trending Toggle */}
-      <label className="flex cursor-pointer items-center gap-2.5 text-xs text-slate-mist">
+      <label className="flex cursor-pointer items-center gap-2.5 text-xs font-medium text-ink/85">
         <input
           type="checkbox"
           checked={trendingOnly}
           onChange={(e) => setTrendingOnly(e.target.checked)}
-          className="h-4 w-4 accent-gold"
+          className="h-4 w-4 accent-[#9E5A3E]"
         />
         <span>Trending packages only</span>
       </label>
@@ -255,20 +260,23 @@ export const PackageListing: React.FC = () => {
   );
 
   return (
-    <div className="bg-obsidian pb-20 pt-28 text-ivory">
+    <div className="bg-paper pb-20 pt-24 text-ink sm:pt-28">
       <SEO title={activeCategoryLabel} path={pathname} />
 
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         {/* Header */}
-        <div className="flex flex-col justify-between gap-6 border-b border-ivory/10 pb-8 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-ink/12 pb-8 md:flex-row md:items-end">
           <div>
-            <p className="font-tech text-[11px] text-gold">CURATED HOLIDAY CATALOGUE (DEMO)</p>
-            <h1 className="mt-2 font-display text-5xl font-bold uppercase tracking-tight text-ivory sm:text-6xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta-dark">
+              Curated Holiday Catalogue · Demo
+            </p>
+            <h1 className="mt-2 font-serif text-4xl font-medium tracking-tight text-ink sm:text-6xl">
               {activeCategoryLabel}
             </h1>
             {initialMonth && (
-              <p className="mt-2 text-xs text-gold">
-                Search preference preserved: Preferred month — <strong>{initialMonth}</strong>
+              <p className="mt-2 text-xs text-stone">
+                Search preference preserved: Preferred month —{' '}
+                <strong className="text-ink">{initialMonth}</strong>
               </p>
             )}
           </div>
@@ -277,9 +285,9 @@ export const PackageListing: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-ivory/20 bg-cinema-card px-4 py-2.5 text-xs font-medium text-ivory lg:hidden"
+              className="inline-flex items-center gap-2 rounded-md border border-ink/18 bg-cream px-4 py-2.5 text-xs font-medium text-ink lg:hidden"
             >
-              <SlidersHorizontal className="h-4 w-4 text-gold" />
+              <SlidersHorizontal className="h-4 w-4 text-brass-dark" />
               <span>Filters {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}</span>
             </button>
 
@@ -290,7 +298,7 @@ export const PackageListing: React.FC = () => {
               id="pkg-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="rounded-full border border-ivory/20 bg-cinema-card px-4 py-2.5 text-xs text-ivory focus:border-gold focus:outline-none"
+              className="rounded-md border border-ink/16 bg-cream px-3.5 py-2.5 text-xs font-medium text-ink focus:border-terracotta-dark focus:outline-none"
             >
               <option value="popularity">Sort: Popularity</option>
               <option value="price-asc">Price: Low to High</option>
@@ -301,7 +309,7 @@ export const PackageListing: React.FC = () => {
           </div>
         </div>
 
-        {/* Category Pills Strip */}
+        {/* Category Navigation Strip */}
         <div className="mt-6 flex gap-2 overflow-x-auto pb-2 no-scrollbar">
           {CATEGORIES.map((c) => {
             const target = c.id === 'all' ? '/packages' : `/packages/${c.id}`;
@@ -310,10 +318,10 @@ export const PackageListing: React.FC = () => {
               <Link
                 key={c.id}
                 to={target}
-                className={`shrink-0 rounded-full px-4 py-2 text-xs font-medium transition ${
+                className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
                   active
-                    ? 'bg-gold text-obsidian font-semibold'
-                    : 'border border-ivory/15 bg-cinema-card/70 text-slate-mist hover:border-gold/50 hover:text-ivory'
+                    ? 'bg-ink text-paper'
+                    : 'border border-ink/15 bg-cream text-stone hover:border-ink/35 hover:text-ink'
                 }`}
               >
                 {c.label}
@@ -325,12 +333,12 @@ export const PackageListing: React.FC = () => {
         {/* Active Filter Chips */}
         {activeFilterCount > 0 && (
           <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-muted-grey">Active:</span>
+            <span className="text-stone">Active:</span>
             {categoryFilter !== 'all' && (
               <button
                 type="button"
                 onClick={() => setCategoryFilter('all')}
-                className="inline-flex items-center gap-1 rounded-full bg-gold/15 px-3 py-1 text-gold"
+                className="inline-flex items-center gap-1 rounded-full bg-terracotta-soft px-3 py-1 font-medium text-[#7E432C]"
               >
                 {categoryFilter} <X className="h-3 w-3" />
               </button>
@@ -339,7 +347,7 @@ export const PackageListing: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setDestinationQuery('')}
-                className="inline-flex items-center gap-1 rounded-full bg-gold/15 px-3 py-1 text-gold"
+                className="inline-flex items-center gap-1 rounded-full bg-terracotta-soft px-3 py-1 font-medium text-[#7E432C]"
               >
                 “{destinationQuery}” <X className="h-3 w-3" />
               </button>
@@ -348,7 +356,7 @@ export const PackageListing: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setMaxPrice(220000)}
-                className="inline-flex items-center gap-1 rounded-full bg-gold/15 px-3 py-1 text-gold"
+                className="inline-flex items-center gap-1 rounded-full bg-terracotta-soft px-3 py-1 font-mono font-medium text-[#7E432C] tabular-nums"
               >
                 ≤ {formatInrExact(maxPrice)} <X className="h-3 w-3" />
               </button>
@@ -357,7 +365,7 @@ export const PackageListing: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setMinRating(0)}
-                className="inline-flex items-center gap-1 rounded-full bg-gold/15 px-3 py-1 text-gold"
+                className="inline-flex items-center gap-1 rounded-full bg-terracotta-soft px-3 py-1 font-medium text-[#7E432C]"
               >
                 {minRating}★+ <X className="h-3 w-3" />
               </button>
@@ -366,7 +374,7 @@ export const PackageListing: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setTrendingOnly(false)}
-                className="inline-flex items-center gap-1 rounded-full bg-gold/15 px-3 py-1 text-gold"
+                className="inline-flex items-center gap-1 rounded-full bg-terracotta-soft px-3 py-1 font-medium text-[#7E432C]"
               >
                 Trending <X className="h-3 w-3" />
               </button>
@@ -376,27 +384,35 @@ export const PackageListing: React.FC = () => {
 
         {/* Layout */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <aside className="hidden lg:block lg:col-span-3">{FilterPanel}</aside>
+          <aside className="hidden lg:col-span-3 lg:block">{FilterPanel}</aside>
 
           <div className="lg:col-span-9">
-            <p className="mb-4 text-xs text-muted-grey">
-              Showing <strong className="text-ivory">{filteredPackages.length}</strong> sample{' '}
-              {filteredPackages.length === 1 ? 'package' : 'packages'}
+            <p className="mb-4 text-xs text-stone">
+              Showing{' '}
+              <strong className="font-mono text-ink tabular-nums">{filteredPackages.length}</strong>{' '}
+              sample {filteredPackages.length === 1 ? 'package' : 'packages'}
             </p>
 
             {filteredPackages.length === 0 ? (
               <EmptyState
-                icon={<PackageOpen className="h-7 w-7" />}
+                icon={<PackageOpen className="h-6 w-6" />}
                 title="No packages match these filters"
                 description="Adjust your price range, duration, or destination keyword to explore more journeys."
                 actionLabel="Clear All Filters"
                 onAction={clearAllFilters}
               />
             ) : (
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-                {filteredPackages.map((pkg) => (
-                  <PackageCard key={pkg.id} pkg={pkg} />
-                ))}
+              <div className="space-y-6">
+                {filteredPackages.length >= 4 && (
+                  <PackageCard pkg={filteredPackages[0]} variant="feature" />
+                )}
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+                  {(filteredPackages.length >= 4 ? filteredPackages.slice(1) : filteredPackages).map(
+                    (pkg) => (
+                      <PackageCard key={pkg.id} pkg={pkg} />
+                    ),
+                  )}
+                </div>
               </div>
             )}
           </div>
@@ -405,16 +421,21 @@ export const PackageListing: React.FC = () => {
 
       {/* Mobile Filter Drawer */}
       {mobileFiltersOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end lg:hidden" role="dialog" aria-modal="true" aria-label="Package filters">
-          <div className="fixed inset-0 bg-black/75" onClick={() => setMobileFiltersOpen(false)} />
-          <div className="relative z-10 h-full w-80 max-w-[90vw] overflow-y-auto bg-midnight p-5">
+        <div
+          className="fixed inset-0 z-50 flex justify-end lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Package filters"
+        >
+          <div className="fixed inset-0 bg-ink/55" onClick={() => setMobileFiltersOpen(false)} />
+          <div className="relative z-10 h-full w-80 max-w-[90vw] overflow-y-auto bg-paper p-5">
             <div className="mb-4 flex items-center justify-between">
-              <span className="font-display text-lg uppercase text-ivory">Filter Packages</span>
+              <span className="font-serif text-lg font-medium text-ink">Filter Packages</span>
               <button
                 type="button"
                 aria-label="Close filters"
                 onClick={() => setMobileFiltersOpen(false)}
-                className="rounded-full p-2 text-muted-grey hover:text-ivory"
+                className="rounded-md p-2 text-stone hover:text-ink"
               >
                 <X className="h-5 w-5" />
               </button>

@@ -3,28 +3,41 @@ import type { BookingStatus } from '@/types';
 
 export interface BadgeProps {
   variant?: 'gold' | 'emerald' | 'amber' | 'rose' | 'slate' | 'ocean' | 'coral';
+  tone?: 'dark' | 'light';
   className?: string;
   children: React.ReactNode;
 }
 
-const BADGE_CLASSES: Record<NonNullable<BadgeProps['variant']>, string> = {
-  gold: 'bg-gold/15 text-gold border border-gold/35',
-  coral: 'bg-gold/15 text-gold border border-gold/35',
-  emerald: 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30',
-  amber: 'bg-amber-500/15 text-amber-300 border border-amber-400/30',
-  rose: 'bg-rose-500/15 text-rose-300 border border-rose-400/30',
-  slate: 'bg-ivory/10 text-slate-mist border border-ivory/15',
-  ocean: 'bg-deep-teal text-ivory border border-ivory/15',
+const DARK_BADGE_CLASSES: Record<NonNullable<BadgeProps['variant']>, string> = {
+  gold: 'bg-brass/20 text-[#DFCCA0] border border-brass/40',
+  coral: 'bg-terracotta/20 text-[#E7B198] border border-terracotta/40',
+  emerald: 'bg-[#214536]/80 text-[#BCE0CE] border border-[#4E8A70]/45',
+  amber: 'bg-[#4C3A1B]/80 text-[#ECD094] border border-[#A58A58]/45',
+  rose: 'bg-[#4B2323]/80 text-[#F1BEBE] border border-[#B05C5C]/45',
+  slate: 'bg-ivory/10 text-ivory/90 border border-ivory/18',
+  ocean: 'bg-teal/65 text-ivory border border-ivory/18',
+};
+
+const LIGHT_BADGE_CLASSES: Record<NonNullable<BadgeProps['variant']>, string> = {
+  gold: 'bg-[#EAE2CE] text-[#5F4B26] border border-[#A58A58]/40',
+  coral: 'bg-terracotta-soft text-[#7E432C] border border-terracotta/35',
+  emerald: 'bg-[#E1EDE6] text-[#1F4A36] border border-[#263E36]/20',
+  amber: 'bg-[#F2E9D5] text-[#6B4E1A] border border-[#A58A58]/35',
+  rose: 'bg-[#F3E1E0] text-[#7D2B2B] border border-[#9E4242]/30',
+  slate: 'bg-ink/5 text-ink/80 border border-ink/12',
+  ocean: 'bg-[#DFEAEB] text-[#224549] border border-teal/25',
 };
 
 export const Badge: React.FC<BadgeProps> = ({
   variant = 'gold',
+  tone = 'dark',
   className = '',
   children,
 }) => {
+  const styles = tone === 'light' ? LIGHT_BADGE_CLASSES[variant] : DARK_BADGE_CLASSES[variant];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-widest ${BADGE_CLASSES[variant]} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] tabular-nums ${styles} ${className}`}
     >
       {children}
     </span>
@@ -49,7 +62,14 @@ export const BOOKING_STATUS_META: Record<
   'recovery-required': { label: 'Recovery Required', variant: 'rose' },
 };
 
-export const BookingStatusBadge: React.FC<{ status: BookingStatus }> = ({ status }) => {
+export const BookingStatusBadge: React.FC<{ status: BookingStatus; tone?: 'dark' | 'light' }> = ({
+  status,
+  tone = 'light',
+}) => {
   const meta = BOOKING_STATUS_META[status] || { label: status, variant: 'slate' as const };
-  return <Badge variant={meta.variant}>{meta.label}</Badge>;
+  return (
+    <Badge variant={meta.variant} tone={tone}>
+      {meta.label}
+    </Badge>
+  );
 };

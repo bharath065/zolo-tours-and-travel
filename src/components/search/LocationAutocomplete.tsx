@@ -73,11 +73,14 @@ export const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
         }
       }}
     >
-      <label htmlFor={inputId} className="mb-1.5 block font-tech text-[10px] text-gold">
+      <label
+        htmlFor={inputId}
+        className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-stone"
+      >
         {label}
       </label>
       <div className="relative flex items-center">
-        <MapPin className="pointer-events-none absolute left-3.5 h-4 w-4 text-gold/80" aria-hidden="true" />
+        <MapPin className="pointer-events-none absolute left-3 h-4 w-4 text-brass-dark" aria-hidden="true" />
         <input
           id={inputId}
           type="text"
@@ -96,7 +99,7 @@ export const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           autoComplete="off"
-          className="w-full rounded-2xl border border-ivory/15 bg-midnight/90 py-3 pl-10 pr-9 text-sm text-ivory placeholder:text-muted-grey focus:border-gold focus:outline-none"
+          className="w-full rounded-md border border-ink/16 bg-paper/55 py-2.5 pl-9 pr-8 text-sm font-medium text-ink placeholder:font-normal placeholder:text-stone/75 focus:border-terracotta-dark focus:bg-cream focus:outline-none"
         />
         {value && (
           <button
@@ -106,7 +109,7 @@ export const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
               setOpen(true);
             }}
             aria-label={`Clear ${label}`}
-            className="absolute right-2.5 rounded-full p-1 text-muted-grey hover:bg-ivory/10 hover:text-ivory"
+            className="absolute right-2 rounded-sm p-1 text-stone transition-colors hover:bg-ink/8 hover:text-ink"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -117,7 +120,7 @@ export const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
         <ul
           id={listboxId}
           role="listbox"
-          className="absolute left-0 right-0 top-full z-40 mt-2 max-h-60 overflow-y-auto rounded-2xl border border-ivory/15 bg-midnight p-1.5 shadow-cinema backdrop-blur-xl"
+          className="absolute left-0 right-0 top-full z-40 mt-1.5 max-h-60 overflow-y-auto rounded-lg border border-ink/15 bg-cream p-1 shadow-editorial-lg"
         >
           {suggestions.map((loc, idx) => (
             <li
@@ -129,13 +132,13 @@ export const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
                 e.preventDefault();
                 selectSuggestion(loc);
               }}
-              className={`flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition ${
+              className={`flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors ${
                 idx === activeIndex
-                  ? 'bg-gold text-obsidian font-medium'
-                  : 'text-slate-mist hover:bg-ivory/10 hover:text-ivory'
+                  ? 'bg-ink text-paper font-medium'
+                  : 'text-ink/85 hover:bg-paper hover:text-ink'
               }`}
             >
-              <MapPin className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden="true" />
+              <MapPin className="h-3.5 w-3.5 shrink-0 opacity-65" aria-hidden="true" />
               <span>{loc}</span>
             </li>
           ))}

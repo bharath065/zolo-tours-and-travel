@@ -68,7 +68,7 @@ export const AdminSettings: React.FC = () => {
     if (ok) {
       toast.success('Restored local demo state from JSON backup.');
     } else {
-      toast.error('Invalid backup JSON format — missing expected SAES fields.');
+      toast.error('Invalid backup JSON format — missing expected Zolo backup fields.');
     }
   };
 
@@ -87,7 +87,7 @@ export const AdminSettings: React.FC = () => {
             Local UI configuration, mock security presentation, and JSON backup/restore.
           </p>
         </div>
-        <Badge variant="amber">UI-Only Configuration</Badge>
+        <Badge variant="amber" tone="light">UI-Only Configuration</Badge>
       </div>
 
       <form onSubmit={handleSave} className="space-y-6">
@@ -183,7 +183,7 @@ export const AdminSettings: React.FC = () => {
           <div className="rounded-3xl border border-obsidian/10 bg-white p-6 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-xl uppercase text-obsidian">SMTP Presentation</h2>
-              <Badge variant="slate">UI-Only</Badge>
+              <Badge variant="slate" tone="light">UI-Only</Badge>
             </div>
             <input
               type="text"
@@ -204,7 +204,7 @@ export const AdminSettings: React.FC = () => {
           <div className="rounded-3xl border border-obsidian/10 bg-white p-6 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-xl uppercase text-obsidian">Security Presentation</h2>
-              <Badge variant="amber">No Server Effect</Badge>
+              <Badge variant="amber" tone="light">No Server Effect</Badge>
             </div>
             <label className="flex items-center gap-2 text-xs">
               <input

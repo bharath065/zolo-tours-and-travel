@@ -33,7 +33,7 @@ export const B2BDashboard: React.FC = () => {
             Sample partner statistics and local demonstration records — not connected to live GDS settlement feeds.
           </p>
         </div>
-        <Badge variant="amber">Sample Data</Badge>
+        <Badge variant="amber" tone="light">Sample Data</Badge>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

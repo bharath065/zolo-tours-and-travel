@@ -47,13 +47,13 @@ export const BookingPage: React.FC = () => {
   const travelDate = searchParams.get('date') || addDaysIso(28);
   const returnDate = searchParams.get('returnDate') || undefined;
   const initialPax = Math.max(1, Math.min(6, Number(searchParams.get('travellers')) || 2));
-  const payAtProperty = Number(searchParams.get('payAtProperty')) || (serviceType === 'hotels' ? 750 : 0);
+  const payAtProperty =
+    Number(searchParams.get('payAtProperty')) || (serviceType === 'hotels' ? 750 : 0);
   const refundableDiff = Number(searchParams.get('refundableDiff')) || 1800;
 
   const [stage, setStage] = useState<1 | 2 | 3 | 4>(1);
   const [secondsLeft, setSecondsLeft] = useState(15 * 60);
 
-  // Stage 1: Travellers + Bus options
   const [travellers, setTravellers] = useState<TravellerDetail[]>(() =>
     Array.from({ length: initialPax }, (_, idx) => ({
       fullName: idx === 0 ? 'Aarav Sundaram' : '',
@@ -72,17 +72,16 @@ export const BookingPage: React.FC = () => {
   );
   const [boardingPoint, setBoardingPoint] = useState<string>(BOARDING_POINTS[0]);
 
-  // Stage 2: Hotel rate & flight fare rules
-  const [hotelRateType, setHotelRateType] = useState<'refundable' | 'non-refundable'>('non-refundable');
+  const [hotelRateType, setHotelRateType] = useState<'refundable' | 'non-refundable'>(
+    'non-refundable',
+  );
   const [fareRulesOpen, setFareRulesOpen] = useState(false);
 
-  // Stage 3: Payment & Add-ons
   const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'Card' | 'Netbanking'>('UPI');
   const [flexAddon, setFlexAddon] = useState(false);
   const [assistAddon, setAssistAddon] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
 
-  // Stage 4: Created Booking
   const [confirmedBooking, setConfirmedBooking] = useState<BookingRecord | null>(null);
 
   useEffect(() => {
@@ -104,7 +103,6 @@ export const BookingPage: React.FC = () => {
     toast.success('Demo quote timer restarted — illustrative pricing unchanged.');
   };
 
-  // Consistent price calculation
   const hotelUpgradeCost =
     serviceType === 'hotels' && hotelRateType === 'refundable' ? refundableDiff : 0;
   const effectiveUnitPrice = baseUnitPrice + hotelUpgradeCost;
@@ -186,7 +184,7 @@ export const BookingPage: React.FC = () => {
       hotelRateType: serviceType === 'hotels' ? hotelRateType : undefined,
     });
 
-    await new Promise((r) => setTimeout(r, 1400));
+    await new Promise((r) => setTimeout(r, 1200));
     const confirmed = confirmDemoPayment(pending.id) || pending;
     setConfirmedBooking(confirmed);
     setIsProcessing(false);
@@ -202,31 +200,34 @@ export const BookingPage: React.FC = () => {
   ];
 
   const inputCls =
-    'w-full rounded-xl border border-ivory/15 bg-midnight px-3.5 py-2.5 text-sm text-ivory focus:border-gold focus:outline-none';
+    'w-full rounded-md border border-ink/16 bg-paper/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-stone/70 focus:border-terracotta-dark focus:bg-cream focus:outline-none';
 
   return (
-    <div className="bg-obsidian pb-20 pt-28 text-ivory">
+    <div className="bg-paper pb-20 pt-24 text-ink sm:pt-28">
       <SEO title="Booking Journey (Demo)" path="/booking" />
 
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-        {/* Top Demo Disclosure + Quote Timer */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-gold/30 bg-gold/10 px-5 py-3 text-xs">
-          <div className="flex items-center gap-2 text-gold">
-            <AlertTriangle className="h-4 w-4 shrink-0" />
+        {/* Demo Disclosure + Quote Timer */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-brass/45 bg-[#F2E9D5] px-5 py-3 text-xs text-[#5F4B26]">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-[#8F6D34]" />
             <span>
-              <strong>Frontend Demo Booking Flow:</strong> No live airline/hotel/bus inventory is held and no real payment is processed.
+              <strong>Frontend Demo Booking Flow:</strong> No live airline, hotel, rail, or bus inventory is held and no real payment is processed.
             </span>
           </div>
           {stage < 4 && (
             <div className="flex items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 font-mono text-ivory">
-                <Clock className="h-3.5 w-3.5 text-gold" />
-                Demo Quote Timer: <strong className={secondsLeft === 0 ? 'text-rose-400' : 'text-gold'}>{formatTimer(secondsLeft)}</strong>
+              <span className="inline-flex items-center gap-1.5 font-mono text-ink tabular-nums">
+                <Clock className="h-3.5 w-3.5 text-[#8F6D34]" />
+                Quote timer:{' '}
+                <strong className={secondsLeft === 0 ? 'text-[#8F2D2D]' : 'text-ink'}>
+                  {formatTimer(secondsLeft)}
+                </strong>
               </span>
               <button
                 type="button"
                 onClick={handleRecheckQuote}
-                className="inline-flex items-center gap-1 rounded-full border border-gold/40 px-3 py-1 text-[11px] text-gold hover:bg-gold hover:text-obsidian transition"
+                className="inline-flex items-center gap-1 rounded-md border border-[#8F6D34]/40 bg-cream px-3 py-1 text-[11px] font-medium text-ink transition-colors hover:bg-paper"
               >
                 <RefreshCw className="h-3 w-3" /> Recheck Quote
               </button>
@@ -234,7 +235,7 @@ export const BookingPage: React.FC = () => {
           )}
         </div>
 
-        {/* 4-Stage Progress Indicator */}
+        {/* 4-Stage Progress Stepper */}
         <nav aria-label="Booking progress" className="mb-8">
           <ol className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {STEPS.map((s) => {
@@ -243,21 +244,21 @@ export const BookingPage: React.FC = () => {
               return (
                 <li
                   key={s.num}
-                  className={`flex items-center gap-3 rounded-2xl border px-4 py-3 text-xs transition ${
+                  className={`flex items-center gap-3 rounded-lg border px-4 py-3 text-xs transition-colors ${
                     active
-                      ? 'border-gold bg-gold/15 text-ivory'
+                      ? 'border-ink bg-ink text-paper'
                       : done
-                        ? 'border-emerald-400/35 bg-emerald-500/10 text-emerald-300'
-                        : 'border-ivory/10 bg-cinema-card/60 text-muted-grey'
+                        ? 'border-[#263E36]/30 bg-[#E6EFEA] text-[#1F4A36]'
+                        : 'border-ink/12 bg-cream text-stone'
                   }`}
                 >
                   <span
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold ${
+                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-semibold tabular-nums ${
                       active
-                        ? 'bg-gold text-obsidian'
+                        ? 'bg-terracotta text-cream'
                         : done
-                          ? 'bg-emerald-400 text-obsidian'
-                          : 'bg-midnight text-muted-grey'
+                          ? 'bg-[#1F4A36] text-cream'
+                          : 'bg-paper text-stone'
                     }`}
                   >
                     {done ? <Check className="h-3.5 w-3.5" /> : s.num}
@@ -270,32 +271,38 @@ export const BookingPage: React.FC = () => {
         </nav>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Main Stage Area */}
+          {/* Main Stage Area */}
           <div className="lg:col-span-8">
-            {/* STAGE 1 — TRAVELLER DETAILS */}
+            {/* STAGE 1 */}
             {stage === 1 && (
-              <div className="space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-ivory/10 bg-cinema-card p-6">
+              <div className="space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-ink/14 bg-cream p-6">
                   <div>
-                    <p className="font-tech text-[10px] text-gold">STAGE 1 OF 4</p>
-                    <h1 className="mt-1 font-display text-3xl uppercase text-ivory">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-terracotta-dark">
+                      Stage 1 of 4
+                    </p>
+                    <h1 className="mt-1 font-serif text-3xl font-medium text-ink">
                       Traveller Details
                     </h1>
                   </div>
                   <div className="flex items-center gap-2 text-xs">
-                    <span className="text-muted-grey">Passengers:</span>
+                    <span className="text-stone">Passengers:</span>
                     <button
                       type="button"
+                      aria-label="Decrease passengers"
                       onClick={() =>
                         travellers.length > 1 && setTravellers((prev) => prev.slice(0, -1))
                       }
-                      className="h-7 w-7 rounded-full border border-ivory/20 text-ivory hover:border-gold"
+                      className="h-8 w-8 rounded-md border border-ink/18 bg-paper font-medium text-ink hover:border-ink"
                     >
-                      -
+                      −
                     </button>
-                    <span className="w-5 text-center font-mono text-gold">{travellers.length}</span>
+                    <span className="w-6 text-center font-mono font-semibold text-ink tabular-nums">
+                      {travellers.length}
+                    </span>
                     <button
                       type="button"
+                      aria-label="Increase passengers"
                       onClick={() =>
                         travellers.length < 6 &&
                         setTravellers((prev) => [
@@ -303,7 +310,7 @@ export const BookingPage: React.FC = () => {
                           { fullName: '', age: 25, gender: 'Female', passportNumber: '' },
                         ])
                       }
-                      className="h-7 w-7 rounded-full border border-ivory/20 text-ivory hover:border-gold"
+                      className="h-8 w-8 rounded-md border border-ink/18 bg-paper font-medium text-ink hover:border-ink"
                     >
                       +
                     </button>
@@ -311,20 +318,20 @@ export const BookingPage: React.FC = () => {
                 </div>
 
                 {travellers.map((t, idx) => (
-                  <div
-                    key={idx}
-                    className="space-y-4 rounded-3xl border border-ivory/10 bg-cinema-card p-6"
-                  >
-                    <div className="flex items-center gap-2 border-b border-ivory/10 pb-3">
-                      <UserCheck className="h-4 w-4 text-gold" />
-                      <h2 className="font-display text-xl uppercase text-ivory">
+                  <div key={idx} className="space-y-4 rounded-lg border border-ink/14 bg-cream p-6">
+                    <div className="flex items-center gap-2 border-b border-ink/10 pb-3">
+                      <UserCheck className="h-4 w-4 text-brass-dark" aria-hidden="true" />
+                      <h2 className="font-serif text-lg font-medium text-ink">
                         Traveller {idx + 1} {idx === 0 ? '(Primary Contact)' : ''}
                       </h2>
                     </div>
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                      <div className="sm:col-span-1">
-                        <label htmlFor={`trv-name-${idx}`} className="mb-1 block text-xs text-slate-mist">
+                      <div>
+                        <label
+                          htmlFor={`trv-name-${idx}`}
+                          className="mb-1 block text-xs font-medium text-ink/85"
+                        >
                           Full Name *
                         </label>
                         <input
@@ -336,12 +343,15 @@ export const BookingPage: React.FC = () => {
                           className={inputCls}
                         />
                         {formErrors[`name-${idx}`] && (
-                          <p className="mt-1 text-xs text-rose-400">{formErrors[`name-${idx}`]}</p>
+                          <p className="mt-1 text-xs text-[#8F2D2D]">{formErrors[`name-${idx}`]}</p>
                         )}
                       </div>
 
                       <div>
-                        <label htmlFor={`trv-age-${idx}`} className="mb-1 block text-xs text-slate-mist">
+                        <label
+                          htmlFor={`trv-age-${idx}`}
+                          className="mb-1 block text-xs font-medium text-ink/85"
+                        >
                           Age *
                         </label>
                         <input
@@ -351,15 +361,18 @@ export const BookingPage: React.FC = () => {
                           max={120}
                           value={t.age}
                           onChange={(e) => updateTraveller(idx, { age: Number(e.target.value) })}
-                          className={inputCls}
+                          className={`${inputCls} tabular-nums`}
                         />
                         {formErrors[`age-${idx}`] && (
-                          <p className="mt-1 text-xs text-rose-400">{formErrors[`age-${idx}`]}</p>
+                          <p className="mt-1 text-xs text-[#8F2D2D]">{formErrors[`age-${idx}`]}</p>
                         )}
                       </div>
 
                       <div>
-                        <label htmlFor={`trv-gender-${idx}`} className="mb-1 block text-xs text-slate-mist">
+                        <label
+                          htmlFor={`trv-gender-${idx}`}
+                          className="mb-1 block text-xs font-medium text-ink/85"
+                        >
                           Gender *
                         </label>
                         <select
@@ -382,7 +395,10 @@ export const BookingPage: React.FC = () => {
                     {idx === 0 && (
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
-                          <label htmlFor="trv-email-0" className="mb-1 block text-xs text-slate-mist">
+                          <label
+                            htmlFor="trv-email-0"
+                            className="mb-1 block text-xs font-medium text-ink/85"
+                          >
                             Contact Email *
                           </label>
                           <input
@@ -394,12 +410,15 @@ export const BookingPage: React.FC = () => {
                             className={inputCls}
                           />
                           {formErrors['email-0'] && (
-                            <p className="mt-1 text-xs text-rose-400">{formErrors['email-0']}</p>
+                            <p className="mt-1 text-xs text-[#8F2D2D]">{formErrors['email-0']}</p>
                           )}
                         </div>
 
                         <div>
-                          <label htmlFor="trv-phone-0" className="mb-1 block text-xs text-slate-mist">
+                          <label
+                            htmlFor="trv-phone-0"
+                            className="mb-1 block text-xs font-medium text-ink/85"
+                          >
                             Mobile Phone *
                           </label>
                           <div className="flex gap-2">
@@ -407,7 +426,7 @@ export const BookingPage: React.FC = () => {
                               aria-label="Dial code"
                               value={t.dialCode || '+91'}
                               onChange={(e) => updateTraveller(0, { dialCode: e.target.value })}
-                              className="w-24 rounded-xl border border-ivory/15 bg-midnight px-2 py-2.5 text-sm text-ivory"
+                              className="w-24 rounded-md border border-ink/16 bg-paper/60 px-2 py-2.5 text-sm text-ink tabular-nums"
                             >
                               {DIAL_CODES.map((c) => (
                                 <option key={c} value={c}>
@@ -421,18 +440,21 @@ export const BookingPage: React.FC = () => {
                               value={t.phone || ''}
                               onChange={(e) => updateTraveller(0, { phone: e.target.value })}
                               placeholder="9840012345"
-                              className={inputCls}
+                              className={`${inputCls} tabular-nums`}
                             />
                           </div>
                           {formErrors['phone-0'] && (
-                            <p className="mt-1 text-xs text-rose-400">{formErrors['phone-0']}</p>
+                            <p className="mt-1 text-xs text-[#8F2D2D]">{formErrors['phone-0']}</p>
                           )}
                         </div>
                       </div>
                     )}
 
                     <div>
-                      <label htmlFor={`trv-pass-${idx}`} className="mb-1 block text-xs text-muted-grey">
+                      <label
+                        htmlFor={`trv-pass-${idx}`}
+                        className="mb-1 block text-xs text-stone"
+                      >
                         Passport Number (Optional — for International Trips)
                       </label>
                       <input
@@ -447,24 +469,26 @@ export const BookingPage: React.FC = () => {
                   </div>
                 ))}
 
-                {/* Bus-specific Seat Map & Boarding Point */}
+                {/* Bus Seat Map & Boarding Point */}
                 {serviceType === 'buses' && (
-                  <div className="rounded-3xl border border-gold/30 bg-cinema-card p-6">
+                  <div className="rounded-lg border border-terracotta/40 bg-cream p-6">
                     <div className="flex items-center gap-2">
-                      <Bus className="h-5 w-5 text-gold" />
-                      <h2 className="font-display text-2xl uppercase text-ivory">
+                      <Bus className="h-5 w-5 text-terracotta-dark" />
+                      <h2 className="font-serif text-xl font-medium text-ink">
                         Select Bus Seats &amp; Boarding Point
                       </h2>
                     </div>
-                    <p className="mt-1 text-xs text-muted-grey">
-                      Sample seat layout (A3 &amp; B4 marked unavailable). Selected seats persist into your demo booking record.
+                    <p className="mt-1 text-xs text-stone">
+                      Sample seat layout (A3 &amp; B4 marked unavailable). Selected seats persist into your local demo booking record.
                     </p>
 
                     <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
-                      <div className="rounded-2xl border border-ivory/10 bg-midnight p-4">
-                        <div className="mb-3 flex justify-between text-[11px] text-muted-grey">
+                      <div className="rounded-md border border-ink/12 bg-paper p-4">
+                        <div className="mb-3 flex justify-between text-[11px] text-stone">
                           <span>Available</span>
-                          <span className="text-gold">Selected: {selectedSeats.join(', ') || 'None'}</span>
+                          <span className="font-medium text-terracotta-dark">
+                            Selected: {selectedSeats.join(', ') || 'None'}
+                          </span>
                         </div>
                         <div className="space-y-2.5">
                           {BUS_ROWS.map((row, rIdx) => (
@@ -478,12 +502,12 @@ export const BookingPage: React.FC = () => {
                                     type="button"
                                     disabled={unavailable}
                                     onClick={() => toggleBusSeat(seat)}
-                                    className={`rounded-xl py-2.5 font-mono text-xs font-semibold transition ${
+                                    className={`rounded-md py-2.5 font-mono text-xs font-semibold transition-colors ${
                                       unavailable
-                                        ? 'cursor-not-allowed bg-ivory/5 text-muted-grey/40 line-through'
+                                        ? 'cursor-not-allowed border border-ink/10 bg-ink/5 text-stone/40 line-through'
                                         : selected
-                                          ? 'bg-gold text-obsidian shadow-gold-glow'
-                                          : 'border border-ivory/20 bg-cinema-card text-ivory hover:border-gold'
+                                          ? 'border border-terracotta-dark bg-terracotta-dark text-cream'
+                                          : 'border border-ink/18 bg-cream text-ink hover:border-terracotta-dark'
                                     }`}
                                   >
                                     {seat}
@@ -494,12 +518,15 @@ export const BookingPage: React.FC = () => {
                           ))}
                         </div>
                         {formErrors['bus-seat'] && (
-                          <p className="mt-2 text-xs text-rose-400">{formErrors['bus-seat']}</p>
+                          <p className="mt-2 text-xs text-[#8F2D2D]">{formErrors['bus-seat']}</p>
                         )}
                       </div>
 
                       <div>
-                        <label htmlFor="bus-boarding" className="mb-2 block font-tech text-[10px] text-gold">
+                        <label
+                          htmlFor="bus-boarding"
+                          className="mb-2 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+                        >
                           Boarding Point *
                         </label>
                         <select
@@ -532,31 +559,33 @@ export const BookingPage: React.FC = () => {
               </div>
             )}
 
-            {/* STAGE 2 — REVIEW */}
+            {/* STAGE 2 */}
             {stage === 2 && (
-              <div className="space-y-6">
-                <div className="flex items-center justify-between rounded-3xl border border-ivory/10 bg-cinema-card p-6">
+              <div className="space-y-5">
+                <div className="flex items-center justify-between rounded-lg border border-ink/14 bg-cream p-6">
                   <div>
-                    <p className="font-tech text-[10px] text-gold">STAGE 2 OF 4</p>
-                    <h1 className="mt-1 font-display text-3xl uppercase text-ivory">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-terracotta-dark">
+                      Stage 2 of 4
+                    </p>
+                    <h1 className="mt-1 font-serif text-3xl font-medium text-ink">
                       Review Your Demo Booking
                     </h1>
                   </div>
-                  <Button variant="outline" size="sm" onClick={() => setStage(1)}>
+                  <Button variant="outline" tone="light" size="sm" onClick={() => setStage(1)}>
                     Edit Details
                   </Button>
                 </div>
 
-                <div className="rounded-3xl border border-ivory/10 bg-cinema-card p-6 space-y-4">
-                  <h2 className="font-display text-xl uppercase text-gold">{itemName}</h2>
+                <div className="space-y-4 rounded-lg border border-ink/14 bg-cream p-6">
+                  <h2 className="font-serif text-2xl font-medium text-ink">{itemName}</h2>
                   <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
                     <div>
-                      <span className="text-muted-grey">Route / Location: </span>
-                      <strong className="text-ivory">{route}</strong>
+                      <span className="text-stone">Route / Location: </span>
+                      <strong className="text-ink">{route}</strong>
                     </div>
                     <div>
-                      <span className="text-muted-grey">Travel Date: </span>
-                      <strong className="text-ivory">
+                      <span className="text-stone">Travel Date: </span>
+                      <strong className="text-ink tabular-nums">
                         {formatReadableDate(travelDate)}
                         {returnDate ? ` → ${formatReadableDate(returnDate)}` : ''}
                       </strong>
@@ -564,23 +593,27 @@ export const BookingPage: React.FC = () => {
                     {serviceType === 'buses' && (
                       <>
                         <div>
-                          <span className="text-muted-grey">Selected Seats: </span>
-                          <strong className="text-gold">{selectedSeats.join(', ')}</strong>
+                          <span className="text-stone">Selected Seats: </span>
+                          <strong className="font-mono text-terracotta-dark">
+                            {selectedSeats.join(', ')}
+                          </strong>
                         </div>
                         <div>
-                          <span className="text-muted-grey">Boarding Point: </span>
-                          <strong className="text-ivory">{boardingPoint}</strong>
+                          <span className="text-stone">Boarding Point: </span>
+                          <strong className="text-ink">{boardingPoint}</strong>
                         </div>
                       </>
                     )}
                   </div>
 
-                  <div className="border-t border-ivory/10 pt-4">
-                    <h3 className="font-tech text-[10px] text-gold">Travellers ({travellers.length})</h3>
-                    <ul className="mt-2 space-y-1.5 text-sm text-slate-mist">
+                  <div className="border-t border-ink/10 pt-4">
+                    <h3 className="font-mono text-[10px] uppercase tracking-[0.12em] text-stone">
+                      Travellers ({travellers.length})
+                    </h3>
+                    <ul className="mt-2 space-y-1.5 text-sm text-ink/85">
                       {travellers.map((t, i) => (
                         <li key={i}>
-                          {i + 1}. <strong className="text-ivory">{t.fullName}</strong> ({t.gender}, Age{' '}
+                          {i + 1}. <strong className="text-ink">{t.fullName}</strong> ({t.gender}, Age{' '}
                           {t.age})
                         </li>
                       ))}
@@ -588,39 +621,38 @@ export const BookingPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Hotel Rate Policy Selection (updates price visibly) */}
                 {serviceType === 'hotels' && (
-                  <div className="rounded-3xl border border-ivory/10 bg-cinema-card p-6">
-                    <h3 className="font-display text-xl uppercase text-ivory">
+                  <div className="rounded-lg border border-ink/14 bg-cream p-6">
+                    <h3 className="font-serif text-xl font-medium text-ink">
                       Select Hotel Cancellation Policy
                     </h3>
                     <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <button
                         type="button"
                         onClick={() => setHotelRateType('non-refundable')}
-                        className={`rounded-2xl border p-4 text-left transition ${
+                        className={`rounded-md border p-4 text-left transition-colors ${
                           hotelRateType === 'non-refundable'
-                            ? 'border-gold bg-gold/15'
-                            : 'border-ivory/15 bg-midnight'
+                            ? 'border-ink bg-paper'
+                            : 'border-ink/14 bg-cream hover:border-ink/35'
                         }`}
                       >
-                        <div className="font-semibold text-ivory">Non-Refundable Saver Rate</div>
-                        <p className="mt-1 text-xs text-muted-grey">Base nightly tariff</p>
+                        <div className="font-semibold text-ink">Non-Refundable Saver Rate</div>
+                        <p className="mt-1 text-xs text-stone">Base nightly tariff</p>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => setHotelRateType('refundable')}
-                        className={`rounded-2xl border p-4 text-left transition ${
+                        className={`rounded-md border p-4 text-left transition-colors ${
                           hotelRateType === 'refundable'
-                            ? 'border-gold bg-gold/15'
-                            : 'border-ivory/15 bg-midnight'
+                            ? 'border-ink bg-paper'
+                            : 'border-ink/14 bg-cream hover:border-ink/35'
                         }`}
                       >
-                        <div className="font-semibold text-ivory">
+                        <div className="font-semibold text-ink">
                           Refundable Flexible Rate (+{formatInrExact(refundableDiff)})
                         </div>
-                        <p className="mt-1 text-xs text-muted-grey">
+                        <p className="mt-1 text-xs text-stone">
                           Free cancellation demo option until 48h prior
                         </p>
                       </button>
@@ -628,22 +660,23 @@ export const BookingPage: React.FC = () => {
                   </div>
                 )}
 
-                {/* Flight Fare Rules Collapsible */}
                 {serviceType === 'flights' && (
-                  <div className="overflow-hidden rounded-3xl border border-ivory/10 bg-cinema-card">
+                  <div className="overflow-hidden rounded-lg border border-ink/14 bg-cream">
                     <button
                       type="button"
                       aria-expanded={fareRulesOpen}
                       onClick={() => setFareRulesOpen((v) => !v)}
-                      className="flex w-full items-center justify-between px-6 py-4 text-left font-display text-lg uppercase text-ivory"
+                      className="flex w-full items-center justify-between px-6 py-4 text-left font-serif text-lg font-medium text-ink"
                     >
                       <span>Illustrative Flight Fare Rules</span>
                       <ChevronDown
-                        className={`h-4 w-4 transition-transform ${fareRulesOpen ? 'rotate-180 text-gold' : ''}`}
+                        className={`h-4 w-4 transition-transform ${
+                          fareRulesOpen ? 'rotate-180 text-terracotta-dark' : 'text-stone'
+                        }`}
                       />
                     </button>
                     {fareRulesOpen && (
-                      <div className="border-t border-ivory/10 px-6 py-4 text-xs leading-relaxed text-slate-mist space-y-1.5">
+                      <div className="space-y-1.5 border-t border-ink/10 px-6 py-4 text-xs leading-relaxed text-ink/80">
                         <p>• Baggage: 15–30 kg check-in + 7 kg cabin depending on sample carrier.</p>
                         <p>• Sample rebooking fee: ₹2,750 + fare difference (demonstration terms).</p>
                         <p>• Always confirm live airline tariff rules prior to external ticketing.</p>
@@ -653,7 +686,7 @@ export const BookingPage: React.FC = () => {
                 )}
 
                 <div className="flex justify-between">
-                  <Button variant="outline" onClick={() => setStage(1)}>
+                  <Button variant="outline" tone="light" onClick={() => setStage(1)}>
                     ← Back
                   </Button>
                   <Button size="lg" onClick={() => setStage(3)}>
@@ -663,59 +696,63 @@ export const BookingPage: React.FC = () => {
               </div>
             )}
 
-            {/* STAGE 3 — PAYMENT */}
+            {/* STAGE 3 */}
             {stage === 3 && (
-              <div className="space-y-6">
-                <div className="rounded-3xl border border-ivory/10 bg-cinema-card p-6">
-                  <p className="font-tech text-[10px] text-gold">STAGE 3 OF 4</p>
-                  <h1 className="mt-1 font-display text-3xl uppercase text-ivory">
+              <div className="space-y-5">
+                <div className="rounded-lg border border-ink/14 bg-cream p-6">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-terracotta-dark">
+                    Stage 3 of 4
+                  </p>
+                  <h1 className="mt-1 font-serif text-3xl font-medium text-ink">
                     Payment Demonstration
                   </h1>
-                  <p className="mt-2 text-xs text-muted-grey">
+                  <p className="mt-2 text-xs text-stone">
                     Simulated payment selector — no card, UPI, or bank transaction is executed.
                   </p>
                 </div>
 
-                {/* Add-ons */}
-                <div className="rounded-3xl border border-ivory/10 bg-cinema-card p-6 space-y-3">
-                  <h2 className="font-display text-xl uppercase text-ivory">Optional Add-Ons</h2>
+                <div className="space-y-3 rounded-lg border border-ink/14 bg-cream p-6">
+                  <h2 className="font-serif text-xl font-medium text-ink">Optional Add-Ons</h2>
 
-                  <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-ivory/15 bg-midnight p-4">
+                  <label className="flex cursor-pointer items-center justify-between rounded-md border border-ink/14 bg-paper/60 p-4">
                     <div className="flex items-center gap-3">
                       <input
                         type="checkbox"
                         checked={flexAddon}
                         onChange={(e) => setFlexAddon(e.target.checked)}
-                        className="h-4 w-4 accent-gold"
+                        className="h-4 w-4 accent-[#9E5A3E]"
                       />
                       <div>
-                        <div className="text-sm font-medium text-ivory">Flex / Change Protection</div>
-                        <div className="text-xs text-muted-grey">One-time date modification waiver (Demo)</div>
+                        <div className="text-sm font-medium text-ink">Flex / Change Protection</div>
+                        <div className="text-xs text-stone">
+                          One-time date modification waiver (Demo)
+                        </div>
                       </div>
                     </div>
-                    <span className="font-mono text-sm text-gold">+₹799</span>
+                    <span className="font-mono text-sm font-medium text-ink tabular-nums">+₹799</span>
                   </label>
 
-                  <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-ivory/15 bg-midnight p-4">
+                  <label className="flex cursor-pointer items-center justify-between rounded-md border border-ink/14 bg-paper/60 p-4">
                     <div className="flex items-center gap-3">
                       <input
                         type="checkbox"
                         checked={assistAddon}
                         onChange={(e) => setAssistAddon(e.target.checked)}
-                        className="h-4 w-4 accent-gold"
+                        className="h-4 w-4 accent-[#9E5A3E]"
                       />
                       <div>
-                        <div className="text-sm font-medium text-ivory">24×7 Travel Assistance</div>
-                        <div className="text-xs text-muted-grey">Priority itinerary support &amp; baggage delay aid (Demo)</div>
+                        <div className="text-sm font-medium text-ink">24×7 Travel Assistance</div>
+                        <div className="text-xs text-stone">
+                          Priority itinerary support &amp; baggage delay aid (Demo)
+                        </div>
                       </div>
                     </div>
-                    <span className="font-mono text-sm text-gold">+₹499</span>
+                    <span className="font-mono text-sm font-medium text-ink tabular-nums">+₹499</span>
                   </label>
                 </div>
 
-                {/* Payment Method */}
-                <div className="rounded-3xl border border-ivory/10 bg-cinema-card p-6">
-                  <h2 className="font-display text-xl uppercase text-ivory">
+                <div className="rounded-lg border border-ink/14 bg-cream p-6">
+                  <h2 className="font-serif text-xl font-medium text-ink">
                     Select Payment Method (Demo)
                   </h2>
                   <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -724,10 +761,10 @@ export const BookingPage: React.FC = () => {
                         key={m}
                         type="button"
                         onClick={() => setPaymentMethod(m)}
-                        className={`flex items-center justify-center gap-2 rounded-2xl border py-4 text-sm font-medium transition ${
+                        className={`flex items-center justify-center gap-2 rounded-md border py-3.5 text-sm font-medium transition-colors ${
                           paymentMethod === m
-                            ? 'border-gold bg-gold text-obsidian shadow-gold-glow'
-                            : 'border-ivory/15 bg-midnight text-ivory hover:border-gold/50'
+                            ? 'border-ink bg-ink text-paper'
+                            : 'border-ink/16 bg-paper text-ink hover:border-ink/45'
                         }`}
                       >
                         <CreditCard className="h-4 w-4" />
@@ -736,16 +773,17 @@ export const BookingPage: React.FC = () => {
                     ))}
                   </div>
 
-                  <div className="mt-5 flex items-center gap-2 rounded-2xl border border-ivory/10 bg-midnight/70 p-4 text-xs text-slate-mist">
-                    <Shield className="h-4 w-4 shrink-0 text-gold" />
+                  <div className="mt-5 flex items-start gap-2.5 rounded-md border border-ink/12 bg-paper p-4 text-xs text-stone">
+                    <Shield className="mt-0.5 h-4 w-4 shrink-0 text-brass-dark" />
                     <span>
-                      Demo UI Security Notice: Simulates a local payment step and saves your demonstration booking to browser storage (`saes-demo-bookings`).
+                      Demo UI Security Notice: Simulates a local payment step and saves your demonstration booking to browser storage (
+                      <code className="font-mono text-[11px] text-ink">saes-demo-bookings</code>).
                     </span>
                   </div>
                 </div>
 
-                <div className="flex justify-between">
-                  <Button variant="outline" onClick={() => setStage(2)}>
+                <div className="flex flex-wrap justify-between gap-3">
+                  <Button variant="outline" tone="light" onClick={() => setStage(2)}>
                     ← Back
                   </Button>
                   <Button
@@ -761,58 +799,61 @@ export const BookingPage: React.FC = () => {
               </div>
             )}
 
-            {/* STAGE 4 — CONFIRMATION */}
+            {/* STAGE 4 */}
             {stage === 4 && confirmedBooking && (
-              <div className="rounded-3xl border border-gold/40 bg-cinema-card p-8 shadow-cinema">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ivory/10 pb-6">
+              <div className="rounded-lg border border-ink/18 bg-cream p-7 sm:p-9">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/12 pb-6">
                   <div className="flex items-center gap-4">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
-                      <CheckCircle2 className="h-8 w-8" />
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#263E36]/25 bg-[#E6EFEA] text-[#1F4A36]">
+                      <CheckCircle2 className="h-6 w-6" />
                     </div>
                     <div>
-                      <p className="font-tech text-[10px] text-gold">FRONTEND DEMO CONFIRMATION</p>
-                      <h1 className="font-display text-3xl uppercase text-ivory">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-terracotta-dark">
+                        Frontend Demo Confirmation
+                      </p>
+                      <h1 className="font-serif text-3xl font-medium text-ink">
                         Demo Booking Recorded
                       </h1>
                     </div>
                   </div>
-                  <BookingStatusBadge status={confirmedBooking.status} />
+                  <BookingStatusBadge status={confirmedBooking.status} tone="light" />
                 </div>
 
-                <div className="mt-6 grid grid-cols-1 gap-4 rounded-2xl border border-ivory/10 bg-midnight p-5 text-sm sm:grid-cols-2">
+                <div className="mt-6 grid grid-cols-1 gap-4 rounded-md border border-ink/12 bg-paper p-5 text-sm sm:grid-cols-2">
                   <div>
-                    <span className="block text-xs text-muted-grey">Demo Reference</span>
-                    <span className="font-mono text-lg font-bold text-gold">
+                    <span className="block text-xs text-stone">Demo Reference</span>
+                    <span className="font-mono text-lg font-semibold text-ink tabular-nums">
                       {confirmedBooking.reference}
                     </span>
                   </div>
                   <div>
-                    <span className="block text-xs text-muted-grey">Payment Demonstration</span>
-                    <span className="font-semibold text-emerald-300">
+                    <span className="block text-xs text-stone">Payment Demonstration</span>
+                    <span className="font-semibold text-[#1F4A36]">
                       {confirmedBooking.paymentStatus} via {confirmedBooking.paymentMethod}
                     </span>
                   </div>
                   <div>
-                    <span className="block text-xs text-muted-grey">Item &amp; Route</span>
-                    <span className="text-ivory">{confirmedBooking.itemTitle}</span>
+                    <span className="block text-xs text-stone">Item &amp; Route</span>
+                    <span className="text-ink">{confirmedBooking.itemTitle}</span>
                   </div>
                   <div>
-                    <span className="block text-xs text-muted-grey">Travel Date &amp; Pax</span>
-                    <span className="text-ivory">
-                      {formatReadableDate(confirmedBooking.travelDate)} • {confirmedBooking.passengerCount} Traveller(s)
+                    <span className="block text-xs text-stone">Travel Date &amp; Pax</span>
+                    <span className="text-ink tabular-nums">
+                      {formatReadableDate(confirmedBooking.travelDate)} ·{' '}
+                      {confirmedBooking.passengerCount} Traveller(s)
                     </span>
                   </div>
                   {confirmedBooking.selectedSeats && confirmedBooking.selectedSeats.length > 0 && (
                     <div>
-                      <span className="block text-xs text-muted-grey">Bus Seats &amp; Boarding</span>
-                      <span className="text-gold">
+                      <span className="block text-xs text-stone">Bus Seats &amp; Boarding</span>
+                      <span className="font-mono font-medium text-terracotta-dark">
                         {confirmedBooking.selectedSeats.join(', ')} ({confirmedBooking.boardingPoint})
                       </span>
                     </div>
                   )}
                 </div>
 
-                <div className="mt-5 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4 text-xs text-amber-200">
+                <div className="mt-5 rounded-md border border-brass/45 bg-[#F2E9D5] p-4 text-xs text-[#5F4B26]">
                   Disclaimer: This is a local browser demonstration confirmation, NOT a supplier-issued PNR, hotel confirmation, or payment receipt.
                 </div>
 
@@ -834,6 +875,7 @@ export const BookingPage: React.FC = () => {
                   </Button>
                   <Button
                     variant="secondary"
+                    tone="light"
                     icon={<FileText className="h-4 w-4" />}
                     onClick={() => {
                       const file = downloadBookingDocument(confirmedBooking, 'invoice');
@@ -843,10 +885,13 @@ export const BookingPage: React.FC = () => {
                     Download Demo Invoice
                   </Button>
                   <Link to="/dashboard/bookings">
-                    <Button variant="outline">Go to My Bookings</Button>
+                    <Button variant="outline" tone="light">
+                      Go to My Bookings
+                    </Button>
                   </Link>
                   <Button
                     variant="ghost"
+                    tone="light"
                     icon={<Home className="h-4 w-4" />}
                     onClick={() => navigate('/')}
                   >
@@ -857,45 +902,53 @@ export const BookingPage: React.FC = () => {
             )}
           </div>
 
-          {/* Right Sticky Fare Breakdown Sidebar */}
+          {/* Right Sticky Fare Summary */}
           <aside className="lg:col-span-4">
-            <div className="sticky top-24 rounded-3xl border border-ivory/12 bg-cinema-card p-6 shadow-cinema">
-              <Badge variant="gold">{serviceType.toUpperCase()}</Badge>
-              <h2 className="mt-3 font-display text-2xl uppercase text-ivory">{itemName}</h2>
-              <p className="mt-1 text-xs text-muted-grey">{route}</p>
-              <p className="mt-1 text-xs text-gold">
-                {formatReadableDate(travelDate)} • {travellers.length} Traveller(s)
+            <div className="sticky top-24 rounded-lg border border-ink/14 bg-cream p-6">
+              <Badge variant="slate" tone="light">
+                {serviceType}
+              </Badge>
+              <h2 className="mt-3 font-serif text-2xl font-medium text-ink">{itemName}</h2>
+              <p className="mt-1 text-xs text-stone">{route}</p>
+              <p className="mt-1 text-xs font-medium text-terracotta-dark tabular-nums">
+                {formatReadableDate(travelDate)} · {travellers.length} Traveller(s)
               </p>
 
-              <dl className="mt-6 space-y-3 border-t border-ivory/10 pt-4 text-sm">
+              <dl className="mt-6 space-y-3 border-t border-ink/10 pt-4 text-sm">
                 <div className="flex justify-between">
-                  <dt className="text-muted-grey">
+                  <dt className="text-stone">
                     Base ({formatInrExact(effectiveUnitPrice)} × {travellers.length})
                   </dt>
-                  <dd className="font-mono text-ivory">{formatInrExact(passengerTotal)}</dd>
+                  <dd className="font-mono text-ink tabular-nums">
+                    {formatInrExact(passengerTotal)}
+                  </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-muted-grey">Service Fee (2%)</dt>
-                  <dd className="font-mono text-ivory">{formatInrExact(serviceFee)}</dd>
+                  <dt className="text-stone">Service Fee (2%)</dt>
+                  <dd className="font-mono text-ink tabular-nums">{formatInrExact(serviceFee)}</dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-muted-grey">Estimated Taxes (5%)</dt>
-                  <dd className="font-mono text-ivory">{formatInrExact(taxes)}</dd>
+                  <dt className="text-stone">Estimated Taxes (5%)</dt>
+                  <dd className="font-mono text-ink tabular-nums">{formatInrExact(taxes)}</dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-muted-grey">Add-ons</dt>
-                  <dd className="font-mono text-ivory">{formatInrExact(addonsCost)}</dd>
+                  <dt className="text-stone">Add-ons</dt>
+                  <dd className="font-mono text-ink tabular-nums">{formatInrExact(addonsCost)}</dd>
                 </div>
 
-                <div className="flex justify-between border-t border-ivory/15 pt-3 text-base font-bold">
-                  <dt className="text-ivory">Total Payable Now (Demo)</dt>
-                  <dd className="font-mono text-gold">{formatInrExact(totalPayableNow)}</dd>
+                <div className="flex justify-between border-t border-ink/15 pt-3 text-base font-semibold">
+                  <dt className="text-ink">Total Payable Now (Demo)</dt>
+                  <dd className="font-mono text-terracotta-dark tabular-nums">
+                    {formatInrExact(totalPayableNow)}
+                  </dd>
                 </div>
 
                 {payAtProperty > 0 && (
-                  <div className="flex justify-between rounded-xl bg-midnight p-3 text-xs">
-                    <dt className="text-muted-grey">Payable at Property (Excluded)</dt>
-                    <dd className="font-mono text-amber-300">{formatInrExact(payAtProperty)}</dd>
+                  <div className="flex justify-between rounded-md border border-brass/35 bg-[#F2E9D5] p-3 text-xs text-[#5F4B26]">
+                    <dt>Payable at Property (Excluded)</dt>
+                    <dd className="font-mono font-medium tabular-nums">
+                      {formatInrExact(payAtProperty)}
+                    </dd>
                   </div>
                 )}
               </dl>

@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import toast from 'react-hot-toast';
-import { Compass, UserPlus } from 'lucide-react';
+import { UserPlus } from 'lucide-react';
 import { useAuthStore } from '@/stores/auth';
 import { SEO } from '@/components/common/SEO';
 import { Badge } from '@/components/ui/Badge';
@@ -42,7 +42,7 @@ export const RegisterPage: React.FC = () => {
 
   const onSubmit = async (data: RegisterValues) => {
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 600));
+    await new Promise((r) => setTimeout(r, 500));
     registerDemo({
       firstName: data.firstName,
       lastName: data.lastName,
@@ -55,39 +55,54 @@ export const RegisterPage: React.FC = () => {
   };
 
   const inputCls =
-    'w-full rounded-2xl border border-ivory/15 bg-midnight px-4 py-2.5 text-sm text-ivory placeholder:text-muted-grey focus:border-gold focus:outline-none';
-  const errCls = 'mt-1 text-xs text-rose-400';
+    'w-full rounded-md border border-ink/16 bg-paper/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-stone/70 focus:border-terracotta-dark focus:bg-cream focus:outline-none';
+  const errCls = 'mt-1 text-xs text-[#8F2D2D]';
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-obsidian px-4 py-24 text-ivory">
+    <div className="flex min-h-[calc(100svh-68px)] items-center justify-center bg-paper px-4 pb-16 pt-28 text-ink">
       <SEO title="Customer Demo Registration" path="/auth/register" />
 
-      <div className="w-full max-w-lg rounded-3xl border border-ivory/12 bg-cinema-card p-7 shadow-cinema sm:p-9">
+      <div className="w-full max-w-lg rounded-lg border border-ink/14 bg-cream p-7 shadow-editorial sm:p-9">
         <div className="text-center">
-          <Link to="/" className="inline-flex items-center gap-2 text-gold">
-            <Compass className="h-6 w-6" />
-            <span className="font-display text-2xl font-bold tracking-widest text-ivory">SAES</span>
+          <Link to="/" className="inline-block leading-none">
+            <span className="block font-serif text-2xl font-medium tracking-[0.14em] text-ink">
+              ZOLO
+            </span>
+            <span className="mt-0.5 block text-[10px] tracking-[0.1em] text-stone">
+              tours &amp; travels
+            </span>
           </Link>
-          <div className="mt-3">
-            <Badge variant="amber">Demo Account Registration</Badge>
+          <div className="mt-4">
+            <Badge variant="amber" tone="light">
+              Demo Account Registration
+            </Badge>
           </div>
-          <h1 className="mt-3 font-display text-3xl uppercase text-ivory">Create Traveller Account</h1>
-          <p className="mt-1 text-xs text-muted-grey">
-            Stores your entered name, email, and mobile locally in `saes-user` for this demo session.
+          <h1 className="mt-3 font-serif text-3xl font-medium text-ink">
+            Create Traveller Account
+          </h1>
+          <p className="mt-1 text-xs text-stone">
+            Stores your entered name, email, and mobile locally in{' '}
+            <code className="font-mono text-ink">saes-user</code> for this demo session.
           </p>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="reg-fn" className="mb-1 block font-tech text-[10px] text-gold">
+              <label
+                htmlFor="reg-fn"
+                className="mb-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+              >
                 First Name *
               </label>
               <input id="reg-fn" type="text" className={inputCls} {...register('firstName')} />
               {errors.firstName && <p className={errCls}>{errors.firstName.message}</p>}
             </div>
             <div>
-              <label htmlFor="reg-ln" className="mb-1 block font-tech text-[10px] text-gold">
+              <label
+                htmlFor="reg-ln"
+                className="mb-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+              >
                 Last Name *
               </label>
               <input id="reg-ln" type="text" className={inputCls} {...register('lastName')} />
@@ -96,7 +111,10 @@ export const RegisterPage: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="reg-email" className="mb-1 block font-tech text-[10px] text-gold">
+            <label
+              htmlFor="reg-email"
+              className="mb-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+            >
               Email *
             </label>
             <input id="reg-email" type="email" className={inputCls} {...register('email')} />
@@ -104,41 +122,55 @@ export const RegisterPage: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="reg-mob" className="mb-1 block font-tech text-[10px] text-gold">
+            <label
+              htmlFor="reg-mob"
+              className="mb-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+            >
               Mobile Number *
             </label>
             <div className="flex gap-2">
-              <span className="flex items-center rounded-2xl border border-ivory/15 bg-midnight px-3 text-xs text-gold">
+              <span className="flex items-center rounded-md border border-ink/16 bg-paper px-3 font-mono text-xs text-ink">
                 +91
               </span>
-              <input id="reg-mob" type="tel" className={inputCls} {...register('mobile')} />
+              <input id="reg-mob" type="tel" className={`${inputCls} tabular-nums`} {...register('mobile')} />
             </div>
             {errors.mobile && <p className={errCls}>{errors.mobile.message}</p>}
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="reg-pw" className="mb-1 block font-tech text-[10px] text-gold">
+              <label
+                htmlFor="reg-pw"
+                className="mb-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+              >
                 Password *
               </label>
               <input id="reg-pw" type="password" className={inputCls} {...register('password')} />
               {errors.password && <p className={errCls}>{errors.password.message}</p>}
             </div>
             <div>
-              <label htmlFor="reg-cpw" className="mb-1 block font-tech text-[10px] text-gold">
+              <label
+                htmlFor="reg-cpw"
+                className="mb-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+              >
                 Confirm Password *
               </label>
-              <input id="reg-cpw" type="password" className={inputCls} {...register('confirmPassword')} />
+              <input
+                id="reg-cpw"
+                type="password"
+                className={inputCls}
+                {...register('confirmPassword')}
+              />
               {errors.confirmPassword && <p className={errCls}>{errors.confirmPassword.message}</p>}
             </div>
           </div>
 
           <div>
-            <label className="flex cursor-pointer items-start gap-2.5 text-xs text-slate-mist">
-              <input type="checkbox" className="mt-0.5 accent-gold" {...register('terms')} />
+            <label className="flex cursor-pointer items-start gap-2.5 text-xs text-stone">
+              <input type="checkbox" className="mt-0.5 accent-[#9E5A3E]" {...register('terms')} />
               <span>
                 I understand this is a frontend demo and accept the{' '}
-                <Link to="/terms" className="text-gold underline">
+                <Link to="/terms" className="font-medium text-terracotta-dark underline">
                   Terms template
                 </Link>
                 .
@@ -147,14 +179,20 @@ export const RegisterPage: React.FC = () => {
             {errors.terms && <p className={errCls}>{errors.terms.message}</p>}
           </div>
 
-          <Button type="submit" size="lg" loading={loading} className="w-full" icon={<UserPlus className="h-4 w-4" />}>
+          <Button
+            type="submit"
+            size="lg"
+            loading={loading}
+            className="w-full"
+            icon={<UserPlus className="h-4 w-4" />}
+          >
             Register Demo Account
           </Button>
         </form>
 
-        <p className="mt-5 text-center text-xs text-slate-mist">
+        <p className="mt-5 text-center text-xs text-stone">
           Already have a demo account?{' '}
-          <Link to="/auth/login" className="font-semibold text-gold hover:underline">
+          <Link to="/auth/login" className="font-semibold text-terracotta-dark hover:underline">
             Sign In
           </Link>
         </p>

@@ -124,7 +124,7 @@ export const AdminUsers: React.FC = () => {
                   <td className="px-5 py-3.5 uppercase font-mono text-xs">{u.role}</td>
                   <td className="px-5 py-3.5 font-mono">{u.bookingCount}</td>
                   <td className="px-5 py-3.5">
-                    <Badge variant={u.status === 'Active' ? 'emerald' : 'rose'}>{u.status}</Badge>
+                    <Badge variant={u.status === 'Active' ? 'emerald' : 'rose'} tone="light">{u.status}</Badge>
                   </td>
                   <td className="px-5 py-3.5 text-xs">{u.joinDate}</td>
                   <td className="px-5 py-3.5 text-right space-x-1">
@@ -176,19 +176,19 @@ export const AdminUsers: React.FC = () => {
             placeholder="Full Name *"
             value={newForm.name}
             onChange={(e) => setNewForm((f) => ({ ...f, name: e.target.value }))}
-            className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+            className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
           />
           <input
             type="email"
             placeholder="Email Address *"
             value={newForm.email}
             onChange={(e) => setNewForm((f) => ({ ...f, email: e.target.value }))}
-            className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+            className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
           />
           <select
             value={newForm.role}
             onChange={(e) => setNewForm((f) => ({ ...f, role: e.target.value as UserRole }))}
-            className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+            className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
           >
             <option value="customer">Customer</option>
             <option value="agent">Agent</option>
@@ -214,18 +214,18 @@ export const AdminUsers: React.FC = () => {
               type="text"
               value={editTarget.name}
               onChange={(e) => setEditTarget({ ...editTarget, name: e.target.value })}
-              className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
             />
             <input
               type="email"
               value={editTarget.email}
               onChange={(e) => setEditTarget({ ...editTarget, email: e.target.value })}
-              className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
             />
             <select
               value={editTarget.role}
               onChange={(e) => setEditTarget({ ...editTarget, role: e.target.value as UserRole })}
-              className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
             >
               <option value="customer">Customer</option>
               <option value="agent">Agent</option>
@@ -241,7 +241,7 @@ export const AdminUsers: React.FC = () => {
         {viewTarget && (
           <div className="space-y-2 text-sm">
             <p><strong>Email:</strong> {viewTarget.email}</p>
-            <p><strong>Role:</strong> <Shield className="inline h-3.5 w-3.5 text-gold" /> {viewTarget.role}</p>
+            <p><strong>Role:</strong> <Shield className="inline h-3.5 w-3.5 text-brass-dark" /> {viewTarget.role}</p>
             <p><strong>Status:</strong> {viewTarget.status}</p>
             <p><strong>Sample Bookings:</strong> {viewTarget.bookingCount}</p>
             <p><strong>Joined:</strong> {viewTarget.joinDate}</p>

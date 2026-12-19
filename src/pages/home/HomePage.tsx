@@ -1,10 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowRight,
+  ArrowUpRight,
   Award,
   Calendar,
   ChevronLeft,
@@ -20,7 +19,6 @@ import {
   Users,
 } from 'lucide-react';
 import { HeroSlideshow } from '@/components/atmosphere/HeroSlideshow';
-import { CloudOverlay } from '@/components/atmosphere/CloudOverlay';
 import { SearchConsole } from '@/components/search/SearchConsole';
 import { InteractiveGlobe } from '@/components/globe/InteractiveGlobe';
 import { PackageCard } from '@/components/packages/PackageCard';
@@ -36,17 +34,19 @@ import { SAMPLE_TESTIMONIALS } from '@/services/mock/portalData';
 import { useCatalogStore } from '@/stores/catalog';
 import { formatReadableDate } from '@/utils/storage';
 
-gsap.registerPlugin(ScrollTrigger);
-
 const PACKAGE_CATEGORIES = [
-  { label: 'Honeymoon', slug: 'honeymoon', desc: 'Private villas & romantic retreats', img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80' },
-  { label: 'Family', slug: 'family', desc: 'All-ages comfort & theme parks', img: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80' },
-  { label: 'Educational', slug: 'educational', desc: 'STEM & heritage study tours', img: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80' },
-  { label: 'Cruise', slug: 'cruise', desc: 'Ocean liners & coastal voyages', img: 'https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=800&q=80' },
-  { label: 'Spiritual', slug: 'spiritual', desc: 'Sacred circuits & mindful pace', img: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=800&q=80' },
-  { label: 'Luxury', slug: 'luxury', desc: '5-star palaces & overwater decks', img: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=800&q=80' },
-  { label: 'International', slug: 'international', desc: 'Europe, Asia, Oceania & Africa', img: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=800&q=80' },
-  { label: 'Corporate', slug: 'corporate', desc: 'MICE offsites & incentive galas', img: 'https://images.unsplash.com/photo-1508964942454-1a56651d54ac?auto=format&fit=crop&w=800&q=80' },
+  { label: 'Domestic', slug: 'domestic', desc: 'Across India' },
+  { label: 'International', slug: 'international', desc: 'Global circuits' },
+  { label: 'Honeymoon', slug: 'honeymoon', desc: 'Private villas & escapes' },
+  { label: 'Family', slug: 'family', desc: 'All-ages comfort' },
+  { label: 'Educational', slug: 'educational', desc: 'Study & heritage tours' },
+  { label: 'Cruise', slug: 'cruise', desc: 'Ocean & coastal voyages' },
+  { label: 'Spiritual', slug: 'spiritual', desc: 'Sacred circuits' },
+  { label: 'Luxury', slug: 'luxury', desc: 'Five-star stays' },
+  { label: 'Corporate', slug: 'corporate', desc: 'MICE & offsites' },
+  { label: 'Wedding', slug: 'wedding', desc: 'Destination celebrations' },
+  { label: 'Europe', slug: 'europe', desc: 'Alps, rail & capitals' },
+  { label: 'Customised', slug: 'customised', desc: 'Tailor-made routes' },
 ];
 
 const EXPERIENCE_THEMES = [
@@ -60,36 +60,36 @@ const EXPERIENCE_THEMES = [
   { title: 'Adventure Activities', to: '/packages/customised', image: 'https://images.unsplash.com/photo-1469521669194-babb45599def?auto=format&fit=crop&w=800&q=80', span: 'lg:col-span-4' },
 ];
 
-const WHY_SAES_CARDS = [
+const WHY_ZOLO_PILLARS = [
   {
-    icon: <Compass className="h-6 w-6" />,
+    icon: <Compass className="h-5 w-5" />,
     title: 'Personalised Travel Planning',
-    desc: 'Every route is paced around your family, honeymoon, or executive schedule—never cookie-cutter checklists.',
+    desc: 'Itineraries paced around your family, honeymoon, or team schedule rather than rigid group checklists.',
   },
   {
-    icon: <Sparkles className="h-6 w-6" />,
+    icon: <Sparkles className="h-5 w-5" />,
     title: 'Carefully Curated Packages',
-    desc: 'Handpicked boutique hotels, vetted local drivers, and balanced sightseeing designed for comfort.',
+    desc: 'Thoughtfully paired stays, local transfers, and sightseeing designed to leave room to breathe.',
   },
   {
-    icon: <Globe className="h-6 w-6" />,
+    icon: <Globe className="h-5 w-5" />,
     title: 'Domestic & International Tours',
-    desc: 'From Kerala backwaters and Ladakh passes to Swiss rail loops and Japanese autumn circuits.',
+    desc: 'From Kerala backwaters and Ladakh passes to Swiss rail loops, Singapore, and Japanese autumn routes.',
   },
   {
-    icon: <ShieldCheck className="h-6 w-6" />,
+    icon: <ShieldCheck className="h-5 w-5" />,
     title: 'Expert Travel Assistance',
-    desc: 'Guidance across visa documentation, forex planning, insurance options, and airport transfers.',
+    desc: 'Practical guidance across visa dossiers, illustrative forex planning, insurance options, and airport transfers.',
   },
   {
-    icon: <Headphones className="h-6 w-6" />,
+    icon: <Headphones className="h-5 w-5" />,
     title: 'Dedicated Customer Support',
-    desc: 'Responsive assistance from initial quote planning through your safe return home.',
+    desc: 'Clear communication from initial quote shaping through departure reminders and return.',
   },
   {
-    icon: <HeartHandshake className="h-6 w-6" />,
+    icon: <HeartHandshake className="h-5 w-5" />,
     title: 'Memorable Travel Experiences',
-    desc: 'Authentic cultural immersions, private sunset cruises, and dining moments you remember for decades.',
+    desc: 'Cultural immersions, coastal stays, and unhurried days structured around how you actually travel.',
   },
 ];
 
@@ -98,68 +98,45 @@ export const HomePage: React.FC = () => {
   const packages = useCatalogStore((s) => s.packages);
   const offers = useCatalogStore((s) => s.offers);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
-  const pageRef = useRef<HTMLDivElement>(null);
 
   const featuredDestinations = MOCK_DESTINATIONS.filter((d) => d.featured).slice(0, 6);
-  const trendingPackages = packages.filter((p) => p.trending).slice(0, 6);
+  const trendingPackages = packages.filter((p) => p.trending).slice(0, 5);
   const featuredGroup = MOCK_GROUP_DEPARTURES[0];
   const activeOffer = offers.find((o) => o.active) || offers[0];
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.gsap-parallax-img').forEach((el) => {
-        gsap.fromTo(
-          el,
-          { yPercent: -6 },
-          {
-            yPercent: 6,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
-            },
-          },
-        );
-      });
-    }, pageRef);
-    return () => ctx.revert();
-  }, []);
-
   const currentTestimonial = SAMPLE_TESTIMONIALS[testimonialIdx];
 
   return (
-    <div ref={pageRef} className="bg-obsidian text-ivory">
-      <SEO
-        title="SAES Tours & Travels — From India to Anywhere in the World"
-        path="/"
-      />
+    <div className="bg-paper text-ink">
+      <SEO title="Zolo tours & travels — Curated Journeys from India to the World" path="/" />
 
-      {/* 1 & 2 & 3. Full-Screen Cinematic Hero + 3D Destination Carousel */}
+      {/* 1. Full-Bleed Editorial Hero Slideshow */}
       <HeroSlideshow />
 
-      {/* 4. Multi-Service Travel Search Console */}
-      <section aria-label="Travel search" className="relative z-30 mx-auto -mt-10 max-w-[1380px] px-4 sm:px-6 lg:px-10">
+      {/* 2. Prominent Multi-Service Search Console */}
+      <section
+        aria-label="Travel search"
+        className="relative z-30 mx-auto -mt-10 max-w-[1380px] px-4 sm:px-6 lg:px-10"
+      >
         <SearchConsole />
       </section>
 
-      {/* 5. Featured Destinations Section — DISCOVER THE WORLD */}
-      <section className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-10">
+      {/* 3. Featured Destinations — Asymmetric Editorial Atlas */}
+      <section className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-10 lg:py-24">
         <AnimatedSection>
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="font-tech text-[11px] text-gold">CURATED ATLAS</p>
-              <h2 className="mt-2 font-display text-4xl font-bold uppercase tracking-tight text-ivory sm:text-6xl">
+          <div className="flex flex-col justify-between gap-6 border-b border-ink/12 pb-8 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta-dark">
+                01 · Curated Atlas
+              </p>
+              <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight text-ink sm:text-5xl">
                 {t('sections.discoverWorld')}
               </h2>
-              <p className="mt-3 max-w-xl text-sm text-slate-mist sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-stone sm:text-base">
                 {t('sections.discoverSubtitle')}
               </p>
             </div>
-            <Link to="/destinations">
-              <Button variant="outline" icon={<ArrowRight className="h-4 w-4" />} iconPosition="right">
+            <Link to="/destinations" className="shrink-0">
+              <Button variant="outline" tone="light" icon={<ArrowRight className="h-4 w-4" />} iconPosition="right">
                 Explore All Destinations
               </Button>
             </Link>
@@ -168,35 +145,46 @@ export const HomePage: React.FC = () => {
 
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-12">
           {featuredDestinations.map((dest, idx) => {
-            const isHeroTile = idx === 0 || idx === 3;
+            const isLead = idx === 0 || idx === 3;
             return (
               <Link
                 key={dest.id}
                 to={`/destinations/${dest.slug}`}
-                className={`group relative overflow-hidden rounded-3xl border border-ivory/10 bg-cinema-card shadow-cinema ${
-                  isHeroTile ? 'md:col-span-6 h-[340px] sm:h-[400px]' : 'md:col-span-3 h-[300px] sm:h-[400px]'
+                className={`group relative overflow-hidden rounded-lg border border-ink/12 bg-obsidian ${
+                  isLead
+                    ? 'h-[340px] md:col-span-6 lg:h-[420px]'
+                    : 'h-[300px] md:col-span-3 lg:h-[420px]'
                 }`}
               >
                 <SafeImage
                   src={dest.heroImage}
                   alt={`${dest.name}, ${dest.country}`}
-                  className="gsap-parallax-img h-[112%] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out-editorial group-hover:scale-[1.04]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent" />
-                <div className="absolute left-5 top-5 flex items-center gap-2">
-                  <Badge variant="gold">{dest.isDomestic ? 'India' : dest.continent}</Badge>
+                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/88 via-obsidian/22 to-transparent" />
+                <div className="absolute left-4 top-4">
+                  <Badge variant="slate" tone="dark" className="bg-obsidian/65 backdrop-blur-sm">
+                    {dest.isDomestic ? 'India' : dest.continent}
+                  </Badge>
                 </div>
-                <div className="absolute inset-x-0 bottom-0 p-6">
-                  <p className="font-tech text-[10px] text-gold">{dest.country}</p>
-                  <h3 className="mt-1 font-display text-3xl uppercase tracking-wide text-ivory group-hover:text-gold transition-colors">
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-brass-light">
+                    {dest.country}
+                  </p>
+                  <h3 className="mt-1 font-serif text-2xl font-medium tracking-tight text-ivory transition-colors group-hover:text-brass-light sm:text-3xl">
                     {dest.name}
                   </h3>
-                  <p className="mt-1.5 line-clamp-2 text-xs text-slate-mist">{dest.tagline}</p>
-                  <div className="mt-3 flex items-center justify-between text-[11px] text-muted-grey">
-                    <span className="inline-flex items-center gap-1">
-                      <Calendar className="h-3 w-3 text-gold" /> {dest.bestTime}
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ivory/80">
+                    {dest.tagline}
+                  </p>
+                  <div className="mt-3 flex items-center justify-between border-t border-ivory/15 pt-3 text-[11px] text-ivory/80">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Calendar className="h-3 w-3 text-brass-light" aria-hidden="true" />
+                      {dest.bestTime}
                     </span>
-                    <span className="text-gold">{dest.packageCount} Packages →</span>
+                    <span className="font-mono tabular-nums text-brass-light">
+                      {dest.packageCount} tours →
+                    </span>
                   </div>
                 </div>
               </Link>
@@ -205,17 +193,24 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. Interactive 3D World Globe — Signature Experience */}
-      <section className="relative overflow-hidden border-y border-ivory/10 bg-midnight py-20">
+      {/* 4. Signature Interactive Earth Globe Portal (Dark Forest Band) */}
+      <section className="border-y border-ivory/12 bg-obsidian py-20 text-ivory lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <AnimatedSection>
-            <div className="mb-10 max-w-2xl">
-              <p className="font-tech text-[11px] text-gold">3D SPATIAL JOURNEY EXPLORER</p>
-              <h2 className="mt-2 font-display text-4xl font-bold uppercase tracking-tight text-ivory sm:text-6xl">
-                {t('sections.worldYours')}
-              </h2>
-              <p className="mt-3 text-sm text-slate-mist sm:text-base">
-                {t('sections.worldSubtitle')}
+            <div className="mb-10 flex flex-col justify-between gap-4 border-b border-ivory/12 pb-6 md:flex-row md:items-end">
+              <div className="max-w-2xl">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brass-light">
+                  02 · Earth Route Explorer
+                </p>
+                <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight text-ivory sm:text-5xl">
+                  {t('sections.worldYours')}
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-slate-mist sm:text-base">
+                  {t('sections.worldSubtitle')}
+                </p>
+              </div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-grey">
+                Select any location to rotate Earth
               </p>
             </div>
           </AnimatedSection>
@@ -224,64 +219,76 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 7. Trending Packages */}
-      <section className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-10">
+      {/* 5. Trending Packages — Feature Split + Editorial Grid */}
+      <section className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-10 lg:py-24">
         <AnimatedSection>
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-4 border-b border-ink/12 pb-8 sm:flex-row sm:items-end">
             <div>
-              <p className="font-tech text-[11px] text-gold">MOST LOVED ITINERARIES</p>
-              <h2 className="mt-2 font-display text-4xl font-bold uppercase tracking-tight text-ivory sm:text-5xl">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta-dark">
+                03 · Sample Itineraries
+              </p>
+              <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight text-ink sm:text-5xl">
                 {t('sections.trendingPackages')}
               </h2>
             </div>
             <Link to="/trending">
-              <Button variant="outline" icon={<ArrowRight className="h-4 w-4" />} iconPosition="right">
+              <Button variant="outline" tone="light" icon={<ArrowRight className="h-4 w-4" />} iconPosition="right">
                 View All Trending
               </Button>
             </Link>
           </div>
         </AnimatedSection>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {trendingPackages.map((pkg) => (
-            <PackageCard key={pkg.id} pkg={pkg} />
-          ))}
-        </div>
+        {trendingPackages.length > 0 && (
+          <div className="mt-10 space-y-6">
+            <PackageCard pkg={trendingPackages[0]} variant="feature" />
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {trendingPackages.slice(1, 5).map((pkg) => (
+                <PackageCard key={pkg.id} pkg={pkg} />
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
-      {/* 8. Package Categories */}
-      <section className="border-y border-ivory/10 bg-ocean/50 py-16">
+      {/* 6. Package Categories Index (All 12 routes, crisp typographic index) */}
+      <section className="border-y border-ink/12 bg-cream py-16 lg:py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="font-tech text-[11px] text-gold">CURATED COLLECTIONS</p>
-              <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-ivory sm:text-5xl">
-                Explore By Travel Style
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta-dark">
+                04 · Browse by Collection
+              </p>
+              <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+                Twelve ways to travel
               </h2>
             </div>
-            <Link to="/packages" className="text-xs font-tech text-gold hover:underline">
-              Browse All 12 Categories →
+            <Link
+              to="/packages"
+              className="text-xs font-mono uppercase tracking-[0.12em] text-terracotta-dark hover:underline"
+            >
+              View full catalogue →
             </Link>
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-8">
-            {PACKAGE_CATEGORIES.map((cat) => (
+          <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-ink/12 bg-ink/12 sm:grid-cols-3 lg:grid-cols-6">
+            {PACKAGE_CATEGORIES.map((cat, idx) => (
               <Link
                 key={cat.slug}
                 to={`/packages/${cat.slug}`}
-                className="group relative flex h-44 flex-col justify-end overflow-hidden rounded-2xl border border-ivory/10 bg-cinema-card p-4 transition-all duration-300 hover:-translate-y-1 hover:border-gold/60"
+                className="group flex flex-col justify-between bg-cream p-5 transition-colors hover:bg-paper"
               >
-                <SafeImage
-                  src={cat.img}
-                  alt={cat.label}
-                  className="absolute inset-0 h-full w-full object-cover opacity-55 transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent" />
-                <div className="relative z-10">
-                  <span className="font-display text-lg uppercase tracking-wide text-ivory group-hover:text-gold">
-                    {cat.label}
+                <div className="flex items-start justify-between">
+                  <span className="font-mono text-[10px] text-stone tabular-nums">
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <p className="mt-0.5 text-[11px] text-slate-mist line-clamp-2">{cat.desc}</p>
+                  <ArrowUpRight className="h-4 w-4 text-stone/60 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-terracotta-dark" />
+                </div>
+                <div className="mt-6">
+                  <h3 className="font-serif text-lg font-medium text-ink transition-colors group-hover:text-terracotta-dark">
+                    {cat.label}
+                  </h3>
+                  <p className="mt-1 text-xs text-stone">{cat.desc}</p>
                 </div>
               </Link>
             ))}
@@ -289,167 +296,172 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 9. Group Tour Promotion */}
-      <section className="relative overflow-hidden py-20">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-          <div className="relative overflow-hidden rounded-3xl border border-gold/25 bg-cinema-card shadow-cinema">
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              <div className="relative min-h-[300px] lg:col-span-6">
-                <SafeImage
-                  src={featuredGroup.image}
-                  alt={featuredGroup.title}
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-obsidian/30 to-cinema-card hidden lg:block" />
-                <CloudOverlay intensity="light" />
-              </div>
+      {/* 7. Group Tour Feature */}
+      <section className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-10">
+        <div className="overflow-hidden rounded-lg border border-ink/14 bg-cream">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div className="relative min-h-[280px] lg:col-span-6">
+              <SafeImage
+                src={featuredGroup.image}
+                alt={featuredGroup.title}
+                className="h-full w-full object-cover"
+              />
+            </div>
 
-              <div className="relative z-10 flex flex-col justify-center p-8 sm:p-12 lg:col-span-6">
-                <Badge variant="gold" className="w-fit">
-                  Fixed Departure Group Tour (Demo)
-                </Badge>
-                <h2 className="mt-4 font-display text-4xl font-bold uppercase leading-tight text-ivory sm:text-5xl">
-                  {featuredGroup.title}
-                </h2>
-                <p className="mt-3 text-sm text-slate-mist">
-                  Travel with like-minded Indian explorers on hosted small-group departures with seamless logistics, curated hotels, and guaranteed batch companionship.
-                </p>
+            <div className="flex flex-col justify-center p-7 sm:p-11 lg:col-span-6">
+              <Badge variant="gold" tone="light" className="w-fit">
+                Fixed Departure · Sample Schedule
+              </Badge>
+              <h2 className="mt-4 font-serif text-3xl font-medium leading-tight tracking-tight text-ink sm:text-4xl">
+                {featuredGroup.title}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-stone">
+                Hosted small-group departures designed for travellers who prefer shared logistics, pre-arranged stays, and a fixed calendar.
+              </p>
 
-                <div className="mt-6 grid grid-cols-2 gap-4 rounded-2xl border border-ivory/10 bg-midnight/70 p-4 text-xs sm:grid-cols-3">
-                  <div>
-                    <span className="block font-tech text-[9px] text-muted-grey">Next Demo Date</span>
-                    <span className="mt-1 block font-semibold text-ivory">
-                      {formatReadableDate(featuredGroup.departureDate)}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="block font-tech text-[9px] text-muted-grey">Departure Hub</span>
-                    <span className="mt-1 block font-semibold text-ivory">
-                      {featuredGroup.departureCity}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="block font-tech text-[9px] text-muted-grey">Duration</span>
-                    <span className="mt-1 block font-semibold text-gold">
-                      {featuredGroup.nights}N / {featuredGroup.days}D
-                    </span>
-                  </div>
+              <dl className="mt-6 grid grid-cols-2 gap-4 border-y border-ink/12 py-4 text-xs sm:grid-cols-3">
+                <div>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
+                    Demo Departure
+                  </dt>
+                  <dd className="mt-1 font-medium text-ink tabular-nums">
+                    {formatReadableDate(featuredGroup.departureDate)}
+                  </dd>
                 </div>
-
-                <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <span className="block font-tech text-[9px] text-muted-grey">Indicative Group Fare</span>
-                    <PriceDisplay
-                      amountInr={featuredGroup.priceInr}
-                      suffix="/ person"
-                      className="font-display text-3xl font-bold text-gold"
-                    />
-                  </div>
-                  <Link to="/group-tours">
-                    <Button size="lg" icon={<Users className="h-4 w-4" />}>
-                      View Group Tours
-                    </Button>
-                  </Link>
+                <div>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
+                    Departure Hub
+                  </dt>
+                  <dd className="mt-1 font-medium text-ink">{featuredGroup.departureCity}</dd>
                 </div>
+                <div>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
+                    Duration
+                  </dt>
+                  <dd className="mt-1 font-mono font-medium text-terracotta-dark tabular-nums">
+                    {featuredGroup.nights}N / {featuredGroup.days}D
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
+                    Indicative Fare
+                  </span>
+                  <PriceDisplay
+                    amountInr={featuredGroup.priceInr}
+                    suffix="/ person"
+                    className="font-mono text-2xl font-semibold text-ink"
+                  />
+                </div>
+                <Link to="/group-tours">
+                  <Button size="lg" variant="ink" icon={<Users className="h-4 w-4" />}>
+                    View Group Departures
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 10. Travel Experience & Category Discovery — TRAVEL BEYOND EXPECTATIONS */}
-      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10">
+      {/* 8. Travel Experiences Bento */}
+      <section className="mx-auto max-w-[1440px] px-4 pb-20 sm:px-6 lg:px-10">
         <AnimatedSection>
-          <p className="font-tech text-[11px] text-gold">SIGNATURE EXPERIENCES</p>
-          <h2 className="mt-2 font-display text-4xl font-bold uppercase tracking-tight text-ivory sm:text-6xl">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta-dark">
+            05 · Mood &amp; Terrain
+          </p>
+          <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight text-ink sm:text-5xl">
             {t('sections.travelBeyond')}
           </h2>
         </AnimatedSection>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
           {EXPERIENCE_THEMES.map((exp, idx) => (
             <Link
               key={exp.title}
               to={exp.to}
-              className={`group relative overflow-hidden rounded-3xl border border-ivory/10 bg-cinema-card ${
-                idx === 0 ? 'min-h-[320px] lg:min-h-[420px]' : 'min-h-[210px]'
+              className={`group relative overflow-hidden rounded-lg border border-ink/12 bg-obsidian ${
+                idx === 0 ? 'min-h-[320px] lg:min-h-[420px]' : 'min-h-[200px]'
               } ${exp.span}`}
             >
               <SafeImage
                 src={exp.image}
                 alt={exp.title}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                className="h-full w-full object-cover transition-transform duration-500 ease-out-editorial group-hover:scale-[1.04]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/22 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
                 <div>
-                  <span className="block h-[2px] w-6 bg-gold mb-2 transition-all group-hover:w-10" />
-                  <h3 className="font-display text-2xl uppercase tracking-wide text-ivory group-hover:text-gold">
+                  <span className="mb-2 block h-[1px] w-6 bg-brass-light transition-all duration-200 group-hover:w-10" />
+                  <h3 className="font-serif text-xl font-medium text-ivory sm:text-2xl">
                     {exp.title}
                   </h3>
                 </div>
-                <ArrowRight className="h-5 w-5 text-ivory/70 transition-transform group-hover:translate-x-1 group-hover:text-gold" />
+                <ArrowRight className="h-4 w-4 text-ivory/80 transition-transform duration-150 group-hover:translate-x-1" />
               </div>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* 11. Why Choose SAES Section */}
-      <section className="border-y border-ivory/10 bg-soft-white py-20 text-obsidian">
+      {/* 9. Why Choose Zolo — Editorial 6 Pillars (no invented counters) */}
+      <section className="border-y border-ink/12 bg-cream py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-6 border-b border-ink/12 pb-8 md:flex-row md:items-end">
             <div>
-              <p className="font-tech text-[11px] text-gold-deep">THE SAES STANDARD</p>
-              <h2 className="mt-2 font-display text-4xl font-bold uppercase tracking-tight text-obsidian sm:text-5xl">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta-dark">
+                06 · Zolo Standard
+              </p>
+              <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight text-ink sm:text-5xl">
                 {t('sections.whySaes')}
               </h2>
             </div>
-            <div className="flex flex-wrap gap-6 text-xs">
+            <div className="flex flex-wrap gap-8 text-xs">
               <div>
-                <span className="block font-display text-3xl font-bold text-obsidian">50+</span>
-                <span className="text-obsidian/70">Destinations (Illustrative)</span>
+                <span className="block font-mono text-2xl font-medium text-ink tabular-nums">
+                  {MOCK_DESTINATIONS.length}
+                </span>
+                <span className="text-stone">Atlas destinations (sample)</span>
               </div>
               <div>
-                <span className="block font-display text-3xl font-bold text-obsidian">500+</span>
-                <span className="text-obsidian/70">Happy Travellers (Sample)</span>
-              </div>
-              <div>
-                <span className="block font-display text-3xl font-bold text-obsidian">100+</span>
-                <span className="text-obsidian/70">Tour Packages (Demo)</span>
+                <span className="block font-mono text-2xl font-medium text-ink tabular-nums">
+                  {packages.length}
+                </span>
+                <span className="text-stone">Curated itineraries (demo)</span>
               </div>
             </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {WHY_SAES_CARDS.map((card) => (
-              <div
-                key={card.title}
-                className="group rounded-3xl border border-obsidian/10 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-xl"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-obsidian text-gold transition-colors group-hover:bg-gold group-hover:text-obsidian">
+          <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {WHY_ZOLO_PILLARS.map((card, idx) => (
+              <div key={card.title} className="border-t border-ink/12 pt-5">
+                <div className="flex items-center justify-between text-terracotta-dark">
                   {card.icon}
+                  <span className="font-mono text-[10px] text-stone tabular-nums">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
                 </div>
-                <h3 className="mt-5 font-display text-2xl uppercase tracking-wide text-obsidian">
-                  {card.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-obsidian/75">{card.desc}</p>
+                <h3 className="mt-4 font-serif text-xl font-medium text-ink">{card.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-stone">{card.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 12 & 13. Testimonials Carousel + Offers Teaser */}
+      {/* 10. Sample Testimonials & Offers Teaser */}
       <section className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Sample Testimonials Carousel */}
-          <div className="rounded-3xl border border-ivory/10 bg-cinema-card p-8 lg:col-span-7">
+          <div className="rounded-lg border border-ink/14 bg-cream p-7 sm:p-9 lg:col-span-7">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="font-tech text-[10px] text-gold">SAMPLE TRAVELLER FEEDBACK</p>
-                <h2 className="mt-1 font-display text-3xl uppercase text-ivory">
-                  Stories From Our Journeys
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-terracotta-dark">
+                  Sample Traveller Feedback (Demo Data)
+                </p>
+                <h2 className="mt-1 font-serif text-2xl font-medium text-ink sm:text-3xl">
+                  Notes from sample journeys
                 </h2>
               </div>
               <div className="flex items-center gap-2">
@@ -457,9 +469,11 @@ export const HomePage: React.FC = () => {
                   type="button"
                   aria-label="Previous testimonial"
                   onClick={() =>
-                    setTestimonialIdx((i) => (i - 1 + SAMPLE_TESTIMONIALS.length) % SAMPLE_TESTIMONIALS.length)
+                    setTestimonialIdx(
+                      (i) => (i - 1 + SAMPLE_TESTIMONIALS.length) % SAMPLE_TESTIMONIALS.length,
+                    )
                   }
-                  className="rounded-full border border-ivory/20 p-2.5 text-ivory hover:border-gold hover:text-gold"
+                  className="rounded-md border border-ink/18 p-2 text-ink transition-colors hover:border-ink hover:bg-paper"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -467,60 +481,68 @@ export const HomePage: React.FC = () => {
                   type="button"
                   aria-label="Next testimonial"
                   onClick={() => setTestimonialIdx((i) => (i + 1) % SAMPLE_TESTIMONIALS.length)}
-                  className="rounded-full border border-ivory/20 p-2.5 text-ivory hover:border-gold hover:text-gold"
+                  className="rounded-md border border-ink/18 p-2 text-ink transition-colors hover:border-ink hover:bg-paper"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
             </div>
 
-            <div className="mt-8">
-              <StarRating rating={currentTestimonial.rating} size="md" />
-              <blockquote className="mt-4 text-lg leading-relaxed text-ivory sm:text-xl">
+            <div className="mt-7">
+              <StarRating rating={currentTestimonial.rating} size="md" tone="light" />
+              <blockquote className="mt-4 font-serif text-xl leading-relaxed text-ink sm:text-2xl">
                 “{currentTestimonial.quote}”
               </blockquote>
-              <div className="mt-6 flex items-center gap-3.5">
+              <div className="mt-6 flex items-center gap-3.5 border-t border-ink/10 pt-5">
                 <SafeImage
                   src={currentTestimonial.avatar}
                   alt={currentTestimonial.name}
-                  className="h-12 w-12 rounded-full object-cover border border-gold/40"
+                  className="h-11 w-11 rounded-full border border-ink/15 object-cover"
                 />
                 <div>
-                  <p className="font-semibold text-ivory">{currentTestimonial.name}</p>
-                  <p className="flex items-center gap-1 text-xs text-gold">
-                    <MapPin className="h-3 w-3" /> {currentTestimonial.destination} • Sample Review
+                  <p className="text-sm font-semibold text-ink">{currentTestimonial.name}</p>
+                  <p className="flex items-center gap-1 text-xs text-stone">
+                    <MapPin className="h-3 w-3 text-terracotta-dark" aria-hidden="true" />
+                    {currentTestimonial.destination} · Illustrative sample entry
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Offers Teaser */}
-          <div className="relative overflow-hidden rounded-3xl border border-gold/30 bg-gradient-to-br from-deep-teal via-cinema-card to-obsidian p-8 lg:col-span-5">
-            <Badge variant="gold">
-              <Tag className="h-3 w-3" /> Sample Campaign
-            </Badge>
-            <h3 className="mt-4 font-display text-3xl uppercase text-ivory">
-              {activeOffer?.title || 'Seasonal Travel Privileges'}
-            </h3>
-            <p className="mt-2 text-sm text-slate-mist">
-              {activeOffer?.description}
-            </p>
-            {activeOffer && (
-              <div className="mt-5 rounded-2xl border border-gold/35 bg-obsidian/70 p-4">
-                <span className="block font-tech text-[9px] text-muted-grey">Demo Promo Code</span>
-                <div className="mt-1 flex items-center justify-between">
-                  <span className="font-mono text-xl font-bold tracking-widest text-gold">
-                    {activeOffer.code}
+          <div className="flex flex-col justify-between rounded-lg border border-ivory/12 bg-forest p-7 text-ivory sm:p-9 lg:col-span-5">
+            <div>
+              <Badge variant="gold" tone="dark">
+                <Tag className="h-3 w-3" /> Sample Campaign
+              </Badge>
+              <h3 className="mt-4 font-serif text-3xl font-medium tracking-tight text-ivory">
+                {activeOffer?.title || 'Seasonal Travel Privileges'}
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-ivory/80">
+                {activeOffer?.description}
+              </p>
+
+              {activeOffer && (
+                <div className="mt-6 rounded-md border border-ivory/18 bg-obsidian/55 p-4">
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-ivory/70">
+                    Demo Promo Code
                   </span>
-                  <span className="text-xs text-emerald-300">{activeOffer.discountLabel}</span>
+                  <div className="mt-1.5 flex items-baseline justify-between gap-3">
+                    <span className="font-mono text-xl font-semibold tracking-widest text-brass-light">
+                      {activeOffer.code}
+                    </span>
+                    <span className="text-xs font-medium text-[#BCE0CE]">
+                      {activeOffer.discountLabel}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-[11px] text-ivory/65 tabular-nums">
+                    Valid until {formatReadableDate(activeOffer.validUntil)} (sample demo data)
+                  </p>
                 </div>
-                <p className="mt-2 text-[11px] text-muted-grey">
-                  Valid until {formatReadableDate(activeOffer.validUntil)} (Sample demo data)
-                </p>
-              </div>
-            )}
-            <div className="mt-6">
+              )}
+            </div>
+
+            <div className="mt-7">
               <Link to="/offers">
                 <Button className="w-full" icon={<Award className="h-4 w-4" />}>
                   Explore Offers &amp; Demo Coupon Check
@@ -531,38 +553,45 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 14. Final Dramatic Homepage CTA */}
-      <section className="relative overflow-hidden border-t border-ivory/10 py-28">
+      {/* 11. Final Editorial CTA */}
+      <section className="relative overflow-hidden border-t border-ivory/12 bg-obsidian py-24 text-ivory lg:py-28">
         <SafeImage
           src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1920&q=80"
           alt="Mountain horizon at twilight"
-          className="gsap-parallax-img absolute inset-0 h-[115%] w-full object-cover opacity-45"
+          className="absolute inset-0 h-full w-full object-cover opacity-35"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/75 to-obsidian/65" />
-        <CloudOverlay intensity="light" />
+        <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-obsidian/65" />
 
-        <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <AnimatedSection>
-            <p className="font-tech text-xs text-gold">FROM INDIA TO ANYWHERE IN THE WORLD</p>
-            <h2 className="mt-3 font-display text-5xl font-bold uppercase leading-[0.95] text-ivory sm:text-7xl">
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-brass-light">
+              Zolo tours &amp; travels
+            </p>
+            <h2 className="mt-3 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-ivory sm:text-6xl">
               {t('sections.nextAdventure')}
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-base text-slate-mist sm:text-lg">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-ivory/82">
               {t('sections.nextAdventureSub')}
             </p>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-8 flex flex-wrap gap-3.5">
               <Link to="/enquiry">
                 <Button size="lg" icon={<Compass className="h-4 w-4" />}>
                   {t('sections.planHoliday')}
                 </Button>
               </Link>
               <Link to="/destinations">
-                <Button variant="outline" size="lg" icon={<ArrowRight className="h-4 w-4" />} iconPosition="right">
+                <Button
+                  variant="outline"
+                  tone="dark"
+                  size="lg"
+                  icon={<ArrowRight className="h-4 w-4" />}
+                  iconPosition="right"
+                >
                   {t('sections.exploreDestinations')}
                 </Button>
               </Link>
             </div>
-          </AnimatedSection>
+          </div>
         </div>
       </section>
     </div>

@@ -11,7 +11,7 @@ import { formatReadableDate } from '@/utils/storage';
 
 const STATUSES: EnquiryRecord['status'][] = ['Open', 'In Progress', 'Resolved', 'Closed'];
 const AGENTS = [
-  'SAES Holidays Desk (Unassigned)',
+  'Zolo Holidays Desk (Unassigned)',
   'Anitha M (Holidays Desk)',
   'Karan S (Island Specialist)',
   'MICE Team',
@@ -144,19 +144,19 @@ export const AdminEnquiries: React.FC = () => {
       <Modal open={!!selected} onClose={() => setSelected(null)} title={`Enquiry ${selected?.reference || ''}`}>
         {selected && (
           <div className="space-y-4 text-sm">
-            <div className="space-y-1 text-slate-mist">
-              <p><strong className="text-ivory">Traveller:</strong> {selected.fullName} ({selected.city})</p>
-              <p><strong className="text-ivory">Destination:</strong> {selected.destination}</p>
-              <p><strong className="text-ivory">Contact:</strong> {selected.email} | {selected.dialCode} {selected.phone}</p>
-              <p><strong className="text-ivory">Pax &amp; Budget:</strong> {selected.adults} Adults, {selected.children} Children • {selected.budget}</p>
+            <div className="space-y-1 text-ink/80">
+              <p><strong className="text-ink">Traveller:</strong> {selected.fullName} ({selected.city})</p>
+              <p><strong className="text-ink">Destination:</strong> {selected.destination}</p>
+              <p><strong className="text-ink">Contact:</strong> {selected.email} | {selected.dialCode} {selected.phone}</p>
+              <p><strong className="text-ink">Pax &amp; Budget:</strong> {selected.adults} Adults, {selected.children} Children · {selected.budget}</p>
               {selected.specialRequirements && (
-                <p><strong className="text-ivory">Notes:</strong> {selected.specialRequirements}</p>
+                <p><strong className="text-ink">Notes:</strong> {selected.specialRequirements}</p>
               )}
             </div>
 
-            <div className="grid grid-cols-1 gap-3 border-t border-ivory/10 pt-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 border-t border-ink/12 pt-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block font-tech text-[10px] text-gold">Status</label>
+                <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone">Status</label>
                 <select
                   value={selected.status}
                   onChange={(e) => {
@@ -165,7 +165,7 @@ export const AdminEnquiries: React.FC = () => {
                     setSelected({ ...selected, status: next });
                     toast.success(`Status changed to ${next}`);
                   }}
-                  className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-3 py-2 text-xs text-ivory"
+                  className="w-full rounded-md border border-ink/16 bg-paper px-3 py-2 text-xs text-ink"
                 >
                   {STATUSES.map((s) => (
                     <option key={s} value={s}>
@@ -176,7 +176,7 @@ export const AdminEnquiries: React.FC = () => {
               </div>
 
               <div>
-                <label className="mb-1 block font-tech text-[10px] text-gold">Assigned Agent</label>
+                <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone">Assigned Agent</label>
                 <select
                   value={selected.assignedAgent}
                   onChange={(e) => {
@@ -185,7 +185,7 @@ export const AdminEnquiries: React.FC = () => {
                     setSelected({ ...selected, assignedAgent: next });
                     toast.success(`Assigned to ${next}`);
                   }}
-                  className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-3 py-2 text-xs text-ivory"
+                  className="w-full rounded-md border border-ink/16 bg-paper px-3 py-2 text-xs text-ink"
                 >
                   {AGENTS.map((a) => (
                     <option key={a} value={a}>
@@ -196,9 +196,9 @@ export const AdminEnquiries: React.FC = () => {
               </div>
             </div>
 
-            <div className="border-t border-ivory/10 pt-3">
-              <span className="font-tech text-[10px] text-gold">Internal Demo History</span>
-              <ul className="mt-2 space-y-1 text-xs text-slate-mist">
+            <div className="border-t border-ink/12 pt-3">
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-stone">Internal Demo History</span>
+              <ul className="mt-2 space-y-1 text-xs text-ink/80">
                 {selected.internalNotes.map((n, idx) => (
                   <li key={idx}>• {n}</li>
                 ))}
@@ -209,7 +209,7 @@ export const AdminEnquiries: React.FC = () => {
                   value={noteInput}
                   onChange={(e) => setNoteInput(e.target.value)}
                   placeholder="Add internal note..."
-                  className="flex-1 rounded-xl border border-ivory/15 bg-cinema-card px-3 py-2 text-xs text-ivory"
+                  className="flex-1 rounded-md border border-ink/16 bg-paper px-3 py-2 text-xs text-ink"
                 />
                 <Button type="submit" size="sm" icon={<MessageSquarePlus className="h-3.5 w-3.5" />}>
                   Add

@@ -3,7 +3,16 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import toast from 'react-hot-toast';
-import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, RotateCcw, Send } from 'lucide-react';
+import {
+  CheckCircle2,
+  Clock,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  RotateCcw,
+  Send,
+} from 'lucide-react';
 import { SEO } from '@/components/common/SEO';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -32,99 +41,104 @@ export const ContactPage: React.FC = () => {
 
   const onSubmit = async () => {
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 700));
+    await new Promise((r) => setTimeout(r, 650));
     setLoading(false);
     setSent(true);
     toast.success('Demo contact form validated — no external email sent.');
   };
 
   const inputCls =
-    'w-full rounded-2xl border border-ivory/15 bg-midnight px-4 py-3 text-sm text-ivory placeholder:text-muted-grey focus:border-gold focus:outline-none';
+    'w-full rounded-md border border-ink/16 bg-paper/60 px-4 py-2.5 text-sm text-ink placeholder:text-stone/70 focus:border-terracotta-dark focus:bg-cream focus:outline-none';
 
   return (
-    <div className="bg-obsidian pb-20 pt-28 text-ivory">
-      <SEO title="Contact SAES Tours & Travels" path="/contact" />
+    <div className="bg-paper pb-20 pt-24 text-ink sm:pt-28">
+      <SEO title="Contact Zolo tours & travels" path="/contact" />
 
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-        <div className="border-b border-ivory/10 pb-8">
-          <p className="font-tech text-[11px] text-gold">GET IN TOUCH</p>
-          <h1 className="mt-2 font-display text-5xl font-bold uppercase text-ivory sm:text-6xl">
+        <div className="border-b border-ink/12 pb-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta-dark">
+            Get in Touch
+          </p>
+          <h1 className="mt-2 font-serif text-4xl font-medium tracking-tight text-ink sm:text-6xl">
             Contact Us
           </h1>
-          <p className="mt-3 max-w-2xl text-sm text-slate-mist">
-            Company address, phone, and WhatsApp values below are clearly marked placeholders pending final client verification.
+          <p className="mt-3 max-w-2xl text-sm text-stone">
+            Verified office address, phone, WhatsApp, and email fields are intentionally marked as pending until confirmed by the client.
           </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* Contact Details Placeholders */}
-          <div className="space-y-5 lg:col-span-5">
-            <div className="rounded-3xl border border-ivory/10 bg-cinema-card p-6 space-y-5">
-              <div className="flex items-center justify-between">
-                <h2 className="font-display text-2xl uppercase text-ivory">SAES Tours &amp; Travels</h2>
-                <Badge variant="amber">Placeholder Details</Badge>
+          <div className="lg:col-span-5">
+            <div className="space-y-5 rounded-lg border border-ink/14 bg-cream p-6">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-serif text-2xl font-medium text-ink">
+                  Zolo tours &amp; travels
+                </h2>
+                <Badge variant="amber" tone="light">
+                  Pending Client Details
+                </Badge>
               </div>
 
-              <div className="space-y-4 text-sm">
-                <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+              <div className="divide-y divide-ink/10 text-sm">
+                <div className="flex items-start gap-3 py-3.5">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brass-dark" />
                   <div>
-                    <span className="block font-medium text-ivory">Registered Office (Placeholder)</span>
-                    <span className="text-muted-grey">
-                      SAES Travel House, Anna Salai / Nungambakkam, Chennai, Tamil Nadu, India (Pending final address)
+                    <span className="block font-medium text-ink">Office Address</span>
+                    <span className="text-stone">Pending verified address from client</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 py-3.5">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brass-dark" />
+                  <div>
+                    <span className="block font-medium text-ink">Telephone</span>
+                    <span className="text-stone">Pending verified phone line</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 py-3.5">
+                  <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-brass-dark" />
+                  <div>
+                    <span className="block font-medium text-ink">WhatsApp Desk</span>
+                    <span className="text-stone">Pending verified business number</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 py-3.5">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brass-dark" />
+                  <div>
+                    <span className="block font-medium text-ink">Official Email</span>
+                    <span className="text-stone">Pending verified email address</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 py-3.5">
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brass-dark" />
+                  <div>
+                    <span className="block font-medium text-ink">Business Hours</span>
+                    <span className="font-medium text-terracotta-dark">
+                      To be confirmed by client
                     </span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                  <div>
-                    <span className="block font-medium text-ivory">Telephone (Placeholder)</span>
-                    <span className="text-muted-grey">+91 44 XXXX XXXX (Pending verified line)</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                  <div>
-                    <span className="block font-medium text-ivory">WhatsApp Desk (Placeholder)</span>
-                    <span className="text-muted-grey">+91 98XXX XXXXX (Pending verified business number)</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                  <div>
-                    <span className="block font-medium text-ivory">Email (Placeholder)</span>
-                    <span className="text-muted-grey">hello@saestravels.example</span>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                  <div>
-                    <span className="block font-medium text-ivory">Business Hours</span>
-                    <span className="text-gold">Monday – Saturday, 9:30 AM – 6:30 PM IST</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Contact Form */}
           <div className="lg:col-span-7">
             {sent ? (
-              <div className="rounded-3xl border border-gold/30 bg-cinema-card p-8 text-center">
-                <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
-                <h2 className="mt-4 font-display text-3xl uppercase text-ivory">
+              <div className="rounded-lg border border-ink/16 bg-cream p-9 text-center">
+                <CheckCircle2 className="mx-auto h-11 w-11 text-[#1F4A36]" />
+                <h2 className="mt-4 font-serif text-3xl font-medium text-ink">
                   Demo Message Validated
                 </h2>
-                <p className="mt-2 text-sm text-slate-mist">
+                <p className="mt-2 text-sm text-stone">
                   Frontend Demonstration: Your contact form passed validation cleanly. No real email or support ticket was transmitted.
                 </p>
                 <Button
                   className="mt-6"
                   variant="outline"
+                  tone="light"
                   icon={<RotateCcw className="h-4 w-4" />}
                   onClick={() => {
                     setSent(false);
@@ -138,48 +152,70 @@ export const ContactPage: React.FC = () => {
               <form
                 onSubmit={handleSubmit(onSubmit)}
                 noValidate
-                className="space-y-4 rounded-3xl border border-ivory/10 bg-cinema-card p-6 sm:p-8"
+                className="space-y-4 rounded-lg border border-ink/14 bg-cream p-6 sm:p-8"
               >
-                <Badge variant="gold">Demo Contact Form — No Real Email Sent</Badge>
+                <Badge variant="gold" tone="light">
+                  Demo Contact Form — No Real Email Sent
+                </Badge>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="cnt-name" className="mb-1.5 block font-tech text-[10px] text-gold">
+                    <label
+                      htmlFor="cnt-name"
+                      className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+                    >
                       Name *
                     </label>
                     <input id="cnt-name" type="text" className={inputCls} {...register('name')} />
-                    {errors.name && <p className="mt-1 text-xs text-rose-400">{errors.name.message}</p>}
+                    {errors.name && (
+                      <p className="mt-1 text-xs text-[#8F2D2D]">{errors.name.message}</p>
+                    )}
                   </div>
                   <div>
-                    <label htmlFor="cnt-email" className="mb-1.5 block font-tech text-[10px] text-gold">
+                    <label
+                      htmlFor="cnt-email"
+                      className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+                    >
                       Email *
                     </label>
                     <input id="cnt-email" type="email" className={inputCls} {...register('email')} />
-                    {errors.email && <p className="mt-1 text-xs text-rose-400">{errors.email.message}</p>}
+                    {errors.email && (
+                      <p className="mt-1 text-xs text-[#8F2D2D]">{errors.email.message}</p>
+                    )}
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="cnt-subj" className="mb-1.5 block font-tech text-[10px] text-gold">
+                  <label
+                    htmlFor="cnt-subj"
+                    className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+                  >
                     Subject *
                   </label>
                   <input id="cnt-subj" type="text" className={inputCls} {...register('subject')} />
-                  {errors.subject && <p className="mt-1 text-xs text-rose-400">{errors.subject.message}</p>}
+                  {errors.subject && (
+                    <p className="mt-1 text-xs text-[#8F2D2D]">{errors.subject.message}</p>
+                  )}
                 </div>
 
                 <div>
-                  <label htmlFor="cnt-msg" className="mb-1.5 block font-tech text-[10px] text-gold">
+                  <label
+                    htmlFor="cnt-msg"
+                    className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+                  >
                     Message *
                   </label>
                   <textarea id="cnt-msg" rows={4} className={inputCls} {...register('message')} />
-                  {errors.message && <p className="mt-1 text-xs text-rose-400">{errors.message.message}</p>}
+                  {errors.message && (
+                    <p className="mt-1 text-xs text-[#8F2D2D]">{errors.message.message}</p>
+                  )}
                 </div>
 
-                <div className="flex gap-3">
+                <div className="flex gap-3 pt-1">
                   <Button type="submit" loading={loading} icon={<Send className="h-4 w-4" />}>
                     Send Demo Message
                   </Button>
-                  <Button type="button" variant="ghost" onClick={() => reset()}>
+                  <Button type="button" variant="ghost" tone="light" onClick={() => reset()}>
                     Reset
                   </Button>
                 </div>

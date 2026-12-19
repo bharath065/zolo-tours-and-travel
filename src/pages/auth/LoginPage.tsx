@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { Compass, Eye, EyeOff, KeyRound, Lock, Mail, Smartphone } from 'lucide-react';
+import { Eye, EyeOff, KeyRound, Lock, Mail, Smartphone } from 'lucide-react';
 import { useAuthStore } from '@/stores/auth';
 import { SEO } from '@/components/common/SEO';
 import { Badge } from '@/components/ui/Badge';
@@ -19,13 +19,11 @@ export const LoginPage: React.FC = () => {
   const [rememberMe, setRememberMe] = useState(true);
   const [loading, setLoading] = useState(false);
 
-  // OTP state
   const [phone, setPhone] = useState('9840012345');
   const [otpSent, setOtpSent] = useState(false);
   const [otpCode, setOtpCode] = useState('');
   const [resendTimer, setResendTimer] = useState(0);
 
-  // Forgot password modal
   const [forgotOpen, setForgotOpen] = useState(false);
   const [resetEmail, setResetEmail] = useState('');
   const [resetSent, setResetSent] = useState(false);
@@ -43,7 +41,7 @@ export const LoginPage: React.FC = () => {
       return;
     }
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 550));
+    await new Promise((r) => setTimeout(r, 450));
     loginDemo('customer', { email: email.trim() });
     setLoading(false);
     toast.success('Signed into Customer Demo Dashboard.');
@@ -67,7 +65,7 @@ export const LoginPage: React.FC = () => {
       return;
     }
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 500));
+    await new Promise((r) => setTimeout(r, 450));
     loginDemo('customer', { phone: `+91 ${phone.trim()}` });
     setLoading(false);
     toast.success('Demo OTP verified — entered Customer Portal.');
@@ -75,53 +73,61 @@ export const LoginPage: React.FC = () => {
   };
 
   const inputCls =
-    'w-full rounded-2xl border border-ivory/15 bg-midnight px-4 py-3 text-sm text-ivory placeholder:text-muted-grey focus:border-gold focus:outline-none';
+    'w-full rounded-md border border-ink/16 bg-paper/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-stone/70 focus:border-terracotta-dark focus:bg-cream focus:outline-none';
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-obsidian px-4 py-24 text-ivory">
+    <div className="flex min-h-[calc(100svh-68px)] items-center justify-center bg-paper px-4 pb-16 pt-28 text-ink">
       <SEO title="Customer Demo Login" path="/auth/login" />
 
-      <div className="w-full max-w-md rounded-3xl border border-ivory/12 bg-cinema-card p-7 shadow-cinema sm:p-9">
+      <div className="w-full max-w-md rounded-lg border border-ink/14 bg-cream p-7 shadow-editorial sm:p-9">
         <div className="text-center">
-          <Link to="/" className="inline-flex items-center gap-2 text-gold">
-            <Compass className="h-6 w-6" />
-            <span className="font-display text-2xl font-bold tracking-widest text-ivory">SAES</span>
+          <Link to="/" className="inline-block leading-none">
+            <span className="block font-serif text-2xl font-medium tracking-[0.14em] text-ink">
+              ZOLO
+            </span>
+            <span className="mt-0.5 block text-[10px] tracking-[0.1em] text-stone">
+              tours &amp; travels
+            </span>
           </Link>
-          <div className="mt-3">
-            <Badge variant="amber">Frontend Demo Authentication</Badge>
+          <div className="mt-4">
+            <Badge variant="amber" tone="light">
+              Frontend Demo Authentication
+            </Badge>
           </div>
-          <h1 className="mt-3 font-display text-3xl uppercase text-ivory">Traveller Sign In</h1>
-          <p className="mt-1 text-xs text-muted-grey">
+          <h1 className="mt-3 font-serif text-3xl font-medium text-ink">Traveller Sign In</h1>
+          <p className="mt-1 text-xs text-stone">
             Local browser session demonstration — no server identity provider connected.
           </p>
         </div>
 
-        {/* Mode Switcher */}
-        <div className="mt-6 grid grid-cols-2 gap-2 rounded-2xl border border-ivory/10 bg-midnight p-1.5">
+        <div className="mt-6 grid grid-cols-2 gap-1.5 rounded-md border border-ink/12 bg-paper p-1">
           <button
             type="button"
             onClick={() => setMode('email')}
-            className={`flex items-center justify-center gap-2 rounded-xl py-2 text-xs font-medium transition ${
-              mode === 'email' ? 'bg-gold text-obsidian' : 'text-slate-mist hover:text-ivory'
+            className={`flex items-center justify-center gap-1.5 rounded-sm py-2 text-xs font-medium transition-colors ${
+              mode === 'email' ? 'bg-ink text-paper' : 'text-stone hover:text-ink'
             }`}
           >
-            <Mail className="h-3.5 w-3.5" /> Email &amp; Password
+            <Mail className="h-3.5 w-3.5" /> Email
           </button>
           <button
             type="button"
             onClick={() => setMode('otp')}
-            className={`flex items-center justify-center gap-2 rounded-xl py-2 text-xs font-medium transition ${
-              mode === 'otp' ? 'bg-gold text-obsidian' : 'text-slate-mist hover:text-ivory'
+            className={`flex items-center justify-center gap-1.5 rounded-sm py-2 text-xs font-medium transition-colors ${
+              mode === 'otp' ? 'bg-ink text-paper' : 'text-stone hover:text-ink'
             }`}
           >
-            <Smartphone className="h-3.5 w-3.5" /> Mobile OTP (Demo)
+            <Smartphone className="h-3.5 w-3.5" /> Mobile OTP
           </button>
         </div>
 
         {mode === 'email' ? (
           <form onSubmit={handleEmailLogin} className="mt-6 space-y-4">
             <div>
-              <label htmlFor="login-email" className="mb-1.5 block font-tech text-[10px] text-gold">
+              <label
+                htmlFor="login-email"
+                className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+              >
                 Email Address
               </label>
               <input
@@ -134,7 +140,10 @@ export const LoginPage: React.FC = () => {
             </div>
 
             <div>
-              <label htmlFor="login-pass" className="mb-1.5 block font-tech text-[10px] text-gold">
+              <label
+                htmlFor="login-pass"
+                className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+              >
                 Password
               </label>
               <div className="relative">
@@ -149,7 +158,7 @@ export const LoginPage: React.FC = () => {
                   type="button"
                   onClick={() => setShowPass((v) => !v)}
                   aria-label={showPass ? 'Hide password' : 'Show password'}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-grey hover:text-ivory"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-stone hover:text-ink"
                 >
                   {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -157,12 +166,12 @@ export const LoginPage: React.FC = () => {
             </div>
 
             <div className="flex items-center justify-between text-xs">
-              <label className="flex cursor-pointer items-center gap-2 text-slate-mist">
+              <label className="flex cursor-pointer items-center gap-2 text-stone">
                 <input
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="accent-gold"
+                  className="accent-[#9E5A3E]"
                 />
                 <span>Remember demo session</span>
               </label>
@@ -173,28 +182,37 @@ export const LoginPage: React.FC = () => {
                   setResetEmail(email);
                   setForgotOpen(true);
                 }}
-                className="text-gold hover:underline"
+                className="font-medium text-terracotta-dark hover:underline"
               >
                 Forgot Password?
               </button>
             </div>
 
-            <Button type="submit" size="lg" loading={loading} className="w-full" icon={<Lock className="h-4 w-4" />}>
+            <Button
+              type="submit"
+              size="lg"
+              loading={loading}
+              className="w-full"
+              icon={<Lock className="h-4 w-4" />}
+            >
               Sign In (Demo)
             </Button>
           </form>
         ) : (
           <form onSubmit={handleVerifyOtp} className="mt-6 space-y-4">
-            <div className="rounded-xl border border-amber-400/30 bg-amber-500/10 p-3 text-[11px] text-amber-200">
-              Demo Mode: This simulates an OTP sequence locally and does NOT send a real SMS.
+            <div className="rounded-md border border-brass/40 bg-[#F2E9D5] p-3 text-[11px] text-[#5F4B26]">
+              Demo Mode: Simulates an OTP sequence locally and does NOT send a real SMS.
             </div>
 
             <div>
-              <label htmlFor="otp-phone" className="mb-1.5 block font-tech text-[10px] text-gold">
+              <label
+                htmlFor="otp-phone"
+                className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+              >
                 Indian Mobile Number
               </label>
               <div className="flex gap-2">
-                <span className="flex items-center rounded-2xl border border-ivory/15 bg-midnight px-3.5 text-sm text-gold">
+                <span className="flex items-center rounded-md border border-ink/16 bg-paper px-3 font-mono text-sm text-ink">
                   +91
                 </span>
                 <input
@@ -203,7 +221,7 @@ export const LoginPage: React.FC = () => {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="9840012345"
-                  className={inputCls}
+                  className={`${inputCls} tabular-nums`}
                 />
               </div>
             </div>
@@ -215,7 +233,10 @@ export const LoginPage: React.FC = () => {
             ) : (
               <>
                 <div>
-                  <label htmlFor="otp-code" className="mb-1.5 block font-tech text-[10px] text-gold">
+                  <label
+                    htmlFor="otp-code"
+                    className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+                  >
                     Enter Demo OTP (e.g. 123456)
                   </label>
                   <input
@@ -228,14 +249,14 @@ export const LoginPage: React.FC = () => {
                   />
                 </div>
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-muted-grey">
+                  <span className="text-stone tabular-nums">
                     {resendTimer > 0 ? `Resend in ${resendTimer}s` : 'Ready to resend'}
                   </span>
                   <button
                     type="button"
                     disabled={resendTimer > 0}
                     onClick={handleSendOtp}
-                    className="text-gold disabled:opacity-40 hover:underline"
+                    className="font-medium text-terracotta-dark hover:underline disabled:opacity-40"
                   >
                     Resend Demo OTP
                   </button>
@@ -248,32 +269,34 @@ export const LoginPage: React.FC = () => {
           </form>
         )}
 
-        <div className="mt-6 border-t border-ivory/10 pt-5 text-center text-xs text-slate-mist">
-          New to SAES?{' '}
-          <Link to="/auth/register" className="font-semibold text-gold hover:underline">
+        <div className="mt-6 border-t border-ink/12 pt-5 text-center text-xs text-stone">
+          New to Zolo tours &amp; travels?{' '}
+          <Link to="/auth/register" className="font-semibold text-terracotta-dark hover:underline">
             Create Demo Account
           </Link>
         </div>
 
-        {/* Portal Role Access Helper */}
-        <div className="mt-4 flex justify-center gap-4 text-[11px] text-muted-grey">
-          <Link to="/b2b/login" className="hover:text-gold">
+        <div className="mt-4 flex justify-center gap-5 text-[11px] font-medium text-stone">
+          <Link to="/b2b/login" className="hover:text-ink">
             B2B Agent Portal →
           </Link>
-          <Link to="/admin" className="hover:text-gold">
+          <Link to="/admin" className="hover:text-ink">
             Admin Demo →
           </Link>
         </div>
       </div>
 
-      {/* Forgot Password Demo Modal */}
-      <Modal open={forgotOpen} onClose={() => setForgotOpen(false)} title="Password Recovery (Demo)">
+      <Modal
+        open={forgotOpen}
+        onClose={() => setForgotOpen(false)}
+        title="Password Recovery (Demo)"
+      >
         {resetSent ? (
           <div className="space-y-4 text-sm">
-            <p className="text-emerald-300">
+            <p className="text-[#1F4A36]">
               Demo feedback: Simulated recovery confirmation shown for <strong>{resetEmail}</strong>.
             </p>
-            <p className="text-xs text-muted-grey">
+            <p className="text-xs text-stone">
               No actual password reset email was dispatched because this application is frontend-only.
             </p>
             <Button onClick={() => setForgotOpen(false)}>Close</Button>
@@ -287,7 +310,7 @@ export const LoginPage: React.FC = () => {
             }}
             className="space-y-4"
           >
-            <p className="text-xs text-slate-mist">
+            <p className="text-xs text-stone">
               Enter your email to preview the password recovery state (no real email will be sent).
             </p>
             <input

@@ -71,7 +71,9 @@ const enquirySchema = z
     }),
   })
   .refine(
-    (data) => data.whatsappSame || (data.whatsappNumber && /^\+?\d{7,15}$/.test(data.whatsappNumber.replace(/\s+/g, ''))),
+    (data) =>
+      data.whatsappSame ||
+      (data.whatsappNumber && /^\+?\d{7,15}$/.test(data.whatsappNumber.replace(/\s+/g, ''))),
     {
       message: 'Enter a valid WhatsApp number or mark same as phone',
       path: ['whatsappNumber'],
@@ -121,7 +123,7 @@ export const EnquiryForm: React.FC<{
 
   const onSubmit = async (data: EnquiryFormValues) => {
     setIsSubmitting(true);
-    await new Promise((r) => setTimeout(r, 850));
+    await new Promise((r) => setTimeout(r, 700));
     const created = addEnquiry({
       fullName: data.fullName,
       city: data.city,
@@ -148,23 +150,27 @@ export const EnquiryForm: React.FC<{
 
   if (submittedRef) {
     return (
-      <div className="rounded-3xl border border-gold/35 bg-cinema-card p-8 text-center shadow-cinema">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
-          <CheckCircle2 className="h-8 w-8" />
+      <div className="rounded-lg border border-ink/16 bg-cream p-8 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#263E36]/25 bg-[#E6EFEA] text-[#1F4A36]">
+          <CheckCircle2 className="h-6 w-6" />
         </div>
-        <p className="mt-4 font-tech text-[10px] text-gold">DEMO ENQUIRY RECORDED</p>
-        <h3 className="mt-2 font-display text-3xl uppercase text-ivory">
-          Thank You for Planning With SAES
+        <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-terracotta-dark">
+          Demo Enquiry Recorded
+        </p>
+        <h3 className="mt-2 font-serif text-3xl font-medium text-ink">
+          Thank you for planning with Zolo tours &amp; travels
         </h3>
-        <p className="mt-3 text-sm text-slate-mist">
-          Demo Enquiry Reference: <strong className="font-mono text-gold">{submittedRef}</strong>
+        <p className="mt-3 text-sm text-stone">
+          Demo Enquiry Reference:{' '}
+          <strong className="font-mono text-ink tabular-nums">{submittedRef}</strong>
         </p>
-        <p className="mt-2 mx-auto max-w-md text-xs leading-relaxed text-muted-grey">
-          Notice: This is a frontend demonstration. Your enquiry has been saved to local browser state (visible in the Admin Enquiries demo view), and no actual lead was transmitted to SAES staff.
+        <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-stone">
+          Notice: This is a frontend demonstration. Your enquiry has been saved to local browser state (visible in the Admin Enquiries demo view), and no actual lead was transmitted.
         </p>
-        <div className="mt-6 flex justify-center gap-3">
+        <div className="mt-6 flex justify-center">
           <Button
             variant="outline"
+            tone="light"
             icon={<RotateCcw className="h-4 w-4" />}
             onClick={() => {
               setSubmittedRef(null);
@@ -179,242 +185,277 @@ export const EnquiryForm: React.FC<{
   }
 
   const inputCls =
-    'w-full rounded-2xl border border-ivory/15 bg-midnight px-4 py-3 text-sm text-ivory placeholder:text-muted-grey focus:border-gold focus:outline-none';
-  const labelCls = 'mb-1.5 block font-tech text-[10px] text-gold';
-  const errCls = 'mt-1 text-xs text-rose-400';
+    'w-full rounded-md border border-ink/16 bg-paper/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-stone/70 focus:border-terracotta-dark focus:bg-cream focus:outline-none';
+  const labelCls =
+    'mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-stone';
+  const errCls = 'mt-1 text-xs text-[#8F2D2D]';
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="space-y-5 rounded-3xl border border-ivory/12 bg-cinema-card/85 p-6 shadow-cinema sm:p-8"
+      className="space-y-6 rounded-lg border border-ink/14 bg-cream p-6 sm:p-8"
     >
-      <div className="rounded-2xl border border-gold/25 bg-gold/10 px-4 py-2.5 text-xs text-gold">
+      <div className="rounded-md border border-brass/40 bg-[#F2E9D5] px-4 py-2.5 text-xs text-[#5F4B26]">
         Frontend Demonstration Form — Submissions are stored locally in browser state; no real email or CRM lead is dispatched.
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor="enq-name" className={labelCls}>
-            Full Name *
-          </label>
-          <input
-            id="enq-name"
-            type="text"
-            placeholder="e.g. Aarav Sundaram"
-            className={inputCls}
-            {...register('fullName')}
-          />
-          {errors.fullName && <p className={errCls}>{errors.fullName.message}</p>}
+      {/* Section 1: Contact details */}
+      <fieldset className="space-y-4">
+        <legend className="mb-2 border-b border-ink/10 pb-2 text-sm font-semibold text-ink w-full">
+          1. Traveller Contact
+        </legend>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="enq-name" className={labelCls}>
+              Full Name *
+            </label>
+            <input
+              id="enq-name"
+              type="text"
+              placeholder="e.g. Aarav Sundaram"
+              className={inputCls}
+              {...register('fullName')}
+            />
+            {errors.fullName && <p className={errCls}>{errors.fullName.message}</p>}
+          </div>
+
+          <div>
+            <label htmlFor="enq-city" className={labelCls}>
+              Your City *
+            </label>
+            <input
+              id="enq-city"
+              type="text"
+              placeholder="e.g. Chennai"
+              className={inputCls}
+              {...register('city')}
+            />
+            {errors.city && <p className={errCls}>{errors.city.message}</p>}
+          </div>
         </div>
 
-        <div>
-          <label htmlFor="enq-city" className={labelCls}>
-            Your City *
-          </label>
-          <input
-            id="enq-city"
-            type="text"
-            placeholder="e.g. Chennai"
-            className={inputCls}
-            {...register('city')}
-          />
-          {errors.city && <p className={errCls}>{errors.city.message}</p>}
-        </div>
-      </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="enq-email" className={labelCls}>
+              Email Address *
+            </label>
+            <input
+              id="enq-email"
+              type="email"
+              placeholder="you@example.com"
+              className={inputCls}
+              {...register('email')}
+            />
+            {errors.email && <p className={errCls}>{errors.email.message}</p>}
+          </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor="enq-email" className={labelCls}>
-            Email Address *
-          </label>
-          <input
-            id="enq-email"
-            type="email"
-            placeholder="you@example.com"
-            className={inputCls}
-            {...register('email')}
-          />
-          {errors.email && <p className={errCls}>{errors.email.message}</p>}
+          <div>
+            <label htmlFor="enq-phone" className={labelCls}>
+              Phone Number *
+            </label>
+            <div className="flex gap-2">
+              <select
+                aria-label="Country dial code"
+                className="w-24 rounded-md border border-ink/16 bg-paper/60 px-2 py-2.5 text-sm text-ink tabular-nums"
+                {...register('dialCode')}
+              >
+                {DIAL_CODES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+              <input
+                id="enq-phone"
+                type="tel"
+                placeholder="9840012345"
+                className={`${inputCls} tabular-nums`}
+                {...register('phone')}
+              />
+            </div>
+            {errors.phone && <p className={errCls}>{errors.phone.message}</p>}
+          </div>
         </div>
 
-        <div>
-          <label htmlFor="enq-phone" className={labelCls}>
-            Phone Number *
+        <div className="space-y-3">
+          <label className="inline-flex cursor-pointer items-center gap-2.5 text-xs text-ink/85">
+            <input
+              type="checkbox"
+              className="h-4 w-4 accent-[#9E5A3E]"
+              {...register('whatsappSame')}
+            />
+            <span>WhatsApp number is same as phone number</span>
           </label>
-          <div className="flex gap-2">
-            <select
-              aria-label="Country dial code"
-              className="w-24 rounded-2xl border border-ivory/15 bg-midnight px-2.5 py-3 text-sm text-ivory focus:border-gold focus:outline-none"
-              {...register('dialCode')}
-            >
-              {DIAL_CODES.map((c) => (
+
+          {!whatsappSame && (
+            <div>
+              <label htmlFor="enq-whatsapp" className={labelCls}>
+                WhatsApp Number *
+              </label>
+              <input
+                id="enq-whatsapp"
+                type="tel"
+                placeholder="+91 9840012345"
+                className={`${inputCls} tabular-nums`}
+                {...register('whatsappNumber')}
+              />
+              {errors.whatsappNumber && <p className={errCls}>{errors.whatsappNumber.message}</p>}
+            </div>
+          )}
+        </div>
+      </fieldset>
+
+      {/* Section 2: Trip outline */}
+      <fieldset className="space-y-4">
+        <legend className="mb-2 border-b border-ink/10 pb-2 text-sm font-semibold text-ink w-full">
+          2. Trip Outline
+        </legend>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="enq-dest" className={labelCls}>
+              Destination *
+            </label>
+            <input
+              id="enq-dest"
+              type="text"
+              placeholder="e.g. Switzerland, Kerala, Bali"
+              className={inputCls}
+              {...register('destination')}
+            />
+            {errors.destination && <p className={errCls}>{errors.destination.message}</p>}
+          </div>
+
+          <div>
+            <label htmlFor="enq-date" className={labelCls}>
+              Preferred Travel Date *
+            </label>
+            <input id="enq-date" type="date" className={`${inputCls} tabular-nums`} {...register('travelDate')} />
+            {errors.travelDate && <p className={errCls}>{errors.travelDate.message}</p>}
+            <label className="mt-2 inline-flex cursor-pointer items-center gap-2 text-xs text-stone">
+              <input
+                type="checkbox"
+                className="h-3.5 w-3.5 accent-[#9E5A3E]"
+                {...register('flexibleDates')}
+              />
+              <span>Flexible dates (±3 days)</span>
+            </label>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div>
+            <label htmlFor="enq-adults" className={labelCls}>
+              Adults *
+            </label>
+            <input
+              id="enq-adults"
+              type="number"
+              min={1}
+              max={50}
+              className={`${inputCls} tabular-nums`}
+              {...register('adults')}
+            />
+            {errors.adults && <p className={errCls}>{errors.adults.message}</p>}
+          </div>
+
+          <div>
+            <label htmlFor="enq-children" className={labelCls}>
+              Children
+            </label>
+            <input
+              id="enq-children"
+              type="number"
+              min={0}
+              max={30}
+              className={`${inputCls} tabular-nums`}
+              {...register('children')}
+            />
+            {errors.children && <p className={errCls}>{errors.children.message}</p>}
+          </div>
+
+          <div>
+            <label htmlFor="enq-vtype" className={labelCls}>
+              Vacation Type *
+            </label>
+            <select id="enq-vtype" className={inputCls} {...register('vacationType')}>
+              {VACATION_TYPES.map((v) => (
+                <option key={v} value={v}>
+                  {v}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="enq-dep" className={labelCls}>
+              Departure City *
+            </label>
+            <select id="enq-dep" className={inputCls} {...register('departureCity')}>
+              {DEPARTURE_CITIES.map((c) => (
                 <option key={c} value={c}>
                   {c}
                 </option>
               ))}
             </select>
-            <input
-              id="enq-phone"
-              type="tel"
-              placeholder="9840012345"
-              className={inputCls}
-              {...register('phone')}
-            />
           </div>
-          {errors.phone && <p className={errCls}>{errors.phone.message}</p>}
         </div>
-      </div>
 
-      {/* WhatsApp toggle */}
-      <div className="space-y-3">
-        <label className="inline-flex cursor-pointer items-center gap-2.5 text-xs text-slate-mist">
-          <input
-            type="checkbox"
-            className="h-4 w-4 rounded border-ivory/25 bg-midnight text-gold accent-gold"
-            {...register('whatsappSame')}
-          />
-          <span>WhatsApp number is same as phone number</span>
-        </label>
-
-        {!whatsappSame && (
-          <div>
-            <label htmlFor="enq-whatsapp" className={labelCls}>
-              WhatsApp Number *
-            </label>
-            <input
-              id="enq-whatsapp"
-              type="tel"
-              placeholder="+91 9840012345"
-              className={inputCls}
-              {...register('whatsappNumber')}
-            />
-            {errors.whatsappNumber && <p className={errCls}>{errors.whatsappNumber.message}</p>}
-          </div>
-        )}
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="enq-dest" className={labelCls}>
-            Destination *
+          <label htmlFor="enq-budget" className={labelCls}>
+            Per-Person Budget *
           </label>
-          <input
-            id="enq-dest"
-            type="text"
-            placeholder="e.g. Switzerland, Kerala, Bali"
+          <select id="enq-budget" className={inputCls} {...register('budget')}>
+            {BUDGET_OPTIONS.map((b) => (
+              <option key={b} value={b}>
+                {b}
+              </option>
+            ))}
+          </select>
+        </div>
+      </fieldset>
+
+      {/* Section 3: Dietary, accessibility & consent */}
+      <fieldset className="space-y-4">
+        <legend className="mb-2 border-b border-ink/10 pb-2 text-sm font-semibold text-ink w-full">
+          3. Dietary, Accessibility &amp; Consent
+        </legend>
+
+        <div>
+          <label htmlFor="enq-notes" className={labelCls}>
+            Special, Dietary or Accessibility Requirements
+          </label>
+          <textarea
+            id="enq-notes"
+            rows={3}
+            placeholder="Jain/vegetarian meals, wheelchair access, step-free rooms, senior pacing, hotel preference..."
             className={inputCls}
-            {...register('destination')}
+            {...register('specialRequirements')}
           />
-          {errors.destination && <p className={errCls}>{errors.destination.message}</p>}
         </div>
 
         <div>
-          <label htmlFor="enq-date" className={labelCls}>
-            Preferred Travel Date *
-          </label>
-          <input id="enq-date" type="date" className={inputCls} {...register('travelDate')} />
-          {errors.travelDate && <p className={errCls}>{errors.travelDate.message}</p>}
-          <label className="mt-2 inline-flex cursor-pointer items-center gap-2 text-xs text-slate-mist">
+          <label className="flex cursor-pointer items-start gap-3 text-xs text-ink/85">
             <input
               type="checkbox"
-              className="h-3.5 w-3.5 accent-gold"
-              {...register('flexibleDates')}
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#9E5A3E]"
+              {...register('consent')}
             />
-            <span>Flexible dates (±3 days)</span>
+            <span>
+              I consent to Zolo tours &amp; travels contacting me by phone, email, or WhatsApp regarding this demonstration trip enquiry. *
+            </span>
           </label>
+          {errors.consent && <p className={errCls}>{errors.consent.message}</p>}
         </div>
-      </div>
+      </fieldset>
 
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <div>
-          <label htmlFor="enq-adults" className={labelCls}>
-            Adults *
-          </label>
-          <input id="enq-adults" type="number" min={1} max={50} className={inputCls} {...register('adults')} />
-          {errors.adults && <p className={errCls}>{errors.adults.message}</p>}
-        </div>
-
-        <div>
-          <label htmlFor="enq-children" className={labelCls}>
-            Children
-          </label>
-          <input id="enq-children" type="number" min={0} max={30} className={inputCls} {...register('children')} />
-          {errors.children && <p className={errCls}>{errors.children.message}</p>}
-        </div>
-
-        <div>
-          <label htmlFor="enq-vtype" className={labelCls}>
-            Vacation Type *
-          </label>
-          <select id="enq-vtype" className={inputCls} {...register('vacationType')}>
-            {VACATION_TYPES.map((v) => (
-              <option key={v} value={v}>
-                {v}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label htmlFor="enq-dep" className={labelCls}>
-            Departure City *
-          </label>
-          <select id="enq-dep" className={inputCls} {...register('departureCity')}>
-            {DEPARTURE_CITIES.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor="enq-budget" className={labelCls}>
-          Per-Person Budget *
-        </label>
-        <select id="enq-budget" className={inputCls} {...register('budget')}>
-          {BUDGET_OPTIONS.map((b) => (
-            <option key={b} value={b}>
-              {b}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div>
-        <label htmlFor="enq-notes" className={labelCls}>
-          Special, Dietary or Accessibility Requirements
-        </label>
-        <textarea
-          id="enq-notes"
-          rows={3}
-          placeholder="Jain/vegetarian meals, wheelchair access, honeymoon bed setup, hotel star preference..."
-          className={inputCls}
-          {...register('specialRequirements')}
-        />
-      </div>
-
-      <div>
-        <label className="flex cursor-pointer items-start gap-3 text-xs text-slate-mist">
-          <input
-            type="checkbox"
-            className="mt-0.5 h-4 w-4 shrink-0 accent-gold"
-            {...register('consent')}
-          />
-          <span>
-            I consent to SAES contacting me by phone, email, or WhatsApp regarding this demonstration trip enquiry. *
-          </span>
-        </label>
-        {errors.consent && <p className={errCls}>{errors.consent.message}</p>}
-      </div>
-
-      <div className="flex flex-wrap items-center gap-3 pt-2">
+      <div className="flex flex-wrap items-center gap-3 pt-1">
         <Button type="submit" size="lg" loading={isSubmitting} icon={<Send className="h-4 w-4" />}>
           Submit Travel Enquiry (Demo)
         </Button>
-        <Button type="button" variant="ghost" onClick={() => reset()}>
+        <Button type="button" variant="ghost" tone="light" onClick={() => reset()}>
           Reset Form
         </Button>
       </div>

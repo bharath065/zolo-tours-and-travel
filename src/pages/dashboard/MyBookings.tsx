@@ -85,7 +85,7 @@ export const MyBookings: React.FC = () => {
         </div>
       </div>
 
-      <Tabs activeId={tab} onChange={setTab} tabs={STATUS_TABS} />
+      <Tabs tone="light" activeId={tab} onChange={setTab} tabs={STATUS_TABS} />
 
       <div className="space-y-4">
         {filtered.length === 0 ? (

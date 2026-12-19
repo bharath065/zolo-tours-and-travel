@@ -50,7 +50,7 @@ export const SupportPage: React.FC = () => {
           {
             icon: <Mail className="h-5 w-5" />,
             title: 'Email Support (Placeholder)',
-            value: 'support@saestravels.example',
+            value: 'Pending verified email address',
             note: 'Use Contact Form for demo messages',
           },
           {
@@ -63,7 +63,7 @@ export const SupportPage: React.FC = () => {
           <div key={card.title} className="rounded-2xl border border-obsidian/10 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between text-gold-deep">
               {card.icon}
-              <Badge variant="amber">Placeholder</Badge>
+              <Badge variant="amber" tone="light">Placeholder</Badge>
             </div>
             <h2 className="mt-3 font-display text-lg uppercase text-obsidian">{card.title}</h2>
             <p className="mt-1 font-mono text-xs font-semibold text-obsidian">{card.value}</p>

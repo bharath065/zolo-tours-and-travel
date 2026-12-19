@@ -3,65 +3,100 @@
 @tailwind utilities;
 
 @layer base {
+  /* Keep internal --saes-* custom property names intact for compatibility */
   :root {
-    --saes-obsidian: #071016;
-    --saes-midnight: #0b1319;
-    --saes-ocean: #10191f;
-    --saes-card: #152129;
-    --saes-teal: #172832;
-    --saes-ivory: #f4f2ec;
-    --saes-soft-white: #f8f7f3;
-    --saes-gold: #e6b64f;
-    --saes-gold-dark: #d9a83c;
-    --saes-gold-deep: #9e7114;
-    --saes-muted: #9da7ac;
-    --saes-slate: #d4d8d8;
+    --saes-obsidian: #14201c;
+    --saes-midnight: #1b2a25;
+    --saes-ocean: #243934;
+    --saes-card: #1f302b;
+    --saes-teal: #315b60;
+    --saes-ivory: #f2efe7;
+    --saes-soft-white: #faf8f2;
+    --saes-gold: #c7ae7d;
+    --saes-gold-dark: #b29661;
+    --saes-gold-deep: #745b32;
+    --saes-muted: #5c645d;
+    --saes-slate: #c8cec5;
+
+    --zolo-paper: #f2efe7;
+    --zolo-cream: #faf8f2;
+    --zolo-ink: #172521;
+    --zolo-forest: #263e36;
+    --zolo-ocean: #315b60;
+    --zolo-terracotta: #b66e50;
+    --zolo-terracotta-dark: #9e5a3e;
+    --zolo-brass: #a58a58;
+    --zolo-border: rgba(23, 37, 33, 0.14);
+    --zolo-border-dark: rgba(242, 239, 231, 0.14);
+
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: #071016;
-    color: #f4f2ec;
-    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--zolo-paper);
+    color: var(--zolo-ink);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #071016;
-    color: #f4f2ec;
+    background-color: var(--zolo-paper);
+    color: var(--zolo-ink);
   }
 
   *:focus-visible {
-    outline: 2px solid #e6b64f;
+    outline: 2px solid #9e5a3e;
     outline-offset: 2px;
   }
 }
 
 @layer utilities {
   .font-editorial {
+    font-family: 'Fraunces', Georgia, serif;
+    letter-spacing: -0.02em;
+    font-optical-sizing: auto;
+  }
+
+  .font-poster {
     font-family: 'Oswald', sans-serif;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.01em;
     text-transform: uppercase;
   }
 
   .font-tech {
-    font-family: 'JetBrains Mono', monospace;
-    letter-spacing: 0.14em;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .editorial-panel {
+    background: #faf8f2;
+    border: 1px solid rgba(23, 37, 33, 0.14);
+  }
+
+  .editorial-panel-dark {
+    background: #1b2a25;
+    border: 1px solid rgba(242, 239, 231, 0.14);
+  }
+
   .glass-panel {
-    background: rgba(11, 19, 25, 0.72);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(244, 242, 236, 0.1);
+    background: rgba(250, 248, 242, 0.96);
+    border: 1px solid rgba(23, 37, 33, 0.14);
+    box-shadow: 0 22px 48px -20px rgba(23, 37, 33, 0.24);
   }
 
   .glass-light {
-    background: rgba(248, 247, 243, 0.9);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(7, 16, 22, 0.08);
+    background: rgba(250, 248, 242, 0.94);
+    border: 1px solid rgba(23, 37, 33, 0.12);
   }
 
   .perspective-1200 {
@@ -73,9 +108,13 @@
   }
 
   .text-gradient-gold {
-    background: linear-gradient(135deg, #f4f2ec 0%, #e6b64f 52%, #d9a83c 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #c7ae7d;
+  }
+
+  /* Subtle warm print-grain overlay applied only to non-scrolling fixed or hero layers */
+  .paper-grain {
+    background-image: radial-gradient(rgba(23, 37, 33, 0.045) 0.5px, transparent 0.5px);
+    background-size: 4px 4px;
   }
 
   .no-scrollbar::-webkit-scrollbar {

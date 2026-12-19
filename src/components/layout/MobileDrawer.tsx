@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, Compass, Search, User, X } from 'lucide-react';
+import { ChevronDown, Search, User, X } from 'lucide-react';
 import { useAuthStore } from '@/stores/auth';
 import { useUiStore } from '@/stores/ui';
 import { CURRENCY_CONFIG } from '@/utils/currency';
@@ -57,78 +57,82 @@ export const MobileDrawer: React.FC = () => {
     : '/auth/login';
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end xl:hidden" role="dialog" aria-modal="true" aria-label="Mobile menu">
-      {/* Backdrop */}
+    <div
+      className="fixed inset-0 z-50 flex justify-end xl:hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile navigation menu"
+    >
       <div
-        className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+        className="fixed inset-0 bg-ink/55 backdrop-blur-sm"
         onClick={() => setMobileMenuOpen(false)}
       />
 
-      {/* Drawer panel */}
-      <aside className="relative z-10 flex h-full w-[300px] max-w-[88vw] flex-col overflow-y-auto border-l border-ivory/15 bg-midnight p-5 text-ivory shadow-cinema">
-        <div className="flex items-center justify-between border-b border-ivory/10 pb-4">
-          <Link to="/" className="flex items-center gap-2.5">
-            <Compass className="h-5 w-5 text-gold" aria-hidden="true" />
-            <div>
-              <span className="block font-display text-lg font-bold tracking-wider">SAES</span>
-              <span className="block font-tech text-[9px] text-gold">TRAVEL &amp; HOLIDAYS</span>
-            </div>
+      <aside className="relative z-10 flex h-full w-[310px] max-w-[90vw] flex-col overflow-y-auto border-l border-ink/15 bg-cream p-5 text-ink shadow-editorial-lg">
+        <div className="flex items-center justify-between border-b border-ink/12 pb-4">
+          <Link to="/" className="leading-none">
+            <span className="block font-serif text-xl font-medium tracking-[0.14em] text-ink">
+              ZOLO
+            </span>
+            <span className="mt-0.5 block text-[10px] font-medium tracking-[0.08em] text-stone">
+              tours &amp; travels
+            </span>
           </Link>
           <button
             type="button"
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Close navigation menu"
-            className="rounded-full p-2 text-muted-grey hover:bg-ivory/10 hover:text-ivory"
+            className="rounded-md p-2 text-stone transition-colors hover:bg-ink/5 hover:text-ink"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <nav className="mt-5 flex-1 space-y-1.5" aria-label="Mobile navigation">
+        <nav className="mt-4 flex-1 divide-y divide-ink/8" aria-label="Mobile navigation">
           {[
             { label: t('nav.home'), to: '/' },
             { label: t('nav.destinations'), to: '/destinations' },
             { label: t('nav.groupTours'), to: '/group-tours' },
             { label: t('nav.services'), to: '/services' },
-            { label: 'Visa & Forex', to: '/visa' },
+            { label: 'Visa Assistance', to: '/visa' },
+            { label: 'Forex & Currency', to: '/forex' },
             { label: t('nav.offers'), to: '/offers' },
             { label: t('nav.about'), to: '/about' },
-            { label: 'Blog', to: '/blog' },
+            { label: 'Travel Journal', to: '/blog' },
             { label: 'Contact', to: '/contact' },
             { label: 'FAQ', to: '/faq' },
           ].map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className="block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-mist transition hover:bg-ivory/10 hover:text-gold"
+              className="block py-3 text-sm font-medium text-ink/90 transition-colors hover:text-terracotta-dark"
             >
               {item.label}
             </Link>
           ))}
 
-          {/* Expandable Packages */}
-          <div className="rounded-xl border border-ivory/10 bg-cinema-card/50">
+          <div className="py-2">
             <button
               type="button"
               aria-expanded={expandPackages}
               onClick={() => setExpandPackages((v) => !v)}
-              className="flex w-full items-center justify-between px-3 py-2.5 text-sm font-medium text-ivory"
+              className="flex w-full items-center justify-between py-1.5 text-sm font-medium text-ink"
             >
               <span>{t('nav.packages')}</span>
               <ChevronDown
-                className={`h-4 w-4 transition-transform ${expandPackages ? 'rotate-180 text-gold' : ''}`}
+                className={`h-4 w-4 text-stone transition-transform ${expandPackages ? 'rotate-180 text-terracotta-dark' : ''}`}
               />
             </button>
             {expandPackages && (
-              <div className="space-y-1 border-t border-ivory/10 px-3 py-2">
-                <Link to="/packages" className="block py-1 text-xs text-gold">
+              <div className="mt-2 space-y-1.5 border-l border-ink/15 pl-3.5">
+                <Link to="/packages" className="block py-1 text-xs font-medium text-terracotta-dark">
                   All Packages
                 </Link>
                 {PACKAGE_CATS.map((c) => (
                   <Link
                     key={c.to}
                     to={c.to}
-                    className="block py-1 text-xs text-slate-mist hover:text-gold"
+                    className="block py-1 text-xs text-stone hover:text-ink"
                   >
                     {c.label}
                   </Link>
@@ -139,25 +143,24 @@ export const MobileDrawer: React.FC = () => {
 
           <Link
             to="/search?type=flights"
-            className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-mist hover:bg-ivory/10 hover:text-gold"
+            className="flex items-center gap-2 py-3 text-sm font-medium text-ink/90 hover:text-terracotta-dark"
           >
-            <Search className="h-4 w-4 text-gold" />
-            <span>Search Flights &amp; Hotels</span>
+            <Search className="h-4 w-4 text-terracotta-dark" />
+            <span>Search Flights, Hotels &amp; More</span>
           </Link>
         </nav>
 
-        {/* Controls */}
-        <div className="mt-6 space-y-3 border-t border-ivory/10 pt-5">
-          <div className="grid grid-cols-2 gap-2">
+        <div className="mt-6 space-y-3 border-t border-ink/12 pt-5">
+          <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label htmlFor="mobile-lang" className="mb-1 block font-tech text-[9px] text-muted-grey">
+              <label htmlFor="mobile-lang" className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-stone">
                 Language
               </label>
               <select
                 id="mobile-lang"
                 value={language}
                 onChange={(e) => setLanguage(e.target.value as LanguageCode)}
-                className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-2.5 py-2 text-xs text-ivory"
+                className="w-full rounded-md border border-ink/15 bg-paper px-2.5 py-2 text-xs text-ink"
               >
                 <option value="en">English</option>
                 <option value="ta">Tamil</option>
@@ -167,14 +170,14 @@ export const MobileDrawer: React.FC = () => {
               </select>
             </div>
             <div>
-              <label htmlFor="mobile-currency" className="mb-1 block font-tech text-[9px] text-muted-grey">
+              <label htmlFor="mobile-currency" className="mb-1 block font-mono text-[10px] uppercase tracking-wider text-stone">
                 Currency (Est.)
               </label>
               <select
                 id="mobile-currency"
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-                className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-2.5 py-2 text-xs text-ivory"
+                className="w-full rounded-md border border-ink/15 bg-paper px-2.5 py-2 font-mono text-xs text-ink"
               >
                 {Object.keys(CURRENCY_CONFIG).map((code) => (
                   <option key={code} value={code}>
@@ -187,15 +190,15 @@ export const MobileDrawer: React.FC = () => {
 
           <Link
             to={accountTarget}
-            className="flex w-full items-center justify-center gap-2 rounded-full border border-ivory/20 py-2.5 text-xs font-medium text-ivory hover:border-gold hover:text-gold"
+            className="flex w-full items-center justify-center gap-2 rounded-md border border-ink/20 py-2.5 text-xs font-medium text-ink transition-colors hover:border-ink hover:bg-ink/5"
           >
-            <User className="h-4 w-4 text-gold" />
+            <User className="h-4 w-4 opacity-75" />
             <span>{user ? `${user.name.split(' ')[0]} — Portal` : 'Demo Login / Account'}</span>
           </Link>
 
           <Link
             to="/enquiry"
-            className="flex w-full items-center justify-center rounded-full bg-gold py-3 text-xs font-semibold uppercase tracking-wider text-obsidian hover:bg-gold-dark"
+            className="flex w-full items-center justify-center rounded-md bg-terracotta-dark py-3 text-xs font-medium tracking-wide text-cream hover:bg-[#8B4D33]"
           >
             {t('nav.planTrip')}
           </Link>

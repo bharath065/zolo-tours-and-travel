@@ -130,7 +130,7 @@ export const AdminBookings: React.FC = () => {
           <h2 className="flex items-center gap-2 font-display text-2xl uppercase text-amber-950">
             <AlertTriangle className="h-5 w-5 text-amber-600" /> Supplier Recovery Queue ({recoveryQueue.length})
           </h2>
-          <Badge variant="amber">Demo Reconciliation Workflow</Badge>
+          <Badge variant="amber" tone="light">Demo Reconciliation Workflow</Badge>
         </div>
 
         {recoveryQueue.length === 0 ? (
@@ -232,8 +232,8 @@ export const AdminBookings: React.FC = () => {
               <p><strong>Supplier:</strong> {selected.supplierName} — {selected.supplierStatus}</p>
             </div>
 
-            <div className="border-t border-ivory/10 pt-3">
-              <label htmlFor="adm-bk-status" className="mb-1.5 block font-tech text-[10px] text-gold">
+            <div className="border-t border-ink/12 pt-3">
+              <label htmlFor="adm-bk-status" className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone">
                 Update Demo Booking Status
               </label>
               <select
@@ -245,7 +245,7 @@ export const AdminBookings: React.FC = () => {
                   setSelected({ ...selected, status: nextStatus });
                   toast.success(`Demo status updated to ${nextStatus}`);
                 }}
-                className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-3 py-2 text-sm text-ivory"
+                className="w-full rounded-md border border-ink/16 bg-paper px-3 py-2 text-sm text-ink"
               >
                 {ALL_STATUSES.map((s) => (
                   <option key={s} value={s}>

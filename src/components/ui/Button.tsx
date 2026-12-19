@@ -2,35 +2,53 @@ import React from 'react';
 import { Loader2 } from 'lucide-react';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'ink';
   size?: 'sm' | 'md' | 'lg';
+  tone?: 'light' | 'dark';
   loading?: boolean;
   icon?: React.ReactNode;
   iconPosition?: 'left' | 'right';
 }
 
-const VARIANT_CLASSES: Record<NonNullable<ButtonProps['variant']>, string> = {
-  primary:
-    'bg-gold text-obsidian font-semibold hover:bg-gold-dark active:scale-[0.99] shadow-[0_8px_24px_rgba(230,182,79,0.22)]',
-  secondary:
-    'bg-cinema-card text-ivory border border-ivory/15 hover:border-gold/50 hover:bg-deep-teal',
-  outline:
-    'bg-transparent text-ivory border border-ivory/35 hover:border-gold hover:text-gold',
-  ghost: 'bg-transparent text-ivory/80 hover:text-ivory hover:bg-ivory/10',
-  danger: 'bg-rose-600/90 text-white hover:bg-rose-500 border border-rose-400/30',
-};
-
 const SIZE_CLASSES: Record<NonNullable<ButtonProps['size']>, string> = {
   sm: 'px-3.5 py-2 text-xs gap-1.5',
   md: 'px-5 py-2.5 text-sm gap-2',
-  lg: 'px-7 py-3.5 text-sm gap-2.5',
+  lg: 'px-6 py-3 text-sm gap-2.5',
 };
+
+function getVariantClasses(
+  variant: NonNullable<ButtonProps['variant']>,
+  tone: NonNullable<ButtonProps['tone']>,
+): string {
+  switch (variant) {
+    case 'primary':
+      // Deep terracotta passes WCAG AA (5.1:1) with #FAF8F2 text on both light and dark surfaces.
+      return 'bg-terracotta-dark text-cream font-medium hover:bg-[#8B4D33] border border-terracotta-dark/90 shadow-sm';
+    case 'ink':
+      return 'bg-ink text-paper font-medium hover:bg-forest border border-ink shadow-sm';
+    case 'secondary':
+      return tone === 'light'
+        ? 'bg-cream text-ink border border-ink/15 hover:border-ink/40 hover:bg-paper font-medium'
+        : 'bg-cinema-card text-ivory border border-ivory/18 hover:border-brass-light/60 hover:bg-forest font-medium';
+    case 'outline':
+      return tone === 'light'
+        ? 'bg-transparent text-ink border border-ink/25 hover:border-ink hover:bg-ink/5 font-medium'
+        : 'bg-transparent text-ivory border border-ivory/35 hover:border-ivory hover:bg-ivory/10 font-medium';
+    case 'ghost':
+      return tone === 'light'
+        ? 'bg-transparent text-ink/80 hover:text-ink hover:bg-ink/5 font-medium'
+        : 'bg-transparent text-ivory/85 hover:text-ivory hover:bg-ivory/10 font-medium';
+    case 'danger':
+      return 'bg-[#8F2D2D] text-cream hover:bg-[#762424] border border-[#8F2D2D] font-medium';
+  }
+}
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
       variant = 'primary',
       size = 'md',
+      tone = 'dark',
       loading = false,
       icon,
       iconPosition = 'left',
@@ -47,11 +65,11 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         type={type}
         disabled={disabled || loading}
-        className={`inline-flex items-center justify-center rounded-full tracking-wide transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+        className={`inline-flex items-center justify-center rounded-md tracking-[0.01em] transition-[background-color,border-color,color,transform] duration-150 ease-out-editorial active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${getVariantClasses(variant, tone)} ${SIZE_CLASSES[size]} ${className}`}
         {...rest}
       >
         {loading ? (
-          <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" />
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
         ) : (
           icon && iconPosition === 'left' && <span className="shrink-0">{icon}</span>
         )}

@@ -10,48 +10,47 @@ export const EnquiryPage: React.FC = () => {
   const pkg = searchParams.get('package') || '';
 
   return (
-    <div className="bg-obsidian pb-20 pt-28 text-ivory">
+    <div className="bg-paper pb-20 pt-24 text-ink sm:pt-28">
       <SEO title="Plan Your Trip — Enquiry" path="/enquiry" />
 
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
-            <p className="font-tech text-[11px] text-gold">BESPOKE HOLIDAY DESIGN</p>
-            <h1 className="font-display text-5xl font-bold uppercase leading-[0.95] text-ivory sm:text-6xl">
-              Plan Your Journey With SAES
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta-dark">
+              Tailor-Made Trip Brief
+            </p>
+            <h1 className="font-serif text-4xl font-medium leading-[1.08] tracking-tight text-ink sm:text-5xl">
+              Plan Your Journey With Zolo tours &amp; travels
             </h1>
-            <p className="text-sm leading-relaxed text-slate-mist sm:text-base">
-              Share your destination wishes, preferred travel window, and comfort style. In this frontend demonstration, your submission creates a local enquiry reference viewable inside the Admin Enquiries console.
+            <p className="text-sm leading-relaxed text-stone sm:text-base">
+              Share your destination wishes, preferred travel window, dietary or accessibility needs, and comfort level. In this frontend demonstration, your submission creates a local enquiry reference viewable inside the Admin Enquiries console.
             </p>
 
-            <div className="space-y-4 pt-2">
+            <div className="divide-y divide-ink/12 border-y border-ink/12">
               {[
                 {
-                  icon: <Compass className="h-5 w-5" />,
+                  icon: <Compass className="h-4 w-4" />,
                   title: 'Tailored Pacing',
                   desc: 'Honeymoons, multi-generational family circuits, cruises, or corporate retreats.',
                 },
                 {
-                  icon: <ShieldCheck className="h-5 w-5" />,
-                  title: 'Transparent Breakdown',
-                  desc: 'Clear inclusions, visa checklists, and illustrative forex guidance.',
+                  icon: <ShieldCheck className="h-4 w-4" />,
+                  title: 'Clear Breakdown',
+                  desc: 'Inclusions, visa checklists, and illustrative forex guidance in one brief.',
                 },
                 {
-                  icon: <Headphones className="h-5 w-5" />,
-                  title: 'Dedicated Concierge Concept',
-                  desc: 'Sample end-to-end itinerary coordination from Indian departure cities.',
+                  icon: <Headphones className="h-4 w-4" />,
+                  title: 'Dedicated Planning Desk',
+                  desc: 'Coordinated around your departure city, timing, and accessibility preferences.',
                 },
               ].map((item) => (
-                <div
-                  key={item.title}
-                  className="flex items-start gap-4 rounded-2xl border border-ivory/10 bg-cinema-card p-4"
-                >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/15 text-gold">
+                <div key={item.title} className="flex items-start gap-4 py-4">
+                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-ink/12 bg-cream text-terracotta-dark">
                     {item.icon}
                   </div>
                   <div>
-                    <h2 className="font-display text-lg uppercase text-ivory">{item.title}</h2>
-                    <p className="mt-1 text-xs text-muted-grey">{item.desc}</p>
+                    <h2 className="font-serif text-lg font-medium text-ink">{item.title}</h2>
+                    <p className="mt-0.5 text-xs leading-relaxed text-stone">{item.desc}</p>
                   </div>
                 </div>
               ))}

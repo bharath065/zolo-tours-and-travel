@@ -85,7 +85,7 @@ export const DashboardOverview: React.FC = () => {
         <div className="rounded-3xl bg-obsidian p-6 text-ivory shadow-lg lg:col-span-7">
           <div className="flex items-center justify-between">
             <Badge variant="gold">Featured Local Booking</Badge>
-            {nextTrip && <BookingStatusBadge status={nextTrip.status} />}
+            {nextTrip && <BookingStatusBadge status={nextTrip.status} tone="dark" />}
           </div>
 
           {nextTrip ? (

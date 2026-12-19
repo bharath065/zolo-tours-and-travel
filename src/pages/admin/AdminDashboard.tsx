@@ -58,7 +58,7 @@ export const AdminDashboard: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-3">
-          <Badge variant="amber">Demo Analytics</Badge>
+          <Badge variant="amber" tone="light">Demo Analytics</Badge>
           <select
             aria-label="Chart period"
             value={period}

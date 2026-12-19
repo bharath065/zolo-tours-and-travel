@@ -232,19 +232,19 @@ export const B2BSubAgents: React.FC = () => {
               type="text"
               value={editAgent.agencyName}
               onChange={(e) => setEditAgent({ ...editAgent, agencyName: e.target.value })}
-              className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-3.5 py-2 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2 text-sm text-ink"
             />
             <input
               type="text"
               value={editAgent.contactName}
               onChange={(e) => setEditAgent({ ...editAgent, contactName: e.target.value })}
-              className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-3.5 py-2 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2 text-sm text-ink"
             />
             <input
               type="email"
               value={editAgent.email}
               onChange={(e) => setEditAgent({ ...editAgent, email: e.target.value })}
-              className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-3.5 py-2 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2 text-sm text-ink"
             />
             <Button type="submit">Save Changes</Button>
           </form>

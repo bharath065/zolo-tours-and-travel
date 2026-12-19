@@ -24,7 +24,7 @@ export const INITIAL_DEMO_BOOKINGS: BookingRecord[] = [
     totalPayableInr: 74629,
     paymentMethod: 'UPI',
     paymentStatus: 'Verified (Demo)',
-    supplierName: 'SAES Curated Holidays (Demo)',
+    supplierName: 'Zolo Curated Holidays (Demo)',
     supplierStatus: 'Confirmed (Demo)',
     status: 'confirmed',
     createdAt: addDaysIso(-4),
@@ -120,7 +120,7 @@ export function getSupplierDemoLabel(serviceType: SearchServiceType | 'package')
     case 'cruises':
       return 'Cordelia / Maritime Desk (Demo)';
     default:
-      return 'SAES Curated Holidays (Demo)';
+      return 'Zolo Curated Holidays (Demo)';
   }
 }
 

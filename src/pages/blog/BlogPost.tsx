@@ -18,13 +18,13 @@ export const BlogPost: React.FC = () => {
 
   if (!post) {
     return (
-      <div className="bg-obsidian px-4 pb-20 pt-32 text-ivory">
+      <div className="bg-paper px-4 pb-20 pt-32 text-ink">
         <SEO title="Article Not Found" noIndex />
         <div className="mx-auto max-w-2xl">
           <EmptyState
             title="Article Not Found"
             description="The requested article could not be located in our local editorial dataset."
-            actionLabel="Back to Blog"
+            actionLabel="Back to Travel Journal"
             onAction={() => navigate('/blog')}
           />
         </div>
@@ -45,53 +45,74 @@ export const BlogPost: React.FC = () => {
   };
 
   return (
-    <div className="bg-obsidian pb-20 pt-24 text-ivory">
-      <SEO title={post.title} description={post.excerpt} path={`/blog/${post.slug}`} image={post.coverImage} />
+    <div className="bg-paper pb-20 pt-24 text-ink sm:pt-28">
+      <SEO
+        title={post.title}
+        description={post.excerpt}
+        path={`/blog/${post.slug}`}
+        image={post.coverImage}
+      />
 
-      <article className="mx-auto max-w-[960px] px-4 sm:px-6 lg:px-10">
-        <Link to="/blog" className="inline-flex items-center gap-2 text-xs font-medium text-gold hover:underline">
+      <article className="mx-auto max-w-[780px] px-4 sm:px-6 lg:px-10">
+        <Link
+          to="/blog"
+          className="inline-flex items-center gap-2 text-xs font-medium text-terracotta-dark hover:underline"
+        >
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Travel Journal
         </Link>
 
-        <div className="mt-5">
-          <Badge variant="gold">{post.category}</Badge>
-          <h1 className="mt-3 font-display text-4xl font-bold uppercase leading-tight text-ivory sm:text-5xl">
+        <div className="mt-6">
+          <Badge variant="gold" tone="light">
+            {post.category}
+          </Badge>
+          <h1 className="mt-3 font-serif text-4xl font-medium leading-[1.12] tracking-tight text-ink sm:text-5xl">
             {post.title}
           </h1>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-y border-ivory/10 py-3 text-xs text-muted-grey">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-y border-ink/12 py-3 text-xs text-stone">
             <div className="flex flex-wrap items-center gap-4">
               <span className="inline-flex items-center gap-1.5">
-                <User className="h-3.5 w-3.5 text-gold" /> {post.author}
+                <User className="h-3.5 w-3.5 text-brass-dark" /> {post.author}
+              </span>
+              <span className="inline-flex items-center gap-1.5 tabular-nums">
+                <Calendar className="h-3.5 w-3.5 text-brass-dark" />
+                {formatReadableDate(post.publishedAt)}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5 text-gold" /> {formatReadableDate(post.publishedAt)}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-gold" /> {post.readTime}
+                <Clock className="h-3.5 w-3.5 text-brass-dark" /> {post.readTime}
               </span>
             </div>
-            <Button size="sm" variant="outline" icon={<Share2 className="h-3.5 w-3.5" />} onClick={handleShare}>
+            <Button
+              size="sm"
+              variant="outline"
+              tone="light"
+              icon={<Share2 className="h-3.5 w-3.5" />}
+              onClick={handleShare}
+            >
               Share
             </Button>
           </div>
         </div>
 
-        <div className="mt-6 overflow-hidden rounded-3xl border border-ivory/10">
-          <SafeImage src={post.coverImage} alt={post.title} className="max-h-[460px] w-full object-cover" />
+        <div className="mt-7 overflow-hidden rounded-lg border border-ink/14">
+          <SafeImage
+            src={post.coverImage}
+            alt={post.title}
+            className="max-h-[460px] w-full object-cover"
+          />
         </div>
 
-        <div className="mt-8 space-y-5 text-base leading-relaxed text-slate-mist">
+        <div className="mt-9 space-y-5 text-[17px] leading-[1.75] text-ink/88">
           {post.content.map((para, idx) => (
             <p key={idx}>{para}</p>
           ))}
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-2 border-t border-ivory/10 pt-6">
+        <div className="mt-9 flex flex-wrap gap-2 border-t border-ink/12 pt-6">
           {post.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-ivory/15 bg-cinema-card px-3 py-1 text-xs text-muted-grey"
+              className="rounded-sm border border-ink/12 bg-cream px-2.5 py-1 font-mono text-[10px] text-stone"
             >
               #{tag}
             </span>
@@ -99,20 +120,22 @@ export const BlogPost: React.FC = () => {
         </div>
 
         {related.length > 0 && (
-          <section className="mt-14 border-t border-ivory/10 pt-10">
-            <h2 className="font-display text-2xl uppercase text-ivory">More Travel Stories</h2>
-            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <section className="mt-14 border-t border-ink/12 pt-10">
+            <h2 className="font-serif text-2xl font-medium text-ink">More from the journal</h2>
+            <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
               {related.map((r) => (
                 <Link
                   key={r.id}
                   to={`/blog/${r.slug}`}
-                  className="group overflow-hidden rounded-3xl border border-ivory/10 bg-cinema-card p-5 hover:border-gold/50 transition"
+                  className="group rounded-lg border border-ink/14 bg-cream p-5 transition-colors hover:border-ink/35"
                 >
-                  <Badge variant="slate">{r.category}</Badge>
-                  <h3 className="mt-2 font-display text-xl uppercase text-ivory group-hover:text-gold">
+                  <Badge variant="slate" tone="light">
+                    {r.category}
+                  </Badge>
+                  <h3 className="mt-2.5 font-serif text-xl font-medium text-ink group-hover:text-terracotta-dark">
                     {r.title}
                   </h3>
-                  <p className="mt-1.5 text-xs text-muted-grey">{r.readTime}</p>
+                  <p className="mt-1.5 text-xs text-stone">{r.readTime}</p>
                 </Link>
               ))}
             </div>

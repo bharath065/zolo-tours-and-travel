@@ -32,7 +32,7 @@ export const B2BCommissions: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-3">
-          <Badge variant="amber">Sample Data</Badge>
+          <Badge variant="amber" tone="light">Sample Data</Badge>
           <select
             aria-label="Filter commission month"
             value={selectedMonth}

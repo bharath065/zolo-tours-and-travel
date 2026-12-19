@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 export interface TabOption {
   id: string;
@@ -14,17 +14,38 @@ export const Tabs: React.FC<{
   activeId: string;
   onChange: (id: string) => void;
   variant?: 'pill' | 'underline';
+  tone?: 'dark' | 'light';
   className?: string;
-}> = ({ tabs, activeId, onChange, variant = 'pill', className = '' }) => {
+}> = ({ tabs, activeId, onChange, variant = 'pill', tone = 'dark', className = '' }) => {
   return (
     <div
       role="tablist"
       className={`flex flex-wrap items-center gap-2 ${
-        variant === 'underline' ? 'border-b border-ivory/10 pb-1' : ''
+        variant === 'underline'
+          ? `border-b ${tone === 'light' ? 'border-ink/12' : 'border-ivory/12'} pb-0.5`
+          : ''
       } ${className}`}
     >
       {tabs.map((tab) => {
         const active = tab.id === activeId;
+        const pillClass =
+          tone === 'light'
+            ? active
+              ? 'bg-ink text-paper border border-ink'
+              : 'bg-cream text-ink/80 border border-ink/14 hover:border-ink/35 hover:text-ink'
+            : active
+              ? 'bg-ivory text-ink border border-ivory'
+              : 'bg-midnight/70 text-slate-mist border border-ivory/14 hover:border-ivory/35 hover:text-ivory';
+
+        const underlineClass =
+          tone === 'light'
+            ? active
+              ? 'text-ink'
+              : 'text-stone hover:text-ink'
+            : active
+              ? 'text-ivory'
+              : 'text-slate-mist hover:text-ivory';
+
         return (
           <button
             key={tab.id}
@@ -34,29 +55,29 @@ export const Tabs: React.FC<{
             onClick={() => onChange(tab.id)}
             className={
               variant === 'pill'
-                ? `inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-all ${
-                    active
-                      ? 'bg-gold text-obsidian shadow-gold-glow'
-                      : 'bg-cinema-card/80 text-slate-mist border border-ivory/10 hover:border-gold/40 hover:text-ivory'
-                  }`
-                : `relative inline-flex items-center gap-2 px-3 py-2.5 text-sm font-medium transition-colors ${
-                    active ? 'text-gold' : 'text-muted-grey hover:text-ivory'
-                  }`
+                ? `inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-colors duration-150 ${pillClass}`
+                : `relative inline-flex items-center gap-2 px-3.5 py-2.5 text-sm font-medium transition-colors duration-150 ${underlineClass}`
             }
           >
             {tab.icon}
             <span>{tab.label}</span>
             {typeof tab.count === 'number' && (
               <span
-                className={`rounded-full px-1.5 py-0.5 text-[10px] font-mono ${
-                  active ? 'bg-obsidian/20 text-obsidian' : 'bg-ivory/10 text-muted-grey'
+                className={`rounded-sm px-1.5 py-0.5 font-mono text-[10px] tabular-nums ${
+                  active
+                    ? tone === 'light'
+                      ? 'bg-paper/20 text-paper'
+                      : 'bg-ink/15 text-ink'
+                    : tone === 'light'
+                      ? 'bg-ink/6 text-stone'
+                      : 'bg-ivory/10 text-slate-mist'
                 }`}
               >
                 {tab.count}
               </span>
             )}
             {variant === 'underline' && active && (
-              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gold rounded-full" />
+              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-terracotta-dark" />
             )}
           </button>
         );
@@ -78,8 +99,9 @@ export const Accordion: React.FC<{
   defaultOpenIds?: string[];
   className?: string;
   theme?: 'dark' | 'light';
-}> = ({ items, allowMultiple = true, defaultOpenIds = [], className = '', theme = 'dark' }) => {
+}> = ({ items, allowMultiple = true, defaultOpenIds = [], className = '', theme = 'light' }) => {
   const [openIds, setOpenIds] = useState<string[]>(defaultOpenIds);
+  const reduceMotion = useReducedMotion();
 
   const toggle = (id: string) => {
     setOpenIds((prev) => {
@@ -91,15 +113,15 @@ export const Accordion: React.FC<{
 
   const containerCls =
     theme === 'light'
-      ? 'border border-obsidian/10 bg-white text-obsidian'
-      : 'border border-ivory/10 bg-cinema-card/70 text-ivory';
+      ? 'border border-ink/14 bg-cream text-ink'
+      : 'border border-ivory/12 bg-midnight/80 text-ivory';
 
   return (
     <div className={`space-y-3 ${className}`}>
       {items.map((item) => {
         const isOpen = openIds.includes(item.id);
         return (
-          <div key={item.id} className={`overflow-hidden rounded-2xl transition-colors ${containerCls}`}>
+          <div key={item.id} className={`overflow-hidden rounded-lg transition-colors ${containerCls}`}>
             <button
               type="button"
               aria-expanded={isOpen}
@@ -111,7 +133,7 @@ export const Accordion: React.FC<{
                 {item.subtitle && (
                   <div
                     className={`mt-1 text-xs ${
-                      theme === 'light' ? 'text-obsidian/60' : 'text-muted-grey'
+                      theme === 'light' ? 'text-stone' : 'text-slate-mist'
                     }`}
                   >
                     {item.subtitle}
@@ -119,8 +141,8 @@ export const Accordion: React.FC<{
                 )}
               </div>
               <ChevronDown
-                className={`h-4 w-4 shrink-0 transition-transform duration-300 ${
-                  isOpen ? 'rotate-180 text-gold' : 'opacity-60'
+                className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                  isOpen ? 'rotate-180 text-terracotta-dark' : 'opacity-60'
                 }`}
                 aria-hidden="true"
               />
@@ -128,16 +150,16 @@ export const Accordion: React.FC<{
             <AnimatePresence initial={false}>
               {isOpen && (
                 <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.25, ease: 'easeInOut' }}
+                  initial={reduceMotion ? false : { opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.24, ease: [0.23, 1, 0.32, 1] }}
                   className="overflow-hidden"
                 >
                   <div
                     className={`border-t px-5 py-4 text-sm leading-relaxed ${
                       theme === 'light'
-                        ? 'border-obsidian/10 text-obsidian/80'
+                        ? 'border-ink/10 text-ink/80'
                         : 'border-ivory/10 text-slate-mist'
                     }`}
                   >

@@ -15,7 +15,7 @@ const PRIVACY_SECTIONS: PolicySection[] = [
     id: 'overview',
     heading: '1. Overview & Demo Data Handling',
     paragraphs: [
-      'This Privacy Policy template outlines how SAES Tours & Travels intends to handle traveller contact, passport, and itinerary preferences once connected to production backend services.',
+      'This Privacy Policy template outlines how Zolo tours & travels intends to handle traveller contact, passport, and itinerary preferences once connected to production backend services.',
       'In this current frontend demonstration, entered booking records, wishlists, and enquiries are stored exclusively in browser local storage and are not transmitted to external servers.',
     ],
   },
@@ -111,68 +111,74 @@ export const PolicyPage: React.FC = () => {
           };
 
   return (
-    <div className="bg-obsidian pb-20 pt-28 text-ivory">
+    <div className="bg-paper pb-20 pt-24 text-ink sm:pt-28">
       <SEO title={config.title} path={pathname} />
 
-      <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-10">
-        <div className="border-b border-ivory/10 pb-8">
-          <Badge variant="amber">{config.badge}</Badge>
-          <h1 className="mt-3 font-display text-5xl font-bold uppercase text-ivory sm:text-6xl">
+      <div className="mx-auto max-w-[1060px] px-4 sm:px-6 lg:px-10">
+        <div className="border-b border-ink/12 pb-8">
+          <Badge variant="amber" tone="light">
+            {config.badge}
+          </Badge>
+          <h1 className="mt-3 font-serif text-4xl font-medium tracking-tight text-ink sm:text-5xl">
             {config.title}
           </h1>
-          <p className="mt-2 font-mono text-xs text-muted-grey">
-            Template Updated On: December 2026 • Subject to Business &amp; Legal Review
+          <p className="mt-2 font-mono text-xs text-stone">
+            Template Updated On: December 2026 · Subject to Business &amp; Legal Review
           </p>
         </div>
 
-        <div className="mt-6 flex items-start gap-3 rounded-2xl border border-amber-400/35 bg-amber-500/10 p-4 text-xs text-amber-200">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+        <div className="mt-6 flex items-start gap-3 rounded-lg border border-brass/45 bg-[#F2E9D5] p-4 text-xs text-[#5F4B26]">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#8F6D34]" />
           <span>
             This page presents editable placeholder policy language for frontend demonstration only and does not represent approved contractual terms or legal advice.
           </span>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Table of Contents */}
           <aside className="lg:col-span-4">
-            <div className="sticky top-24 rounded-3xl border border-ivory/10 bg-cinema-card p-6">
-              <div className="flex items-center gap-2 font-tech text-[10px] text-gold">
+            <div className="sticky top-24 rounded-lg border border-ink/14 bg-cream p-6">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-brass-dark">
                 <FileText className="h-3.5 w-3.5" /> Contents
               </div>
               <ul className="mt-4 space-y-2.5 text-sm">
                 {config.sections.map((s) => (
                   <li key={s.id}>
-                    <a href={`#${s.id}`} className="text-slate-mist hover:text-gold transition">
+                    <a
+                      href={`#${s.id}`}
+                      className="text-stone transition-colors hover:text-terracotta-dark"
+                    >
                       {s.heading}
                     </a>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-6 space-y-2 border-t border-ivory/10 pt-4 text-xs">
-                <Link to="/privacy-policy" className="block text-gold hover:underline">
+              <div className="mt-6 space-y-2 border-t border-ink/10 pt-4 text-xs font-medium">
+                <Link to="/privacy-policy" className="block text-terracotta-dark hover:underline">
                   Privacy Policy →
                 </Link>
-                <Link to="/terms" className="block text-gold hover:underline">
+                <Link to="/terms" className="block text-terracotta-dark hover:underline">
                   Terms &amp; Conditions →
                 </Link>
-                <Link to="/cancellation-policy" className="block text-gold hover:underline">
+                <Link
+                  to="/cancellation-policy"
+                  className="block text-terracotta-dark hover:underline"
+                >
                   Cancellation Policy →
                 </Link>
               </div>
             </div>
           </aside>
 
-          {/* Content */}
           <div className="space-y-6 lg:col-span-8">
             {config.sections.map((sec) => (
               <section
                 id={sec.id}
                 key={sec.id}
-                className="rounded-3xl border border-ivory/10 bg-cinema-card p-7"
+                className="rounded-lg border border-ink/14 bg-cream p-7"
               >
-                <h2 className="font-display text-2xl uppercase text-gold">{sec.heading}</h2>
-                <div className="mt-4 space-y-3 text-sm leading-relaxed text-slate-mist">
+                <h2 className="font-serif text-2xl font-medium text-ink">{sec.heading}</h2>
+                <div className="mt-4 space-y-3 text-sm leading-relaxed text-ink/82">
                   {sec.paragraphs.map((p, idx) => (
                     <p key={idx}>{p}</p>
                   ))}

@@ -3,14 +3,16 @@ import { Compass, X } from 'lucide-react';
 import { Button } from './Button';
 
 export const LoadingScreen: React.FC<{ message?: string }> = ({
-  message = 'Curating your journey...',
+  message = 'Preparing your itinerary view...',
 }) => (
-  <div className="flex min-h-[60vh] flex-col items-center justify-center bg-obsidian px-6 text-center">
-    <div className="relative flex h-16 w-16 items-center justify-center rounded-full border border-gold/40 bg-cinema-card shadow-gold-glow">
-      <Compass className="h-8 w-8 animate-spin text-gold" style={{ animationDuration: '4s' }} />
+  <div className="flex min-h-[65vh] flex-col items-center justify-center bg-paper px-6 text-center text-ink">
+    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/20 bg-cream">
+      <Compass className="h-5 w-5 animate-spin text-brass-dark" style={{ animationDuration: '5s' }} />
     </div>
-    <p className="mt-5 font-tech text-xs tracking-[0.22em] text-gold">SAES TOURS &amp; TRAVELS</p>
-    <p className="mt-2 text-sm text-muted-grey">{message}</p>
+    <p className="mt-5 font-serif text-lg tracking-tight text-ink">
+      Zolo <span className="text-stone">tours &amp; travels</span>
+    </p>
+    <p className="mt-1.5 text-sm text-stone">{message}</p>
   </div>
 );
 
@@ -20,15 +22,30 @@ export const EmptyState: React.FC<{
   description: string;
   actionLabel?: string;
   onAction?: () => void;
-}> = ({ icon, title, description, actionLabel, onAction }) => (
-  <div className="flex flex-col items-center justify-center rounded-3xl border border-ivory/10 bg-cinema-card/60 px-6 py-14 text-center">
+  tone?: 'dark' | 'light';
+}> = ({ icon, title, description, actionLabel, onAction, tone = 'light' }) => (
+  <div
+    className={`flex flex-col items-center justify-center rounded-lg border px-6 py-14 text-center ${
+      tone === 'light'
+        ? 'border-ink/14 bg-cream text-ink'
+        : 'border-ivory/14 bg-midnight text-ivory'
+    }`}
+  >
     {icon && (
-      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-gold/30 bg-gold/10 text-gold">
+      <div
+        className={`mb-4 flex h-12 w-12 items-center justify-center rounded-md border ${
+          tone === 'light'
+            ? 'border-ink/12 bg-paper text-brass-dark'
+            : 'border-ivory/15 bg-cinema-card text-brass-light'
+        }`}
+      >
         {icon}
       </div>
     )}
-    <h3 className="font-display text-2xl uppercase tracking-wide text-ivory">{title}</h3>
-    <p className="mt-2 max-w-md text-sm text-muted-grey">{description}</p>
+    <h3 className="font-serif text-2xl font-medium tracking-tight">{title}</h3>
+    <p className={`mt-2 max-w-md text-sm ${tone === 'light' ? 'text-stone' : 'text-slate-mist'}`}>
+      {description}
+    </p>
     {actionLabel && onAction && (
       <Button className="mt-6" onClick={onAction}>
         {actionLabel}
@@ -57,23 +74,23 @@ export const Modal: React.FC<{
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={title}
       onClick={onClose}
     >
       <div
-        className={`relative max-h-[90vh] w-full overflow-y-auto rounded-3xl border border-ivory/15 bg-midnight p-6 text-ivory shadow-cinema ${maxWidthClass}`}
+        className={`relative max-h-[90vh] w-full overflow-y-auto rounded-lg border border-ink/15 bg-cream p-6 text-ink shadow-editorial-lg ${maxWidthClass}`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-4 flex items-center justify-between gap-4 border-b border-ivory/10 pb-3">
-          <h3 className="font-display text-xl uppercase tracking-wide text-ivory">{title}</h3>
+        <div className="mb-5 flex items-center justify-between gap-4 border-b border-ink/12 pb-3.5">
+          <h3 className="font-serif text-xl font-medium tracking-tight text-ink">{title}</h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-full p-2 text-muted-grey transition hover:bg-ivory/10 hover:text-ivory"
+            className="rounded-md p-2 text-stone transition-colors hover:bg-ink/5 hover:text-ink"
           >
             <X className="h-4 w-4" />
           </button>
@@ -92,13 +109,13 @@ export const SafeImage: React.FC<
   if (failed || !src) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-deep-teal via-midnight to-obsidian p-4 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-forest via-midnight to-obsidian p-4 text-center ${className}`}
         role="img"
         aria-label={alt || fallbackLabel || 'Destination visual'}
       >
-        <Compass className="h-8 w-8 text-gold/60" aria-hidden="true" />
+        <Compass className="h-7 w-7 text-brass-light/70" aria-hidden="true" />
         {(fallbackLabel || alt) && (
-          <span className="mt-2 font-display text-sm uppercase tracking-wider text-ivory/70">
+          <span className="mt-2 font-serif text-sm text-ivory/80">
             {fallbackLabel || alt}
           </span>
         )}

@@ -1,7 +1,7 @@
 {
   "brand": {
-    "name": "SAES",
-    "subtitle": "TRAVEL & HOLIDAYS",
+    "name": "ZOLO",
+    "subtitle": "tours & travels",
     "tagline": "From India to Anywhere in the World."
   },
   "nav": {
@@ -49,16 +49,16 @@
     "anyBudget": "Any Budget"
   },
   "sections": {
-    "discoverWorld": "DISCOVER THE WORLD",
-    "discoverSubtitle": "Every destination has a story. Find the one that belongs to you.",
-    "worldYours": "THE WORLD IS YOURS TO EXPLORE",
-    "worldSubtitle": "From the landscapes of India to the world's most extraordinary destinations, discover where your next journey begins.",
-    "travelBeyond": "TRAVEL BEYOND EXPECTATIONS",
-    "trendingPackages": "TRENDING JOURNEYS",
-    "whySaes": "WHY CHOOSE SAES",
-    "testimonials": "TRAVELLER STORIES (SAMPLE)",
-    "nextAdventure": "YOUR NEXT ADVENTURE STARTS HERE.",
-    "nextAdventureSub": "Let SAES turn your travel dreams into extraordinary experiences.",
+    "discoverWorld": "Discover the World",
+    "discoverSubtitle": "Every destination has a rhythm of its own. Choose the route that fits yours.",
+    "worldYours": "The World is Yours to Explore",
+    "worldSubtitle": "From India's backwaters and alpine passes to global capitals, trace where your next journey begins.",
+    "travelBeyond": "Travel by Atmosphere",
+    "trendingPackages": "Trending Journeys",
+    "whySaes": "Why Zolo",
+    "testimonials": "Traveller Stories (Sample)",
+    "nextAdventure": "Your next journey starts with a conversation.",
+    "nextAdventureSub": "Share your pace, season, and interests — Zolo tours & travels will shape the itinerary around you.",
     "planHoliday": "Plan Your Holiday",
     "exploreDestinations": "Explore Destinations"
   },

@@ -56,7 +56,7 @@ export interface AdminSettingsState {
 }
 
 const DEFAULT_ADMIN_SETTINGS: AdminSettingsState = {
-  siteName: 'SAES Tours & Travels',
+  siteName: 'Zolo tours & travels',
   defaultCurrency: 'INR',
   defaultLanguage: 'English',
   timezone: 'IST',
@@ -198,7 +198,7 @@ export const useCatalogStore = create<CatalogState>((set, get) => ({
       id: `enq-${Date.now()}`,
       reference: `ENQ-2026-${refNum}`,
       status: 'Open',
-      assignedAgent: 'SAES Holidays Desk (Unassigned)',
+      assignedAgent: 'Zolo Holidays Desk (Unassigned)',
       createdAt: new Date().toISOString().split('T')[0],
       internalNotes: ['Frontend demonstration enquiry captured locally.'],
     };

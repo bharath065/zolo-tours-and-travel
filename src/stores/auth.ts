@@ -22,11 +22,11 @@ const DEFAULT_DEMO_USERS: Record<UserRole, DemoUser> = {
     city: 'Chennai',
     role: 'agent',
     agentId: 'AGT-00142',
-    agencyName: 'SAES Partner Holidays (Demo)',
+    agencyName: 'Zolo Partner Holidays (Demo)',
   },
   admin: {
     id: 'adm-1',
-    name: 'SAES Operations Lead (Admin Demo)',
+    name: 'Zolo Operations Lead (Admin Demo)',
     email: 'admin@saestravels.com',
     phone: '+91 98400 00001',
     city: 'Chennai',

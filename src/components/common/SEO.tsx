@@ -11,13 +11,15 @@ interface SEOProps {
 
 export const SEO: React.FC<SEOProps> = ({
   title,
-  description = 'SAES Tours & Travels — From India to Anywhere in the World. Curated domestic and international holidays, flights, hotels, cruises, visas & forex.',
+  description = 'Zolo tours & travels — Curated domestic and international holidays, flights, hotels, trains, buses, cruises, visa assistance & forex planning from India.',
   path = '/',
   image = 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80',
   noIndex = false,
 }) => {
-  const fullTitle = title.includes('SAES') ? title : `${title} | SAES Tours & Travels`;
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://saestravels.example';
+  const fullTitle = title.toLowerCase().includes('zolo')
+    ? title
+    : `${title} | Zolo tours & travels`;
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://zolotravels.example';
   const canonicalUrl = `${origin}${path.startsWith('/') ? path : `/${path}`}`;
 
   return (
@@ -25,7 +27,7 @@ export const SEO: React.FC<SEOProps> = ({
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={canonicalUrl} />
-      <meta property="og:site_name" content="SAES Tours & Travels" />
+      <meta property="og:site_name" content="Zolo tours & travels" />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content="website" />

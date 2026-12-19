@@ -61,33 +61,41 @@ export const OffersPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-obsidian pb-20 pt-28 text-ivory">
+    <div className="bg-paper pb-20 pt-24 text-ink sm:pt-28">
       <SEO title="Offers & Promotions (Sample)" path="/offers" />
 
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col justify-between gap-6 border-b border-ivory/10 pb-8 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-ink/12 pb-8 md:flex-row md:items-end">
           <div>
-            <p className="font-tech text-[11px] text-gold">SAMPLE PROMOTIONAL CAMPAIGNS</p>
-            <h1 className="mt-2 font-display text-5xl font-bold uppercase text-ivory sm:text-6xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta-dark">
+              Sample Promotional Campaigns
+            </p>
+            <h1 className="mt-2 font-serif text-4xl font-medium tracking-tight text-ink sm:text-6xl">
               Offers &amp; Travel Privileges
             </h1>
-            <p className="mt-3 max-w-2xl text-sm text-slate-mist">
+            <p className="mt-3 max-w-2xl text-sm text-stone">
               All campaigns use future-relative demonstration dates and local promo validation—no live discount engine is connected.
             </p>
           </div>
-          <Badge variant="amber">Sample Campaigns (Demo)</Badge>
+          <Badge variant="amber" tone="light">
+            Sample Campaigns · Demo
+          </Badge>
         </div>
 
-        {/* Interactive Demo Coupon Validator */}
-        <div className="mt-10 grid grid-cols-1 gap-6 rounded-3xl border border-gold/30 bg-cinema-card p-6 sm:p-8 lg:grid-cols-12">
+        {/* Demo Coupon Validator */}
+        <div className="mt-10 grid grid-cols-1 gap-6 rounded-lg border border-ink/16 bg-cream p-6 sm:p-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="font-tech text-[10px] text-gold">FRONTEND COUPON DEMONSTRATION</p>
-            <h2 className="mt-1 font-display text-3xl uppercase text-ivory">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-terracotta-dark">
+              Frontend Coupon Demonstration
+            </p>
+            <h2 className="mt-1 font-serif text-3xl font-medium text-ink">
               Test a Sample Promo Code
             </h2>
-            <p className="mt-1 text-xs text-muted-grey">
-              Try <code className="text-gold">EARLYBIRD15</code>, <code className="text-gold">HONEYMOON</code>,{' '}
-              <code className="text-gold">GROUP6</code>, or <code className="text-gold">WEEKEND</code>.
+            <p className="mt-1 text-xs text-stone">
+              Try <code className="font-mono font-medium text-ink">EARLYBIRD15</code>,{' '}
+              <code className="font-mono font-medium text-ink">HONEYMOON</code>,{' '}
+              <code className="font-mono font-medium text-ink">GROUP6</code>, or{' '}
+              <code className="font-mono font-medium text-ink">WEEKEND</code>.
             </p>
 
             <form onSubmit={handleApplyCoupon} className="mt-5 flex flex-col gap-3 sm:flex-row">
@@ -97,7 +105,7 @@ export const OffersPage: React.FC = () => {
                 onChange={(e) => setCouponInput(e.target.value)}
                 placeholder="Enter promo code (e.g. EARLYBIRD15)"
                 aria-label="Demo coupon code"
-                className="flex-1 rounded-full border border-ivory/20 bg-midnight px-5 py-3 font-mono text-sm uppercase text-ivory focus:border-gold focus:outline-none"
+                className="flex-1 rounded-md border border-ink/18 bg-paper px-4 py-2.5 font-mono text-sm uppercase text-ink focus:border-terracotta-dark focus:outline-none"
               />
               <Button type="submit" size="lg">
                 Validate Coupon (Demo)
@@ -106,10 +114,10 @@ export const OffersPage: React.FC = () => {
 
             {appliedResult && (
               <div
-                className={`mt-4 flex items-center gap-2.5 rounded-2xl border p-3.5 text-xs ${
+                className={`mt-4 flex items-center gap-2.5 rounded-md border p-3.5 text-xs ${
                   appliedResult.valid
-                    ? 'border-emerald-400/35 bg-emerald-500/10 text-emerald-300'
-                    : 'border-rose-400/35 bg-rose-500/10 text-rose-300'
+                    ? 'border-[#263E36]/25 bg-[#E6EFEA] text-[#1F4A36]'
+                    : 'border-[#8F2D2D]/25 bg-[#F4E7E6] text-[#7D2B2B]'
                 }`}
               >
                 {appliedResult.valid ? (
@@ -122,22 +130,26 @@ export const OffersPage: React.FC = () => {
             )}
           </div>
 
-          <div className="rounded-2xl border border-ivory/10 bg-midnight p-5 lg:col-span-5">
-            <span className="font-tech text-[10px] text-gold">Indicative Demo Price Summary</span>
-            <div className="mt-3 space-y-2 text-sm">
+          <div className="rounded-md border border-ink/12 bg-paper p-5 lg:col-span-5">
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-stone">
+              Indicative Demo Price Summary
+            </span>
+            <div className="mt-3 space-y-2.5 text-sm tabular-nums">
               <div className="flex justify-between">
-                <span className="text-muted-grey">Sample Holiday Base Value</span>
-                <span className="font-mono text-ivory">{formatInrExact(SAMPLE_PACKAGE_PRICE)}</span>
+                <span className="text-stone">Sample Holiday Base Value</span>
+                <span className="font-mono font-medium text-ink">
+                  {formatInrExact(SAMPLE_PACKAGE_PRICE)}
+                </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-grey">Indicative Demo Savings</span>
-                <span className="font-mono text-emerald-300">
+                <span className="text-stone">Indicative Demo Savings</span>
+                <span className="font-mono font-medium text-[#1F4A36]">
                   -{formatInrExact(appliedResult?.discountInr || 0)}
                 </span>
               </div>
-              <div className="flex justify-between border-t border-ivory/10 pt-2 font-bold">
-                <span className="text-ivory">Illustrative Net Total</span>
-                <span className="font-mono text-gold">
+              <div className="flex justify-between border-t border-ink/14 pt-2.5 font-semibold">
+                <span className="text-ink">Illustrative Net Total</span>
+                <span className="font-mono text-terracotta-dark">
                   {formatInrExact(Math.max(0, SAMPLE_PACKAGE_PRICE - (appliedResult?.discountInr || 0)))}
                 </span>
               </div>
@@ -145,19 +157,28 @@ export const OffersPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Campaign Cards */}
+        {/* Campaigns */}
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {offers.map((offer) => (
             <div
               key={offer.id}
-              className="overflow-hidden rounded-3xl border border-ivory/10 bg-cinema-card shadow-cinema"
+              className="overflow-hidden rounded-lg border border-ink/14 bg-cream"
             >
               <div className="relative h-52 w-full">
-                <SafeImage src={offer.image} alt={offer.title} className="h-full w-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-cinema-card via-cinema-card/30 to-transparent" />
-                <div className="absolute left-5 top-5 flex gap-2">
-                  <Badge variant="gold">{offer.category}</Badge>
-                  <Badge variant={offer.active ? 'emerald' : 'slate'}>
+                <SafeImage
+                  src={offer.image}
+                  alt={offer.title}
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute left-4 top-4 flex gap-2">
+                  <Badge variant="gold" tone="light" className="bg-cream/92 backdrop-blur-sm">
+                    {offer.category}
+                  </Badge>
+                  <Badge
+                    variant={offer.active ? 'emerald' : 'slate'}
+                    tone="light"
+                    className="bg-cream/92 backdrop-blur-sm"
+                  >
                     {offer.active ? 'Demo Active' : 'Paused'}
                   </Badge>
                 </div>
@@ -165,37 +186,40 @@ export const OffersPage: React.FC = () => {
 
               <div className="p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="font-display text-3xl uppercase text-ivory">{offer.title}</h2>
-                  <span className="text-sm font-semibold text-gold">{offer.discountLabel}</span>
+                  <h2 className="font-serif text-2xl font-medium text-ink">{offer.title}</h2>
+                  <span className="text-sm font-semibold text-terracotta-dark">
+                    {offer.discountLabel}
+                  </span>
                 </div>
 
-                <p className="mt-2 text-sm text-slate-mist">{offer.description}</p>
+                <p className="mt-2 text-sm text-stone">{offer.description}</p>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gold/30 bg-midnight px-4 py-3">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-ink/12 bg-paper px-4 py-3">
                   <div>
-                    <span className="block font-tech text-[9px] text-muted-grey">Promo Code</span>
-                    <span className="font-mono text-lg font-bold text-gold">{offer.code}</span>
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
+                      Promo Code
+                    </span>
+                    <span className="font-mono text-lg font-semibold text-ink">{offer.code}</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setCouponInput(offer.code);
-                        navigator.clipboard?.writeText(offer.code);
-                        toast.success(`Copied ${offer.code} into validator`);
-                      }}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-ivory/20 px-3 py-1.5 text-xs text-ivory hover:border-gold hover:text-gold"
-                    >
-                      <Copy className="h-3.5 w-3.5" /> Use Code
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCouponInput(offer.code);
+                      navigator.clipboard?.writeText(offer.code);
+                      toast.success(`Copied ${offer.code} into validator`);
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-ink/18 bg-cream px-3 py-1.5 text-xs font-medium text-ink hover:border-ink"
+                  >
+                    <Copy className="h-3.5 w-3.5" /> Use Code
+                  </button>
                 </div>
 
-                <p className="mt-3 text-xs text-muted-grey">
-                  Demo validity until <strong className="text-ivory">{formatReadableDate(offer.validUntil)}</strong>
+                <p className="mt-3 text-xs text-stone tabular-nums">
+                  Demo validity until{' '}
+                  <strong className="text-ink">{formatReadableDate(offer.validUntil)}</strong>
                 </p>
 
-                <ul className="mt-3 space-y-1 text-xs text-muted-grey">
+                <ul className="mt-3 space-y-1 text-xs text-stone">
                   {offer.terms.map((t) => (
                     <li key={t}>• {t}</li>
                   ))}
@@ -203,7 +227,7 @@ export const OffersPage: React.FC = () => {
 
                 <div className="mt-5">
                   <Link to="/packages">
-                    <Button variant="outline" size="sm" icon={<Tag className="h-3.5 w-3.5" />}>
+                    <Button variant="outline" tone="light" size="sm" icon={<Tag className="h-3.5 w-3.5" />}>
                       Explore Applicable Packages
                     </Button>
                   </Link>

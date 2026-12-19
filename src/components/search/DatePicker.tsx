@@ -4,7 +4,7 @@ import { formatReadableDate } from '@/utils/storage';
 
 interface DatePickerProps {
   label: string;
-  value: string; // ISO YYYY-MM-DD
+  value: string;
   onChange: (isoDate: string) => void;
   minDate?: string;
   maxDate?: string;
@@ -78,7 +78,10 @@ export const DatePicker: React.FC<DatePickerProps> = ({
         }
       }}
     >
-      <label htmlFor={inputId} className="mb-1.5 block font-tech text-[10px] text-gold">
+      <label
+        htmlFor={inputId}
+        className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-stone"
+      >
         {label}
       </label>
       <div className="relative flex items-center">
@@ -87,10 +90,10 @@ export const DatePicker: React.FC<DatePickerProps> = ({
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="flex w-full items-center gap-2.5 rounded-2xl border border-ivory/15 bg-midnight/90 py-3 pl-3.5 pr-9 text-left text-sm text-ivory transition hover:border-gold/50 focus:border-gold focus:outline-none"
+          className="flex w-full items-center gap-2 rounded-md border border-ink/16 bg-paper/55 py-2.5 pl-3 pr-8 text-left text-sm font-medium text-ink transition-colors hover:border-ink/35 focus:border-terracotta-dark focus:bg-cream focus:outline-none"
         >
-          <CalendarIcon className="h-4 w-4 shrink-0 text-gold/80" aria-hidden="true" />
-          <span className={value ? 'text-ivory' : 'text-muted-grey'}>
+          <CalendarIcon className="h-4 w-4 shrink-0 text-brass-dark" aria-hidden="true" />
+          <span className={`truncate tabular-nums ${value ? 'text-ink' : 'font-normal text-stone/75'}`}>
             {value ? formatReadableDate(value) : placeholder}
           </span>
         </button>
@@ -99,7 +102,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
             type="button"
             onClick={() => onChange('')}
             aria-label={`Clear ${label}`}
-            className="absolute right-2.5 rounded-full p-1 text-muted-grey hover:bg-ivory/10 hover:text-ivory"
+            className="absolute right-2 rounded-sm p-1 text-stone transition-colors hover:bg-ink/8 hover:text-ink"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -107,30 +110,28 @@ export const DatePicker: React.FC<DatePickerProps> = ({
       </div>
 
       {open && (
-        <div className="absolute left-0 top-full z-40 mt-2 w-[290px] rounded-2xl border border-ivory/15 bg-midnight p-4 shadow-cinema backdrop-blur-xl">
+        <div className="absolute left-0 top-full z-40 mt-1.5 w-[288px] rounded-lg border border-ink/15 bg-cream p-4 text-ink shadow-editorial-lg">
           <div className="mb-3 flex items-center justify-between">
             <button
               type="button"
               onClick={prevMonth}
               aria-label="Previous month"
-              className="rounded-full p-1.5 text-slate-mist hover:bg-ivory/10 hover:text-gold"
+              className="rounded-md p-1.5 text-stone transition-colors hover:bg-paper hover:text-ink"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <span className="font-display text-sm uppercase tracking-wider text-ivory">
-              {monthLabel}
-            </span>
+            <span className="font-serif text-sm font-medium text-ink">{monthLabel}</span>
             <button
               type="button"
               onClick={nextMonth}
               aria-label="Next month"
-              className="rounded-full p-1.5 text-slate-mist hover:bg-ivory/10 hover:text-gold"
+              className="rounded-md p-1.5 text-stone transition-colors hover:bg-paper hover:text-ink"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-mono text-muted-grey">
+          <div className="grid grid-cols-7 gap-1 text-center font-mono text-[10px] text-stone">
             {WEEKDAYS.map((d) => (
               <div key={d} className="py-1">
                 {d}
@@ -138,7 +139,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
             ))}
           </div>
 
-          <div className="mt-1 grid grid-cols-7 gap-1 text-center text-xs">
+          <div className="mt-1 grid grid-cols-7 gap-1 text-center text-xs tabular-nums">
             {Array.from({ length: firstDayOfMonth }).map((_, idx) => (
               <div key={`empty-${idx}`} />
             ))}
@@ -161,14 +162,14 @@ export const DatePicker: React.FC<DatePickerProps> = ({
                     onChange(iso);
                     setOpen(false);
                   }}
-                  className={`flex h-8 w-8 items-center justify-center rounded-full text-xs transition ${
+                  className={`flex h-8 w-8 items-center justify-center rounded-md text-xs transition-colors ${
                     selected
-                      ? 'bg-gold font-semibold text-obsidian'
+                      ? 'bg-terracotta-dark font-semibold text-cream'
                       : disabled
-                        ? 'cursor-not-allowed text-muted-grey/30'
+                        ? 'cursor-not-allowed text-stone/35'
                         : isToday
-                          ? 'border border-gold/60 text-gold hover:bg-gold/20'
-                          : 'text-ivory hover:bg-ivory/10'
+                          ? 'border border-terracotta-dark/60 font-medium text-terracotta-dark hover:bg-terracotta-soft'
+                          : 'text-ink hover:bg-paper'
                   }`}
                 >
                   {day}
@@ -177,7 +178,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
             })}
           </div>
 
-          <div className="mt-3 flex items-center justify-between border-t border-ivory/10 pt-2.5 text-xs">
+          <div className="mt-3 flex items-center justify-between border-t border-ink/10 pt-2.5 text-xs">
             <button
               type="button"
               onClick={() => {
@@ -185,7 +186,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
                 onChange(target);
                 setOpen(false);
               }}
-              className="font-medium text-gold hover:underline"
+              className="font-medium text-terracotta-dark hover:underline"
             >
               Today / Earliest
             </button>
@@ -195,7 +196,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
                 onChange('');
                 setOpen(false);
               }}
-              className="text-muted-grey hover:text-ivory"
+              className="text-stone hover:text-ink"
             >
               Clear
             </button>

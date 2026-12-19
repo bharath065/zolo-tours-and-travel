@@ -88,7 +88,7 @@ export const AdminContent: React.FC = () => {
         slug: `${slug}-${Math.floor(10 + Math.random() * 89)}`,
         title: blogForm.title.trim(),
         category: blogForm.category.trim(),
-        author: 'SAES Admin Demo',
+        author: 'Zolo Admin Demo',
         publishedAt: new Date().toISOString().split('T')[0],
         readTime: '4 min read',
         coverImage:
@@ -168,7 +168,7 @@ export const AdminContent: React.FC = () => {
             Local browser CMS demonstration — no remote publishing server or cloud CDN storage is used.
           </p>
         </div>
-        <Badge variant="amber">Local Browser Persistence</Badge>
+        <Badge variant="amber" tone="light">Local Browser Persistence</Badge>
       </div>
 
       <Tabs
@@ -209,7 +209,7 @@ export const AdminContent: React.FC = () => {
             {blogs.map((b) => (
               <div key={b.id} className="rounded-3xl border border-obsidian/10 bg-white p-5 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <Badge variant={b.status === 'published' ? 'emerald' : 'slate'}>{b.status}</Badge>
+                  <Badge variant={b.status === 'published' ? 'emerald' : 'slate'} tone="light">{b.status}</Badge>
                   <span className="text-xs text-obsidian/60">{b.publishedAt}</span>
                 </div>
                 <h2 className="mt-3 font-display text-xl uppercase text-obsidian">{b.title}</h2>
@@ -273,7 +273,7 @@ export const AdminContent: React.FC = () => {
             <span className="text-xs text-obsidian/70">
               Upload an image from your device for local browser preview (`FileReader`), stored in demo state.
             </span>
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-gold px-4 py-2 text-xs font-semibold text-obsidian hover:bg-gold-dark">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-terracotta-dark px-4 py-2 text-xs font-medium text-cream hover:bg-[#8B4D33]">
               <Upload className="h-3.5 w-3.5" />
               <span>Preview Local Image</span>
               <input type="file" accept="image/*" onChange={handleUploadMediaFile} className="sr-only" />
@@ -318,7 +318,7 @@ export const AdminContent: React.FC = () => {
             >
               <div>
                 <div className="flex items-center gap-2">
-                  <Badge variant={pg.status === 'published' ? 'emerald' : 'amber'}>{pg.status}</Badge>
+                  <Badge variant={pg.status === 'published' ? 'emerald' : 'amber'} tone="light">{pg.status}</Badge>
                   <span className="font-mono text-xs text-gold-deep">{pg.route}</span>
                 </div>
                 <h2 className="mt-1 font-display text-xl uppercase text-obsidian">{pg.title}</h2>
@@ -381,7 +381,7 @@ export const AdminContent: React.FC = () => {
                     type="button"
                     onClick={() => updateOffer(o.id, { active: !o.active })}
                   >
-                    <Badge variant={o.active ? 'emerald' : 'slate'}>
+                    <Badge variant={o.active ? 'emerald' : 'slate'} tone="light">
                       {o.active ? 'Active' : 'Paused'}
                     </Badge>
                   </button>
@@ -441,28 +441,28 @@ export const AdminContent: React.FC = () => {
             placeholder="Article Title *"
             value={blogForm.title}
             onChange={(e) => setBlogForm((f) => ({ ...f, title: e.target.value }))}
-            className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+            className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
           />
           <input
             type="text"
             placeholder="Category"
             value={blogForm.category}
             onChange={(e) => setBlogForm((f) => ({ ...f, category: e.target.value }))}
-            className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+            className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
           />
           <input
             type="text"
             placeholder="Short Excerpt"
             value={blogForm.excerpt}
             onChange={(e) => setBlogForm((f) => ({ ...f, excerpt: e.target.value }))}
-            className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+            className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
           />
           <textarea
             rows={4}
             placeholder="Article paragraphs..."
             value={blogForm.body}
             onChange={(e) => setBlogForm((f) => ({ ...f, body: e.target.value }))}
-            className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+            className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
           />
           <Button type="submit">Save Article</Button>
         </form>
@@ -471,8 +471,8 @@ export const AdminContent: React.FC = () => {
       {/* Blog Preview Modal */}
       <Modal open={!!previewBlog} onClose={() => setPreviewBlog(null)} title={previewBlog?.title || ''}>
         {previewBlog && (
-          <div className="space-y-3 text-sm text-slate-mist">
-            <Badge variant="gold">{previewBlog.category}</Badge>
+          <div className="space-y-3 text-sm text-ink/85">
+            <Badge variant="gold" tone="light">{previewBlog.category}</Badge>
             {previewBlog.content.map((p, idx) => (
               <p key={idx}>{p}</p>
             ))}
@@ -500,13 +500,13 @@ export const AdminContent: React.FC = () => {
               type="text"
               value={editPage.title}
               onChange={(e) => setEditPage({ ...editPage, title: e.target.value })}
-              className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
             />
             <textarea
               rows={3}
               value={editPage.summary}
               onChange={(e) => setEditPage({ ...editPage, summary: e.target.value })}
-              className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
             />
             <Button type="submit">Save Locally</Button>
           </form>
@@ -525,7 +525,7 @@ export const AdminContent: React.FC = () => {
             placeholder="Campaign Title *"
             value={offerForm.title}
             onChange={(e) => setOfferForm((f) => ({ ...f, title: e.target.value }))}
-            className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+            className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
           />
           <div className="grid grid-cols-2 gap-3">
             <input
@@ -533,13 +533,13 @@ export const AdminContent: React.FC = () => {
               placeholder="Coupon Code *"
               value={offerForm.code}
               onChange={(e) => setOfferForm((f) => ({ ...f, code: e.target.value }))}
-              className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm uppercase text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm uppercase text-ink"
             />
             <input
               type="date"
               value={offerForm.validUntil}
               onChange={(e) => setOfferForm((f) => ({ ...f, validUntil: e.target.value }))}
-              className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -548,7 +548,7 @@ export const AdminContent: React.FC = () => {
               onChange={(e) =>
                 setOfferForm((f) => ({ ...f, discountType: e.target.value as 'percent' | 'flat' }))
               }
-              className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-3 py-2.5 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3 py-2.5 text-sm text-ink"
             >
               <option value="percent">Percent (%)</option>
               <option value="flat">Flat (₹)</option>
@@ -557,7 +557,7 @@ export const AdminContent: React.FC = () => {
               type="number"
               value={offerForm.discountValue}
               onChange={(e) => setOfferForm((f) => ({ ...f, discountValue: Number(e.target.value) }))}
-              className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
             />
           </div>
           <input
@@ -565,7 +565,7 @@ export const AdminContent: React.FC = () => {
             placeholder="Display Label (e.g. 10% Off)"
             value={offerForm.discountLabel}
             onChange={(e) => setOfferForm((f) => ({ ...f, discountLabel: e.target.value }))}
-            className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+            className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
           />
           <Button type="submit">Save Offer</Button>
         </form>

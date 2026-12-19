@@ -55,7 +55,7 @@ export const AdminRevenue: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-3">
-          <Badge variant="amber">Demo Financial Figures</Badge>
+          <Badge variant="amber" tone="light">Demo Financial Figures</Badge>
           <select
             aria-label="Filter revenue window"
             value={range}

@@ -40,7 +40,7 @@ export const SettingsPage: React.FC = () => {
       <div className="rounded-3xl border border-obsidian/10 bg-white p-6 shadow-sm">
         <h2 className="font-display text-xl uppercase text-obsidian">Display Currency</h2>
         <p className="mt-1 text-xs text-obsidian/65">
-          Updates shared price displays across SAES using illustrative conversion factors.
+          Updates shared price displays across Zolo tours & travels using illustrative conversion factors.
         </p>
         <select
           aria-label="Preferred display currency"
@@ -89,7 +89,7 @@ export const SettingsPage: React.FC = () => {
       >
         <div className="flex items-center justify-between">
           <h2 className="font-display text-xl uppercase text-obsidian">Change Password</h2>
-          <Badge variant="amber">Demo Only — No Backend Security</Badge>
+          <Badge variant="amber" tone="light">Demo Only — No Backend Security</Badge>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <input

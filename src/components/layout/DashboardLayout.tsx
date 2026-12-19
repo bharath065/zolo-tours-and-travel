@@ -4,7 +4,6 @@ import {
   Bell,
   BookmarkCheck,
   Briefcase,
-  Compass,
   Headphones,
   LayoutDashboard,
   LogOut,
@@ -38,19 +37,18 @@ export const DashboardLayout: React.FC = () => {
   };
 
   const SidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-obsidian p-5 text-ivory border-r border-ivory/10">
+    <div className="flex h-full flex-col justify-between border-r border-ivory/10 bg-obsidian p-5 text-ivory">
       <div>
-        <Link to="/" className="flex items-center gap-2.5 px-2 pb-6 border-b border-ivory/10">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 bg-cinema-card text-gold">
-            <Compass className="h-4 w-4" />
-          </div>
-          <div>
-            <span className="block font-display text-lg font-bold tracking-widest">SAES</span>
-            <span className="block font-tech text-[9px] text-gold">TRAVELLER PORTAL</span>
-          </div>
+        <Link to="/" className="block border-b border-ivory/12 px-2 pb-5 leading-none">
+          <span className="block font-serif text-xl font-medium tracking-[0.14em] text-ivory">
+            ZOLO
+          </span>
+          <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.16em] text-brass-light">
+            Traveller Account
+          </span>
         </Link>
 
-        <nav className="mt-6 space-y-1.5" aria-label="Customer dashboard navigation">
+        <nav className="mt-6 space-y-1" aria-label="Customer dashboard navigation">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
@@ -58,9 +56,9 @@ export const DashboardLayout: React.FC = () => {
               end={item.end}
               onClick={() => setSidebarOpen(false)}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                `flex items-center gap-3 rounded-md px-3.5 py-2.5 text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-gold text-obsidian shadow-gold-glow'
+                    ? 'bg-terracotta-dark text-cream'
                     : 'text-slate-mist hover:bg-ivory/10 hover:text-ivory'
                 }`
               }
@@ -72,17 +70,17 @@ export const DashboardLayout: React.FC = () => {
         </nav>
       </div>
 
-      <div className="space-y-3 border-t border-ivory/10 pt-4">
+      <div className="space-y-2.5 border-t border-ivory/12 pt-4">
         <Link
           to="/"
-          className="block rounded-xl border border-ivory/15 px-3.5 py-2 text-center text-xs text-slate-mist hover:border-gold hover:text-gold"
+          className="block rounded-md border border-ivory/18 px-3.5 py-2 text-center text-xs text-slate-mist transition-colors hover:border-ivory/45 hover:text-ivory"
         >
           ← Back to Public Site
         </Link>
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-rose-500/15 px-3.5 py-2 text-xs font-medium text-rose-300 hover:bg-rose-500/25"
+          className="flex w-full items-center justify-center gap-2 rounded-md bg-[#4B2323]/75 px-3.5 py-2 text-xs font-medium text-[#F1BEBE] transition-colors hover:bg-[#5E2C2C]"
         >
           <LogOut className="h-3.5 w-3.5" /> Sign Out (Demo)
         </button>
@@ -91,20 +89,18 @@ export const DashboardLayout: React.FC = () => {
   );
 
   return (
-    <div className="flex min-h-screen bg-soft-white text-obsidian">
-      {/* Desktop Sidebar */}
-      <aside className="hidden w-[260px] shrink-0 lg:block">{SidebarContent}</aside>
+    <div className="flex min-h-screen bg-paper text-ink">
+      <aside className="hidden w-[256px] shrink-0 lg:block">{SidebarContent}</aside>
 
-      {/* Mobile Sidebar Drawer */}
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="fixed inset-0 bg-black/70" onClick={() => setSidebarOpen(false)} />
-          <aside className="relative z-10 w-[260px]">
+          <div className="fixed inset-0 bg-ink/60" onClick={() => setSidebarOpen(false)} />
+          <aside className="relative z-10 w-[256px]">
             <button
               type="button"
               aria-label="Close sidebar"
               onClick={() => setSidebarOpen(false)}
-              className="absolute right-3 top-4 rounded-full p-1.5 text-ivory hover:bg-ivory/10"
+              className="absolute right-3 top-4 rounded-md p-1.5 text-ivory hover:bg-ivory/10"
             >
               <X className="h-4 w-4" />
             </button>
@@ -113,32 +109,33 @@ export const DashboardLayout: React.FC = () => {
         </div>
       )}
 
-      {/* Main Content */}
-      <div className="flex flex-1 flex-col min-w-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-obsidian/10 bg-white/90 px-4 backdrop-blur-md sm:px-8">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-ink/12 bg-cream/95 px-4 backdrop-blur-md sm:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               aria-label="Open dashboard menu"
               onClick={() => setSidebarOpen(true)}
-              className="rounded-lg border border-obsidian/15 p-2 text-obsidian lg:hidden"
+              className="rounded-md border border-ink/15 p-2 text-ink lg:hidden"
             >
               <Menu className="h-4 w-4" />
             </button>
-            <span className="text-sm font-medium text-obsidian/80">
-              Welcome back, <strong className="text-obsidian">{displayName}</strong>
+            <span className="text-sm font-medium text-stone">
+              Welcome back, <strong className="text-ink">{displayName}</strong>
             </span>
           </div>
 
           <div className="flex items-center gap-3">
-            <Badge variant="amber">Customer Demo Mode</Badge>
+            <Badge variant="amber" tone="light">
+              Customer Demo Mode
+            </Badge>
             <Link
               to="/dashboard/bookings"
               aria-label="Notifications"
-              className="relative rounded-full border border-obsidian/10 p-2 text-obsidian/70 hover:text-obsidian"
+              className="relative rounded-md border border-ink/12 p-2 text-stone hover:text-ink"
             >
               <Bell className="h-4 w-4" />
-              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-gold" />
+              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-terracotta-dark" />
             </Link>
           </div>
         </header>

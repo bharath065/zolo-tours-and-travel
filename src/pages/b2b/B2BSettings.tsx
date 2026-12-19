@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 
 const INITIAL_AGENCY = {
-  agencyName: 'SAES Partner Holidays (Demo)',
+  agencyName: 'Zolo Partner Holidays (Demo)',
   contactName: 'Ravi Chandran',
   email: 'agent@saestravels.com',
   phone: '+91 98410 11223',
@@ -54,7 +54,7 @@ export const B2BSettings: React.FC = () => {
           </h1>
           <p className="text-xs text-obsidian/65">Agency profile &amp; demo security preferences.</p>
         </div>
-        <Badge variant="amber">Demo Mode</Badge>
+        <Badge variant="amber" tone="light">Demo Mode</Badge>
       </div>
 
       <form onSubmit={handleSaveProfile} className="space-y-4 rounded-3xl border border-obsidian/10 bg-white p-6 shadow-sm">

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import { Briefcase, Compass, Eye, EyeOff, Lock } from 'lucide-react';
+import { Briefcase, Eye, EyeOff, Lock } from 'lucide-react';
 import { useAuthStore } from '@/stores/auth';
 import { SEO } from '@/components/common/SEO';
 import { Badge } from '@/components/ui/Badge';
@@ -22,35 +22,48 @@ export const B2BLogin: React.FC = () => {
       return;
     }
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 500));
+    await new Promise((r) => setTimeout(r, 450));
     loginDemo('agent', { email: email.trim() });
     setLoading(false);
     toast.success('Signed into B2B Agent Portal (Demo).');
     navigate('/b2b');
   };
 
+  const inputCls =
+    'w-full rounded-md border border-ink/16 bg-paper/60 px-3.5 py-2.5 text-sm text-ink focus:border-teal focus:bg-cream focus:outline-none';
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-obsidian px-4 py-16 text-ivory">
+    <div className="flex min-h-screen items-center justify-center bg-[#172A2E] px-4 py-16 text-ink">
       <SEO title="B2B Travel Agent Portal Login" path="/b2b/login" />
 
-      <div className="w-full max-w-md rounded-3xl border border-gold/25 bg-cinema-card p-8 shadow-cinema">
+      <div className="w-full max-w-md rounded-lg border border-ivory/15 bg-cream p-8 shadow-editorial-lg">
         <div className="text-center">
-          <Link to="/" className="inline-flex items-center gap-2 text-gold">
-            <Compass className="h-6 w-6" />
-            <span className="font-display text-2xl font-bold tracking-widest text-ivory">SAES B2B</span>
+          <Link to="/" className="inline-block leading-none">
+            <span className="block font-serif text-2xl font-medium tracking-[0.14em] text-ink">
+              ZOLO
+            </span>
+            <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.14em] text-teal">
+              Agent Portal · B2B
+            </span>
           </Link>
-          <div className="mt-3">
-            <Badge variant="gold">Partner Agent Portal (Demo)</Badge>
+          <div className="mt-4">
+            <Badge variant="ocean" tone="light">
+              Partner Agent Portal · Demo
+            </Badge>
           </div>
-          <h1 className="mt-3 font-display text-3xl uppercase text-ivory">Agent Sign In</h1>
-          <p className="mt-1 text-xs text-muted-grey">
-            Demo Credentials Pre-filled: <code className="text-gold">agent@saestravels.com</code>
+          <h1 className="mt-3 font-serif text-3xl font-medium text-ink">Agent Sign In</h1>
+          <p className="mt-1 text-xs text-stone">
+            Demo Credentials Pre-filled:{' '}
+            <code className="font-mono text-ink">agent@saestravels.com</code>
           </p>
         </div>
 
         <form onSubmit={handleLogin} className="mt-6 space-y-4">
           <div>
-            <label htmlFor="b2b-email" className="mb-1.5 block font-tech text-[10px] text-gold">
+            <label
+              htmlFor="b2b-email"
+              className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+            >
               Partner Email
             </label>
             <input
@@ -58,12 +71,15 @@ export const B2BLogin: React.FC = () => {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-2xl border border-ivory/15 bg-midnight px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none"
+              className={inputCls}
             />
           </div>
 
           <div>
-            <label htmlFor="b2b-pass" className="mb-1.5 block font-tech text-[10px] text-gold">
+            <label
+              htmlFor="b2b-pass"
+              className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone"
+            >
               Password
             </label>
             <div className="relative">
@@ -72,30 +88,37 @@ export const B2BLogin: React.FC = () => {
                 type={showPass ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-2xl border border-ivory/15 bg-midnight px-4 py-3 text-sm text-ivory focus:border-gold focus:outline-none"
+                className={inputCls}
               />
               <button
                 type="button"
                 aria-label={showPass ? 'Hide password' : 'Show password'}
                 onClick={() => setShowPass((v) => !v)}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-grey hover:text-ivory"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-stone hover:text-ink"
               >
                 {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
           </div>
 
-          <Button type="submit" size="lg" loading={loading} className="w-full" icon={<Lock className="h-4 w-4" />}>
+          <Button
+            type="submit"
+            size="lg"
+            variant="ink"
+            loading={loading}
+            className="w-full"
+            icon={<Lock className="h-4 w-4" />}
+          >
             Access B2B Portal (Demo)
           </Button>
         </form>
 
-        <div className="mt-6 flex items-center justify-between border-t border-ivory/10 pt-4 text-xs text-muted-grey">
-          <Link to="/" className="hover:text-gold">
+        <div className="mt-6 flex items-center justify-between border-t border-ink/12 pt-4 text-xs text-stone">
+          <Link to="/" className="hover:text-ink">
             ← Public Website
           </Link>
-          <span className="inline-flex items-center gap-1 text-gold">
-            <Briefcase className="h-3.5 w-3.5" /> Agent ID: AGT-00142
+          <span className="inline-flex items-center gap-1 font-mono text-ink tabular-nums">
+            <Briefcase className="h-3.5 w-3.5 text-teal" /> AGT-00142
           </span>
         </div>
       </div>

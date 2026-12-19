@@ -10,13 +10,13 @@ function buildBookingPdfDoc(booking: BookingRecord, kind: DocumentKind): { doc: 
   const width = doc.internal.pageSize.getWidth();
 
   // Header band
-  doc.setFillColor(7, 16, 22); // #071016 Obsidian
+  doc.setFillColor(20, 32, 28); // #14201C Deep Ink
   doc.rect(0, 0, width, 96, 'F');
 
-  doc.setTextColor(230, 182, 79); // #E6B64F Gold
+  doc.setTextColor(199, 174, 125); // #C7AE7D Antique Brass
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(22);
-  doc.text('SAES TOURS & TRAVELS', 40, 44);
+  doc.text('ZOLO TOURS & TRAVELS', 40, 44);
 
   doc.setTextColor(244, 242, 236);
   doc.setFont('helvetica', 'normal');
@@ -156,7 +156,7 @@ function buildBookingPdfDoc(booking: BookingRecord, kind: DocumentKind): { doc: 
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(70, 75, 80);
   doc.text(
-    'This PDF was generated locally in your browser by the SAES frontend prototype. It is NOT a live airline,',
+    'This PDF was generated locally in your browser by the Zolo tours & travels frontend prototype. It is NOT a live airline,',
     50,
     footerY + 16,
   );
@@ -187,7 +187,7 @@ export async function shareBookingDocument(
   if (typeof navigator !== 'undefined' && navigator.share && navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({
-        title: `SAES Demo Document — ${booking.reference}`,
+        title: `Zolo Demo Document — ${booking.reference}`,
         text: `${booking.itemTitle} (${booking.route}) — Frontend Demo Document`,
         files: [file],
       });
@@ -202,9 +202,9 @@ export async function shareBookingDocument(
 }
 
 export function buildMailtoDocumentHandoff(booking: BookingRecord, kind: DocumentKind): string {
-  const subject = encodeURIComponent(`SAES ${kind.toUpperCase()} (Demo) — ${booking.reference}`);
+  const subject = encodeURIComponent(`Zolo ${kind.toUpperCase()} (Demo) — ${booking.reference}`);
   const body = encodeURIComponent(
-    `Hello,\n\nPlease find my SAES Tours & Travels demonstration ${kind} details below:\n\n` +
+    `Hello,\n\nPlease find my Zolo tours & travels demonstration ${kind} details below:\n\n` +
       `Reference: ${booking.reference}\n` +
       `Item: ${booking.itemTitle}\n` +
       `Route: ${booking.route}\n` +

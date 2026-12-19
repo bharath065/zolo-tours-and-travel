@@ -132,7 +132,7 @@ export const B2BMarkup: React.FC = () => {
                       type="button"
                       onClick={() => updateRule(rule.id, { enabled: !rule.enabled })}
                     >
-                      <Badge variant={rule.enabled ? 'emerald' : 'slate'}>
+                      <Badge variant={rule.enabled ? 'emerald' : 'slate'} tone="light">
                         {rule.enabled ? 'Enabled' : 'Disabled'}
                       </Badge>
                     </button>
@@ -162,7 +162,7 @@ export const B2BMarkup: React.FC = () => {
       <Modal open={addOpen} onClose={() => setAddOpen(false)} title="Add Demo Markup Rule">
         <form onSubmit={handleAddRule} className="space-y-4">
           <div>
-            <label htmlFor="mk-cat" className="mb-1 block text-xs text-gold">
+            <label htmlFor="mk-cat" className="mb-1 block text-xs font-medium text-stone">
               Rule Category
             </label>
             <input
@@ -171,26 +171,26 @@ export const B2BMarkup: React.FC = () => {
               value={newCat}
               onChange={(e) => setNewCat(e.target.value)}
               placeholder="e.g. Europe Luxury Rail"
-              className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-4 py-2.5 text-sm text-ivory"
+              className="w-full rounded-md border border-ink/16 bg-paper px-3.5 py-2.5 text-sm text-ink"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="mk-method" className="mb-1 block text-xs text-gold">
+              <label htmlFor="mk-method" className="mb-1 block text-xs font-medium text-stone">
                 Method
               </label>
               <select
                 id="mk-method"
                 value={newMethod}
                 onChange={(e) => setNewMethod(e.target.value as 'percentage' | 'fixed')}
-                className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-3 py-2.5 text-sm text-ivory"
+                className="w-full rounded-md border border-ink/16 bg-paper px-3 py-2.5 text-sm text-ink"
               >
                 <option value="percentage">Percentage (%)</option>
                 <option value="fixed">Fixed (₹)</option>
               </select>
             </div>
             <div>
-              <label htmlFor="mk-amt" className="mb-1 block text-xs text-gold">
+              <label htmlFor="mk-amt" className="mb-1 block text-xs font-medium text-stone">
                 Value
               </label>
               <input
@@ -199,7 +199,7 @@ export const B2BMarkup: React.FC = () => {
                 step="0.5"
                 value={newAmount}
                 onChange={(e) => setNewAmount(Number(e.target.value))}
-                className="w-full rounded-xl border border-ivory/15 bg-cinema-card px-3 py-2.5 text-sm text-ivory"
+                className="w-full rounded-md border border-ink/16 bg-paper px-3 py-2.5 text-sm text-ink tabular-nums"
               />
             </div>
           </div>

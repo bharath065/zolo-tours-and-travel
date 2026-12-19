@@ -32,6 +32,42 @@ import { addDaysIso, formatReadableDate } from '@/utils/storage';
 type SupportedSearchTab = 'flights' | 'hotels' | 'trains' | 'buses' | 'cruises';
 type SortKey = 'price-asc' | 'rating-desc' | 'duration-asc';
 
+const SERVICE_META: Record<
+  SupportedSearchTab,
+  { eyebrow: string; emptyTitle: string; emptyDesc: string; ctaLabel: string }
+> = {
+  flights: {
+    eyebrow: 'Air Timetable · Sample Schedules',
+    emptyTitle: 'No sample flights match',
+    emptyDesc: 'Increase maximum fare or allow connecting flights to view more routes.',
+    ctaLabel: 'Select Flight (Demo)',
+  },
+  hotels: {
+    eyebrow: 'Stays & Resorts · Sample Properties',
+    emptyTitle: 'No sample hotels match',
+    emptyDesc: 'Try raising your maximum nightly rate filter to view more properties.',
+    ctaLabel: 'Select Room (Demo)',
+  },
+  trains: {
+    eyebrow: 'Rail Corridor · Sample Timetables',
+    emptyTitle: 'No sample trains match',
+    emptyDesc: 'Increase maximum fare to view all sample rail services.',
+    ctaLabel: 'Book Rail (Demo)',
+  },
+  buses: {
+    eyebrow: 'Highway Coaches · Sample Operators',
+    emptyTitle: 'No sample buses match',
+    emptyDesc: 'Increase maximum fare to view available sample coach services.',
+    ctaLabel: 'Select Seats (Demo)',
+  },
+  cruises: {
+    eyebrow: 'Ocean Voyages · Sample Sailings',
+    emptyTitle: 'No sample cruises match',
+    emptyDesc: 'Increase maximum fare or clear destination filter to see all sailings.',
+    ctaLabel: 'Select Cabin (Demo)',
+  },
+};
+
 export const SearchResults: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -63,17 +99,15 @@ export const SearchResults: React.FC = () => {
     setSearchParams(nextParams);
   };
 
-  // Filtered & sorted datasets for all 5 search result services
   const flights = useMemo(() => {
     return MOCK_FLIGHTS.filter((f) => {
       if (f.priceInr > maxPrice) return false;
       if (stopsFilter !== 'any' && f.stops !== Number(stopsFilter)) return false;
-      if (fromParam && !f.from.toLowerCase().includes(fromParam.toLowerCase())) {
-        // Keep demo discoverable if user types a custom city not in 6 mock rows
+      if (fromParam) {
         const anyMatch = MOCK_FLIGHTS.some((x) =>
           x.from.toLowerCase().includes(fromParam.toLowerCase()),
         );
-        if (anyMatch) return false;
+        if (anyMatch && !f.from.toLowerCase().includes(fromParam.toLowerCase())) return false;
       }
       if (toParam) {
         const anyMatch = MOCK_FLIGHTS.some((x) =>
@@ -170,11 +204,13 @@ export const SearchResults: React.FC = () => {
     navigate(`/booking?${params.toString()}`);
   };
 
+  const meta = SERVICE_META[activeTab];
+
   const FilterSidebar = (
-    <div className="space-y-6 rounded-3xl border border-ivory/10 bg-cinema-card p-6">
-      <div className="flex items-center justify-between">
-        <h2 className="flex items-center gap-2 font-display text-xl uppercase text-ivory">
-          <Filter className="h-4 w-4 text-gold" /> Refine Results
+    <div className="space-y-6 rounded-lg border border-ink/14 bg-cream p-5">
+      <div className="flex items-center justify-between border-b border-ink/10 pb-3">
+        <h2 className="flex items-center gap-2 font-serif text-lg font-medium text-ink">
+          <Filter className="h-4 w-4 text-brass-dark" aria-hidden="true" /> Refine Results
         </h2>
         <button
           type="button"
@@ -183,7 +219,7 @@ export const SearchResults: React.FC = () => {
             setStopsFilter('any');
             setSortBy('price-asc');
           }}
-          className="text-xs text-gold hover:underline"
+          className="text-xs font-medium text-terracotta-dark hover:underline"
         >
           Reset
         </button>
@@ -191,8 +227,12 @@ export const SearchResults: React.FC = () => {
 
       <div>
         <div className="mb-1.5 flex items-center justify-between text-xs">
-          <span className="font-tech text-[10px] text-gold">Max Price</span>
-          <span className="font-mono text-ivory">{formatInrExact(maxPrice)}</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-stone">
+            Max Price
+          </span>
+          <span className="font-mono font-medium text-ink tabular-nums">
+            {formatInrExact(maxPrice)}
+          </span>
         </div>
         <input
           type="range"
@@ -202,13 +242,15 @@ export const SearchResults: React.FC = () => {
           value={maxPrice}
           onChange={(e) => setMaxPrice(Number(e.target.value))}
           aria-label="Maximum result price"
-          className="w-full accent-gold"
+          className="w-full accent-[#9E5A3E]"
         />
       </div>
 
       {activeTab === 'flights' && (
         <div>
-          <span className="mb-2 block font-tech text-[10px] text-gold">Flight Stops</span>
+          <span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.12em] text-stone">
+            Flight Stops
+          </span>
           <div className="space-y-2 text-xs">
             {[
               { id: 'any', label: 'Any stops' },
@@ -216,13 +258,13 @@ export const SearchResults: React.FC = () => {
               { id: '1', label: '1 Stop' },
               { id: '2', label: '2 Stops' },
             ].map((opt) => (
-              <label key={opt.id} className="flex cursor-pointer items-center gap-2 text-slate-mist">
+              <label key={opt.id} className="flex cursor-pointer items-center gap-2 text-ink/85">
                 <input
                   type="radio"
                   name="flight-stops"
                   checked={stopsFilter === opt.id}
                   onChange={() => setStopsFilter(opt.id as 'any' | '0' | '1' | '2')}
-                  className="accent-gold"
+                  className="accent-[#9E5A3E]"
                 />
                 <span>{opt.label}</span>
               </label>
@@ -231,41 +273,60 @@ export const SearchResults: React.FC = () => {
         </div>
       )}
 
-      <div className="rounded-2xl border border-gold/25 bg-gold/10 p-3.5 text-[11px] leading-relaxed text-gold">
-        Illustrative Demonstration Inventory: Results are local sample schedules and rates, not live airline, IRCTC, hotel, bus, or cruise GDS feeds.
+      <div className="rounded-md border border-brass/35 bg-[#F2E9D5] p-3.5 text-[11px] leading-relaxed text-[#5F4B26]">
+        Illustrative Demonstration Inventory: Results are local sample schedules and fares—not live airline, rail, hotel, bus, or cruise GDS feeds.
       </div>
     </div>
   );
 
   return (
-    <div className="bg-obsidian pb-20 pt-28 text-ivory">
+    <div className="bg-paper pb-20 pt-24 text-ink sm:pt-28">
       <SEO title={`Search ${activeTab.toUpperCase()} Results`} path="/search" />
 
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        {/* Header Summary Preserved from URL */}
-        <div className="flex flex-col justify-between gap-4 border-b border-ivory/10 pb-6 md:flex-row md:items-end">
+        {/* Header Summary */}
+        <div className="flex flex-col justify-between gap-4 border-b border-ink/12 pb-6 md:flex-row md:items-end">
           <div>
-            <p className="font-tech text-[10px] text-gold">MULTI-SERVICE SEARCH RESULTS (DEMO)</p>
-            <h1 className="mt-1 font-display text-4xl font-bold uppercase text-ivory sm:text-5xl">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-terracotta-dark">
+              {meta.eyebrow}
+            </p>
+            <h1 className="mt-1.5 font-serif text-4xl font-medium tracking-tight text-ink sm:text-5xl">
               {activeTab === 'hotels'
-                ? `Stays ${destParam ? `in ${destParam}` : ''}`
+                ? `Stays${destParam ? ` in ${destParam}` : ''}`
                 : activeTab === 'cruises'
-                  ? `Cruise Voyages ${destParam ? `— ${destParam}` : ''}`
+                  ? `Cruise Voyages${destParam ? ` — ${destParam}` : ''}`
                   : `${fromParam || 'India'} → ${toParam || 'Popular Hubs'}`}
             </h1>
-            <div className="mt-2 flex flex-wrap gap-3 text-xs text-muted-grey">
+            <div className="mt-2 flex flex-wrap gap-3 text-xs text-stone tabular-nums">
               {activeTab === 'hotels' ? (
                 <>
-                  <span>Check-in: <strong className="text-ivory">{formatReadableDate(checkInParam)}</strong></span>
-                  <span>• Check-out: <strong className="text-ivory">{formatReadableDate(checkOutParam)}</strong></span>
-                  <span>• Rooms: <strong className="text-ivory">{roomsParam}</strong></span>
-                  <span>• Guests: <strong className="text-ivory">{travellersParam}</strong></span>
+                  <span>
+                    Check-in: <strong className="text-ink">{formatReadableDate(checkInParam)}</strong>
+                  </span>
+                  <span>
+                    · Check-out:{' '}
+                    <strong className="text-ink">{formatReadableDate(checkOutParam)}</strong>
+                  </span>
+                  <span>
+                    · Rooms: <strong className="text-ink">{roomsParam}</strong>
+                  </span>
+                  <span>
+                    · Guests: <strong className="text-ink">{travellersParam}</strong>
+                  </span>
                 </>
               ) : (
                 <>
-                  <span>Date: <strong className="text-ivory">{formatReadableDate(dateParam)}</strong></span>
-                  <span>• Travellers: <strong className="text-ivory">{travellersParam}</strong></span>
-                  {monthParam && <span>• Month: <strong className="text-ivory">{monthParam}</strong></span>}
+                  <span>
+                    Date: <strong className="text-ink">{formatReadableDate(dateParam)}</strong>
+                  </span>
+                  <span>
+                    · Travellers: <strong className="text-ink">{travellersParam}</strong>
+                  </span>
+                  {monthParam && (
+                    <span>
+                      · Month: <strong className="text-ink">{monthParam}</strong>
+                    </span>
+                  )}
                 </>
               )}
             </div>
@@ -275,49 +336,52 @@ export const SearchResults: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileFilterOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-ivory/20 bg-cinema-card px-4 py-2 text-xs text-ivory lg:hidden"
+              className="inline-flex items-center gap-2 rounded-md border border-ink/18 bg-cream px-4 py-2 text-xs font-medium text-ink lg:hidden"
             >
-              <SlidersHorizontal className="h-4 w-4 text-gold" /> Filters
+              <SlidersHorizontal className="h-4 w-4 text-brass-dark" /> Filters
             </button>
             <select
               aria-label="Sort search results"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortKey)}
-              className="rounded-full border border-ivory/20 bg-cinema-card px-4 py-2.5 text-xs text-ivory focus:border-gold focus:outline-none"
+              className="rounded-md border border-ink/16 bg-cream px-3.5 py-2.5 text-xs font-medium text-ink focus:border-terracotta-dark focus:outline-none"
             >
               <option value="price-asc">Price: Low to High</option>
               <option value="rating-desc">Rating: High to Low</option>
-              {activeTab !== 'hotels' && <option value="duration-asc">Duration: Shortest First</option>}
+              {activeTab !== 'hotels' && (
+                <option value="duration-asc">Duration: Shortest First</option>
+              )}
             </select>
           </div>
         </div>
 
-        {/* Service Tabs */}
+        {/* Service Mode Tabs */}
         <div className="mt-6">
           <Tabs
+            tone="light"
             activeId={activeTab}
             onChange={handleTabChange}
             tabs={[
-              { id: 'flights', label: 'Flights', count: flights.length, icon: <Plane className="h-4 w-4" /> },
-              { id: 'hotels', label: 'Hotels', count: hotels.length, icon: <Building2 className="h-4 w-4" /> },
-              { id: 'trains', label: 'Trains', count: trains.length, icon: <Train className="h-4 w-4" /> },
-              { id: 'buses', label: 'Buses', count: buses.length, icon: <Bus className="h-4 w-4" /> },
-              { id: 'cruises', label: 'Cruises', count: cruises.length, icon: <Anchor className="h-4 w-4" /> },
+              { id: 'flights', label: 'Flights', count: flights.length, icon: <Plane className="h-3.5 w-3.5" /> },
+              { id: 'hotels', label: 'Hotels', count: hotels.length, icon: <Building2 className="h-3.5 w-3.5" /> },
+              { id: 'trains', label: 'Trains', count: trains.length, icon: <Train className="h-3.5 w-3.5" /> },
+              { id: 'buses', label: 'Buses', count: buses.length, icon: <Bus className="h-3.5 w-3.5" /> },
+              { id: 'cruises', label: 'Cruises', count: cruises.length, icon: <Anchor className="h-3.5 w-3.5" /> },
             ]}
           />
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <aside className="hidden lg:block lg:col-span-3">{FilterSidebar}</aside>
+          <aside className="hidden lg:col-span-3 lg:block">{FilterSidebar}</aside>
 
           <div className="space-y-4 lg:col-span-9">
-            {/* Flights */}
+            {/* FLIGHTS — Aviation timetable row */}
             {activeTab === 'flights' &&
               (flights.length === 0 ? (
                 <EmptyState
-                  icon={<Plane className="h-7 w-7" />}
-                  title="No sample flights match"
-                  description="Increase max price or allow connecting flights."
+                  icon={<Plane className="h-6 w-6" />}
+                  title={meta.emptyTitle}
+                  description={meta.emptyDesc}
                   actionLabel="Reset Filters"
                   onAction={() => {
                     setMaxPrice(100000);
@@ -326,37 +390,63 @@ export const SearchResults: React.FC = () => {
                 />
               ) : (
                 flights.map((f) => (
-                  <div
+                  <article
                     key={f.id}
-                    className="flex flex-col justify-between gap-5 rounded-3xl border border-ivory/10 bg-cinema-card p-6 sm:flex-row sm:items-center hover:border-gold/45 transition-colors"
+                    className="flex flex-col justify-between gap-5 rounded-lg border border-ink/14 bg-cream p-5 transition-colors hover:border-teal/55 sm:flex-row sm:items-center sm:p-6"
                   >
-                    <div className="space-y-2">
+                    <div className="flex-1 space-y-3">
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <Badge variant="gold">{f.airline}</Badge>
-                        <span className="font-mono text-xs text-muted-grey">{f.flightNumber}</span>
-                        <span className="text-xs text-slate-mist">• {f.cabinClass}</span>
-                      </div>
-                      <div className="flex items-center gap-4 text-xl font-semibold text-ivory">
-                        <span>{f.departureTime}</span>
-                        <span className="text-xs font-normal text-muted-grey">
-                          ─── {f.durationLabel} ({f.stops === 0 ? 'Non-stop' : `${f.stops} stop`}) ───
+                        <Badge variant="ocean" tone="light">
+                          {f.airline}
+                        </Badge>
+                        <span className="font-mono text-xs text-stone tabular-nums">
+                          {f.flightNumber}
                         </span>
-                        <span>{f.arrivalTime}</span>
+                        <span className="text-xs text-stone">· {f.cabinClass}</span>
                       </div>
-                      <p className="text-xs text-slate-mist">
-                        {f.from} → {f.to}
-                      </p>
+
+                      <div className="grid max-w-lg grid-cols-[auto_1fr_auto] items-center gap-4">
+                        <div>
+                          <div className="font-mono text-2xl font-semibold text-ink tabular-nums">
+                            {f.departureTime}
+                          </div>
+                          <div className="text-xs font-medium text-stone">{f.from}</div>
+                        </div>
+
+                        <div className="flex flex-col items-center px-2">
+                          <span className="font-mono text-[10px] text-stone tabular-nums">
+                            {f.durationLabel}
+                          </span>
+                          <div className="relative my-1.5 flex w-full items-center">
+                            <span className="h-1.5 w-1.5 rounded-full bg-teal" />
+                            <span className="h-[1px] flex-1 border-t border-dashed border-ink/30" />
+                            <Plane className="mx-1 h-3.5 w-3.5 text-teal" aria-hidden="true" />
+                            <span className="h-[1px] flex-1 border-t border-dashed border-ink/30" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-terracotta-dark" />
+                          </div>
+                          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-teal">
+                            {f.stops === 0 ? 'Non-stop' : `${f.stops} stop`}
+                          </span>
+                        </div>
+
+                        <div className="text-right">
+                          <div className="font-mono text-2xl font-semibold text-ink tabular-nums">
+                            {f.arrivalTime}
+                          </div>
+                          <div className="text-xs font-medium text-stone">{f.to}</div>
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="flex items-center justify-between gap-6 sm:flex-col sm:items-end">
-                      <div className="text-right">
+                    <div className="flex items-center justify-between gap-4 border-t border-ink/10 pt-4 sm:flex-col sm:items-end sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
+                      <div className="sm:text-right">
                         <PriceDisplay
                           amountInr={f.priceInr}
                           suffix="/ pax"
-                          className="font-display text-3xl font-bold text-gold"
+                          className="font-mono text-2xl font-semibold text-ink"
                         />
                         <div className="mt-1">
-                          <StarRating rating={f.rating} />
+                          <StarRating rating={f.rating} tone="light" />
                         </div>
                       </div>
                       <Button
@@ -373,45 +463,55 @@ export const SearchResults: React.FC = () => {
                           })
                         }
                       >
-                        Book Demo
+                        {meta.ctaLabel}
                       </Button>
                     </div>
-                  </div>
+                  </article>
                 ))
               ))}
 
-            {/* Hotels */}
+            {/* HOTELS — Property-led split row */}
             {activeTab === 'hotels' &&
               (hotels.length === 0 ? (
                 <EmptyState
-                  icon={<Building2 className="h-7 w-7" />}
-                  title="No sample hotels match"
-                  description="Try increasing your maximum nightly budget filter."
+                  icon={<Building2 className="h-6 w-6" />}
+                  title={meta.emptyTitle}
+                  description={meta.emptyDesc}
                   actionLabel="Reset Price"
                   onAction={() => setMaxPrice(100000)}
                 />
               ) : (
                 hotels.map((h) => (
-                  <div
+                  <article
                     key={h.id}
-                    className="grid grid-cols-1 overflow-hidden rounded-3xl border border-ivory/10 bg-cinema-card sm:grid-cols-12 hover:border-gold/45 transition-colors"
+                    className="grid grid-cols-1 overflow-hidden rounded-lg border border-ink/14 bg-cream transition-colors hover:border-ink/35 sm:grid-cols-12"
                   >
-                    <div className="sm:col-span-4 min-h-[190px]">
-                      <SafeImage src={h.image} alt={h.name} className="h-full w-full object-cover" />
+                    <div className="min-h-[200px] sm:col-span-4">
+                      <SafeImage
+                        src={h.image}
+                        alt={h.name}
+                        className="h-full w-full object-cover"
+                      />
                     </div>
                     <div className="flex flex-col justify-between p-6 sm:col-span-8">
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <Badge variant="gold">{h.stars}★ Luxury Stay</Badge>
-                          <StarRating rating={h.rating} reviewCount={h.reviewCount} />
+                          <Badge variant="gold" tone="light">
+                            {h.stars}★ Property
+                          </Badge>
+                          <StarRating
+                            rating={h.rating}
+                            reviewCount={h.reviewCount}
+                            tone="light"
+                          />
                         </div>
-                        <h3 className="mt-2 font-display text-2xl uppercase text-ivory">{h.name}</h3>
-                        <p className="text-xs text-muted-grey">{h.location}</p>
-                        <div className="mt-3 flex flex-wrap gap-2">
+                        <h3 className="mt-2 font-serif text-2xl font-medium text-ink">{h.name}</h3>
+                        <p className="text-xs text-stone">{h.location}</p>
+                        <div className="mt-3.5 flex flex-wrap gap-1.5">
                           {h.amenities.map((am) => (
                             <span
                               key={am}
-                              className="rounded-full border border-ivory/15 bg-midnight px-2.5 py-1 text-[11px] text-slate-mist"
+                              className="rounded-sm border border-ink/12 bg-paper px-2.5 py-1 text-[11px] text-ink/80"
                             >
                               {am}
                             </span>
@@ -419,14 +519,14 @@ export const SearchResults: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-ivory/10 pt-4">
+                      <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-ink/10 pt-4">
                         <div>
                           <PriceDisplay
                             amountInr={h.pricePerNightInr}
                             suffix="/ night"
-                            className="font-display text-3xl font-bold text-gold"
+                            className="font-mono text-2xl font-semibold text-ink"
                           />
-                          <p className="text-[11px] text-muted-grey">
+                          <p className="mt-0.5 text-[11px] text-stone tabular-nums">
                             Est. property fee: {formatInrExact(h.payAtPropertyInr)} payable at property
                           </p>
                         </div>
@@ -444,160 +544,214 @@ export const SearchResults: React.FC = () => {
                             })
                           }
                         >
-                          Select Room (Demo)
+                          {meta.ctaLabel}
                         </Button>
                       </div>
                     </div>
-                  </div>
+                  </article>
                 ))
               ))}
 
-            {/* Trains */}
+            {/* TRAINS — Station-to-station corridor timeline */}
             {activeTab === 'trains' &&
-              trains.map((tr) => (
-                <div
-                  key={tr.id}
-                  className="flex flex-col justify-between gap-5 rounded-3xl border border-ivory/10 bg-cinema-card p-6 sm:flex-row sm:items-center hover:border-gold/45 transition-colors"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2.5">
-                      <Badge variant="gold">#{tr.number}</Badge>
-                      <h3 className="font-display text-2xl uppercase text-ivory">{tr.name}</h3>
-                    </div>
-                    <p className="text-sm text-slate-mist">
-                      {tr.from} ({tr.departureTime}) → {tr.to} ({tr.arrivalTime}) •{' '}
-                      <Clock className="inline h-3.5 w-3.5 text-gold" /> {tr.durationLabel}
-                    </p>
-                    <div className="flex gap-2">
-                      {tr.classes.map((cls) => (
-                        <span
-                          key={cls}
-                          className="rounded-lg border border-ivory/15 bg-midnight px-2.5 py-1 font-mono text-xs text-ivory"
-                        >
-                          {cls}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+              (trains.length === 0 ? (
+                <EmptyState
+                  icon={<Train className="h-6 w-6" />}
+                  title={meta.emptyTitle}
+                  description={meta.emptyDesc}
+                  actionLabel="Reset Price"
+                  onAction={() => setMaxPrice(100000)}
+                />
+              ) : (
+                trains.map((tr) => (
+                  <article
+                    key={tr.id}
+                    className="flex flex-col justify-between gap-5 rounded-lg border border-ink/14 bg-cream p-6 transition-colors hover:border-forest/50 sm:flex-row sm:items-center"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <Badge variant="emerald" tone="light">
+                          Train #{tr.number}
+                        </Badge>
+                        <h3 className="font-serif text-xl font-medium text-ink">{tr.name}</h3>
+                      </div>
 
-                  <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
-                    <PriceDisplay
-                      amountInr={tr.priceInr}
-                      suffix="/ pax"
-                      className="font-display text-3xl font-bold text-gold"
-                    />
-                    <Button
-                      size="sm"
-                      onClick={() =>
-                        startDemoBooking({
-                          type: 'trains',
-                          name: `${tr.name} (${tr.number})`,
-                          price: tr.priceInr,
-                          route: `${tr.from} → ${tr.to}`,
-                          date: dateParam,
-                        })
-                      }
-                    >
-                      Book Rail Demo
-                    </Button>
-                  </div>
-                </div>
+                      <div className="flex flex-wrap items-center gap-3 text-sm text-ink">
+                        <span className="font-mono font-semibold tabular-nums">
+                          {tr.departureTime}
+                        </span>
+                        <span className="text-stone">{tr.from}</span>
+                        <span className="inline-flex items-center gap-1.5 rounded-sm bg-paper px-2 py-0.5 font-mono text-[10px] text-stone tabular-nums">
+                          <Clock className="h-3 w-3 text-brass-dark" aria-hidden="true" />
+                          {tr.durationLabel}
+                        </span>
+                        <span className="font-mono font-semibold tabular-nums">
+                          {tr.arrivalTime}
+                        </span>
+                        <span className="text-stone">{tr.to}</span>
+                      </div>
+
+                      <div className="flex flex-wrap gap-1.5">
+                        {tr.classes.map((cls) => (
+                          <span
+                            key={cls}
+                            className="rounded-sm border border-ink/15 bg-paper px-2.5 py-1 font-mono text-[11px] font-medium text-ink"
+                          >
+                            {cls}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-4 border-t border-ink/10 pt-4 sm:flex-col sm:items-end sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
+                      <PriceDisplay
+                        amountInr={tr.priceInr}
+                        suffix="/ pax"
+                        className="font-mono text-2xl font-semibold text-ink"
+                      />
+                      <Button
+                        size="sm"
+                        onClick={() =>
+                          startDemoBooking({
+                            type: 'trains',
+                            name: `${tr.name} (${tr.number})`,
+                            price: tr.priceInr,
+                            route: `${tr.from} → ${tr.to}`,
+                            date: dateParam,
+                          })
+                        }
+                      >
+                        {meta.ctaLabel}
+                      </Button>
+                    </div>
+                  </article>
+                ))
               ))}
 
-            {/* Buses */}
+            {/* BUSES — Road corridor operator row */}
             {activeTab === 'buses' &&
-              buses.map((b) => (
-                <div
-                  key={b.id}
-                  className="flex flex-col justify-between gap-5 rounded-3xl border border-ivory/10 bg-cinema-card p-6 sm:flex-row sm:items-center hover:border-gold/45 transition-colors"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2.5">
-                      <Badge variant="gold">{b.operator}</Badge>
-                      <StarRating rating={b.rating} />
+              (buses.length === 0 ? (
+                <EmptyState
+                  icon={<Bus className="h-6 w-6" />}
+                  title={meta.emptyTitle}
+                  description={meta.emptyDesc}
+                  actionLabel="Reset Price"
+                  onAction={() => setMaxPrice(100000)}
+                />
+              ) : (
+                buses.map((b) => (
+                  <article
+                    key={b.id}
+                    className="flex flex-col justify-between gap-5 rounded-lg border border-ink/14 bg-cream p-6 transition-colors hover:border-terracotta/55 sm:flex-row sm:items-center"
+                  >
+                    <div className="space-y-2.5">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <Badge variant="coral" tone="light">
+                          {b.operator}
+                        </Badge>
+                        <StarRating rating={b.rating} tone="light" />
+                      </div>
+                      <h3 className="font-serif text-xl font-medium text-ink">{b.busType}</h3>
+                      <p className="text-sm text-ink/85 tabular-nums">
+                        <strong>{b.departureTime}</strong> {b.from} →{' '}
+                        <strong>{b.arrivalTime}</strong> {b.to} ·{' '}
+                        <span className="font-mono text-xs text-stone">{b.durationLabel}</span>
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {b.amenities.map((am) => (
+                          <span
+                            key={am}
+                            className="rounded-sm border border-ink/12 bg-paper px-2.5 py-0.5 text-[11px] text-stone"
+                          >
+                            {am}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    <h3 className="font-display text-xl uppercase text-ivory">{b.busType}</h3>
-                    <p className="text-sm text-slate-mist">
-                      {b.from} ({b.departureTime}) → {b.to} ({b.arrivalTime}) • {b.durationLabel}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {b.amenities.map((am) => (
-                        <span
-                          key={am}
-                          className="rounded-full border border-ivory/15 bg-midnight px-2.5 py-0.5 text-[11px] text-muted-grey"
-                        >
-                          {am}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
 
-                  <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
-                    <PriceDisplay
-                      amountInr={b.priceInr}
-                      suffix="/ seat"
-                      className="font-display text-3xl font-bold text-gold"
-                    />
-                    <Button
-                      size="sm"
-                      onClick={() =>
-                        startDemoBooking({
-                          type: 'buses',
-                          name: `${b.operator} — ${b.busType}`,
-                          price: b.priceInr,
-                          route: `${b.from} → ${b.to}`,
-                          date: dateParam,
-                        })
-                      }
-                    >
-                      Select Seats (Demo)
-                    </Button>
-                  </div>
-                </div>
+                    <div className="flex items-center justify-between gap-4 border-t border-ink/10 pt-4 sm:flex-col sm:items-end sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
+                      <PriceDisplay
+                        amountInr={b.priceInr}
+                        suffix="/ seat"
+                        className="font-mono text-2xl font-semibold text-ink"
+                      />
+                      <Button
+                        size="sm"
+                        onClick={() =>
+                          startDemoBooking({
+                            type: 'buses',
+                            name: `${b.operator} — ${b.busType}`,
+                            price: b.priceInr,
+                            route: `${b.from} → ${b.to}`,
+                            date: dateParam,
+                          })
+                        }
+                      >
+                        {meta.ctaLabel}
+                      </Button>
+                    </div>
+                  </article>
+                ))
               ))}
 
-            {/* Cruises */}
+            {/* CRUISES — Ocean voyage & port itinerary */}
             {activeTab === 'cruises' &&
               (cruises.length === 0 ? (
                 <EmptyState
-                  icon={<Anchor className="h-7 w-7" />}
-                  title="No sample cruises match"
-                  description="Increase max price or reset destination filter to see all sample sailings."
+                  icon={<Anchor className="h-6 w-6" />}
+                  title={meta.emptyTitle}
+                  description={meta.emptyDesc}
                   actionLabel="Reset Filters"
                   onAction={() => setMaxPrice(100000)}
                 />
               ) : (
                 cruises.map((c) => (
-                  <div
+                  <article
                     key={c.id}
-                    className="grid grid-cols-1 overflow-hidden rounded-3xl border border-ivory/10 bg-cinema-card sm:grid-cols-12 hover:border-gold/45 transition-colors"
+                    className="grid grid-cols-1 overflow-hidden rounded-lg border border-ink/14 bg-cream transition-colors hover:border-teal/55 sm:grid-cols-12"
                   >
-                    <div className="sm:col-span-4 min-h-[200px]">
-                      <SafeImage src={c.image} alt={c.shipName} className="h-full w-full object-cover" />
+                    <div className="min-h-[200px] sm:col-span-4">
+                      <SafeImage
+                        src={c.image}
+                        alt={c.shipName}
+                        className="h-full w-full object-cover"
+                      />
                     </div>
                     <div className="flex flex-col justify-between p-6 sm:col-span-8">
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <Badge variant="gold">{c.cruiseLine}</Badge>
-                          <StarRating rating={c.rating} />
+                          <Badge variant="ocean" tone="light">
+                            {c.cruiseLine}
+                          </Badge>
+                          <StarRating rating={c.rating} tone="light" />
                         </div>
-                        <h3 className="mt-2 font-display text-2xl uppercase text-ivory">
+                        <h3 className="mt-2 font-serif text-2xl font-medium text-ink">
                           {c.itineraryTitle}
                         </h3>
-                        <p className="mt-1 text-xs text-slate-mist">
-                          Ship: <strong className="text-ivory">{c.shipName}</strong> • {c.durationLabel} •{' '}
-                          {c.cabinType}
+                        <p className="mt-1 text-xs text-stone">
+                          Vessel: <strong className="text-ink">{c.shipName}</strong> ·{' '}
+                          {c.durationLabel} · {c.cabinType}
                         </p>
-                        <p className="mt-2 text-xs text-muted-grey">
-                          Ports: {c.portsOfCall.join(' → ')}
-                        </p>
+                        <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px]">
+                          <span className="font-mono uppercase tracking-wider text-teal">
+                            Ports:
+                          </span>
+                          {c.portsOfCall.map((port, idx) => (
+                            <span key={port} className="inline-flex items-center gap-1.5 text-ink/85">
+                              <span>{port}</span>
+                              {idx < c.portsOfCall.length - 1 && (
+                                <span className="text-stone">→</span>
+                              )}
+                            </span>
+                          ))}
+                        </div>
                       </div>
 
-                      <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-ivory/10 pt-4">
+                      <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-ink/10 pt-4">
                         <PriceDisplay
                           amountInr={c.priceInr}
                           suffix="/ guest"
-                          className="font-display text-3xl font-bold text-gold"
+                          className="font-mono text-2xl font-semibold text-ink"
                         />
                         <Button
                           onClick={() =>
@@ -610,11 +764,11 @@ export const SearchResults: React.FC = () => {
                             })
                           }
                         >
-                          Book Cruise Demo
+                          {meta.ctaLabel}
                         </Button>
                       </div>
                     </div>
-                  </div>
+                  </article>
                 ))
               ))}
           </div>
@@ -623,16 +777,21 @@ export const SearchResults: React.FC = () => {
 
       {/* Mobile Filters Drawer */}
       {mobileFilterOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end lg:hidden" role="dialog" aria-modal="true" aria-label="Search filters">
-          <div className="fixed inset-0 bg-black/75" onClick={() => setMobileFilterOpen(false)} />
-          <div className="relative z-10 h-full w-80 max-w-[90vw] overflow-y-auto bg-midnight p-5">
+        <div
+          className="fixed inset-0 z-50 flex justify-end lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search filters"
+        >
+          <div className="fixed inset-0 bg-ink/55" onClick={() => setMobileFilterOpen(false)} />
+          <div className="relative z-10 h-full w-80 max-w-[90vw] overflow-y-auto bg-paper p-5">
             <div className="mb-4 flex items-center justify-between">
-              <span className="font-display text-lg uppercase text-ivory">Refine Results</span>
+              <span className="font-serif text-lg font-medium text-ink">Refine Results</span>
               <button
                 type="button"
                 aria-label="Close filter drawer"
                 onClick={() => setMobileFilterOpen(false)}
-                className="rounded-full p-2 text-muted-grey hover:text-ivory"
+                className="rounded-md p-2 text-stone hover:text-ink"
               >
                 <X className="h-5 w-5" />
               </button>

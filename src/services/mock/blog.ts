@@ -6,7 +6,7 @@ export const INITIAL_BLOG_ARTICLES: BlogArticle[] = [
     slug: 'slow-travel-guide-kerala-backwaters-munnar',
     title: 'The Art of Slow Travel Across Kerala’s Backwaters & Tea Hills',
     category: 'Domestic Escapes',
-    author: 'SAES Editorial Desk (Sample)',
+    author: 'Zolo Editorial Desk (Sample)',
     publishedAt: '2026-10-12',
     readTime: '5 min read',
     coverImage:
@@ -27,7 +27,7 @@ export const INITIAL_BLOG_ARTICLES: BlogArticle[] = [
     slug: 'first-time-switzerland-scenic-rail-pass-india',
     title: 'First-Timer’s Guide to Swiss Scenic Trains from India',
     category: 'International Guides',
-    author: 'SAES Europe Desk (Sample)',
+    author: 'Zolo Europe Desk (Sample)',
     publishedAt: '2026-09-28',
     readTime: '6 min read',
     coverImage:
@@ -47,7 +47,7 @@ export const INITIAL_BLOG_ARTICLES: BlogArticle[] = [
     slug: 'bali-beyond-beaches-ubud-nusa-penida',
     title: 'Bali Beyond Beaches: Ubud Sanctuaries & Nusa Penida Cliffs',
     category: 'Honeymoon & Luxury',
-    author: 'SAES Island Specialists (Sample)',
+    author: 'Zolo Island Specialists (Sample)',
     publishedAt: '2026-09-05',
     readTime: '4 min read',
     coverImage:
@@ -67,7 +67,7 @@ export const INITIAL_BLOG_ARTICLES: BlogArticle[] = [
     slug: 'visa-forex-checklist-indian-international-travellers',
     title: 'Smart Visa & Forex Checklist for Indian International Travellers',
     category: 'Travel Tips',
-    author: 'SAES Advisory (Sample)',
+    author: 'Zolo Advisory (Sample)',
     publishedAt: '2026-08-19',
     readTime: '5 min read',
     coverImage:

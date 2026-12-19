@@ -59,7 +59,7 @@ export const INITIAL_PACKAGES: TravelPackage[] = [
         day: 1,
         title: 'Arrival in Kochi & Fort Kochi Heritage',
         destination: 'Kochi',
-        description: 'Meet your SAES host at Cochin Airport and settle into a heritage Fort Kochi boutique property.',
+        description: 'Meet your Zolo host at Cochin Airport and settle into a heritage Fort Kochi boutique property.',
         activities: ['Chinese fishing nets sunset walk', 'Jew Town & Dutch Palace stroll'],
         meals: ['Welcome Refreshment'],
         accommodation: 'Fort Kochi Boutique Heritage Hotel',
@@ -346,7 +346,7 @@ export const INITIAL_PACKAGES: TravelPackage[] = [
     tags: ['Europe', 'Alps', 'Scenic Rail', 'Luxury'],
     inclusions: ['7 nights hotel stays with breakfast', 'Swiss Travel Pass', 'Jungfraujoch & Titlis tickets'],
     exclusions: ['International airfare', 'Schengen visa fees', 'Lunches & dinners'],
-    importantNotes: ['Schengen visa assistance available via SAES Visa Desk.'],
+    importantNotes: ['Schengen visa assistance available via Zolo Visa Desk.'],
     itinerary: [
       {
         day: 1,
@@ -715,7 +715,7 @@ export const INITIAL_PACKAGES: TravelPackage[] = [
     highlights: [
       'Half-day conference hall with full AV & coffee breaks',
       'Private Sentosa gala networking dinner',
-      'Dedicated SAES onsite MICE director',
+      'Dedicated Zolo onsite MICE director',
     ],
     accommodation: '5★ Business District Hotel',
     transportation: 'Executive Coaches',
@@ -858,7 +858,7 @@ export const INITIAL_PACKAGES: TravelPackage[] = [
       'https://images.unsplash.com/photo-1469521669194-babb45599def?auto=format&fit=crop&w=1200&q=80',
     gallery: [],
     overview:
-      'Craft every transfer, boutique stay, culinary tour, and private excursion from scratch with a dedicated SAES journey designer.',
+      'Craft every transfer, boutique stay, culinary tour, and private excursion from scratch with a dedicated Zolo journey designer.',
     highlights: [
       '100% custom pace, dates & hotel tier',
       'Private chauffeur, rail & helicopter add-ons',

@@ -35,7 +35,7 @@ export const Tabs: React.FC<{
               : 'bg-cream text-ink/80 border border-ink/14 hover:border-ink/35 hover:text-ink'
             : active
               ? 'bg-ivory text-ink border border-ivory'
-              : 'bg-midnight/70 text-slate-mist border border-ivory/14 hover:border-ivory/35 hover:text-ivory';
+              : 'bg-midnight/70 text-ivory/80 border border-ivory/14 hover:border-ivory/35 hover:text-ivory';
 
         const underlineClass =
           tone === 'light'
@@ -44,7 +44,7 @@ export const Tabs: React.FC<{
               : 'text-stone hover:text-ink'
             : active
               ? 'text-ivory'
-              : 'text-slate-mist hover:text-ivory';
+              : 'text-ivory/75 hover:text-ivory';
 
         return (
           <button
@@ -70,7 +70,7 @@ export const Tabs: React.FC<{
                       : 'bg-ink/15 text-ink'
                     : tone === 'light'
                       ? 'bg-ink/6 text-stone'
-                      : 'bg-ivory/10 text-slate-mist'
+                      : 'bg-ivory/10 text-ivory/75'
                 }`}
               >
                 {tab.count}
@@ -113,7 +113,7 @@ export const Accordion: React.FC<{
 
   const containerCls =
     theme === 'light'
-      ? 'border border-ink/14 bg-cream text-ink'
+      ? 'border border-hairline bg-white text-ink shadow-[0_2px_10px_-6px_rgba(15,23,42,0.05)] hover:border-gold/60'
       : 'border border-ivory/12 bg-midnight/80 text-ivory';
 
   return (
@@ -133,7 +133,7 @@ export const Accordion: React.FC<{
                 {item.subtitle && (
                   <div
                     className={`mt-1 text-xs ${
-                      theme === 'light' ? 'text-stone' : 'text-slate-mist'
+                      theme === 'light' ? 'text-stone' : 'text-ivory/75'
                     }`}
                   >
                     {item.subtitle}
@@ -159,8 +159,8 @@ export const Accordion: React.FC<{
                   <div
                     className={`border-t px-5 py-4 text-sm leading-relaxed ${
                       theme === 'light'
-                        ? 'border-ink/10 text-ink/80'
-                        : 'border-ivory/10 text-slate-mist'
+                        ? 'border-hairline text-ink-secondary'
+                        : 'border-ivory/10 text-ivory/80'
                     }`}
                   >
                     {item.content}

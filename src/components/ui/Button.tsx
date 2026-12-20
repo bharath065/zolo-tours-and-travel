@@ -22,24 +22,24 @@ function getVariantClasses(
 ): string {
   switch (variant) {
     case 'primary':
-      // Deep terracotta passes WCAG AA (5.1:1) with #FAF8F2 text on both light and dark surfaces.
-      return 'bg-terracotta-dark text-cream font-medium hover:bg-[#8B4D33] border border-terracotta-dark/90 shadow-sm';
+      // Deep terracotta passes WCAG AA (5.1:1) with white text on both light and dark surfaces.
+      return 'bg-terracotta-dark text-white font-medium hover:bg-[#8B4D33] border border-terracotta-dark/90 shadow-sm hover:shadow-editorial';
     case 'ink':
-      return 'bg-ink text-paper font-medium hover:bg-forest border border-ink shadow-sm';
+      return 'bg-ink text-white font-medium hover:bg-midnight/90 border border-ink shadow-sm hover:shadow-editorial';
     case 'secondary':
       return tone === 'light'
-        ? 'bg-cream text-ink border border-ink/15 hover:border-ink/40 hover:bg-paper font-medium'
+        ? 'bg-white text-ink border border-hairline hover:border-gold hover:bg-surface font-medium shadow-sm'
         : 'bg-cinema-card text-ivory border border-ivory/18 hover:border-brass-light/60 hover:bg-forest font-medium';
     case 'outline':
       return tone === 'light'
-        ? 'bg-transparent text-ink border border-ink/25 hover:border-ink hover:bg-ink/5 font-medium'
+        ? 'bg-transparent text-ink border border-hairline hover:border-gold hover:bg-surface font-medium'
         : 'bg-transparent text-ivory border border-ivory/35 hover:border-ivory hover:bg-ivory/10 font-medium';
     case 'ghost':
       return tone === 'light'
-        ? 'bg-transparent text-ink/80 hover:text-ink hover:bg-ink/5 font-medium'
+        ? 'bg-transparent text-ink-secondary hover:text-ink hover:bg-surface-muted font-medium'
         : 'bg-transparent text-ivory/85 hover:text-ivory hover:bg-ivory/10 font-medium';
     case 'danger':
-      return 'bg-[#8F2D2D] text-cream hover:bg-[#762424] border border-[#8F2D2D] font-medium';
+      return 'bg-[#B91C1C] text-white hover:bg-[#991B1B] border border-[#B91C1C] font-medium';
   }
 }
 
@@ -65,7 +65,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         type={type}
         disabled={disabled || loading}
-        className={`inline-flex items-center justify-center rounded-md tracking-[0.01em] transition-[background-color,border-color,color,transform] duration-150 ease-out-editorial active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${getVariantClasses(variant, tone)} ${SIZE_CLASSES[size]} ${className}`}
+        className={`inline-flex items-center justify-center rounded-md tracking-[0.01em] transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out-editorial hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 ${getVariantClasses(variant, tone)} ${SIZE_CLASSES[size]} ${className}`}
         {...rest}
       >
         {loading ? (

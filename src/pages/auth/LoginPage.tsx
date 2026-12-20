@@ -73,13 +73,13 @@ export const LoginPage: React.FC = () => {
   };
 
   const inputCls =
-    'w-full rounded-md border border-ink/16 bg-paper/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-stone/70 focus:border-terracotta-dark focus:bg-cream focus:outline-none';
+    'w-full rounded-md border border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-stone/70 transition-colors focus:border-gold-dark focus:bg-white focus:outline-none';
 
   return (
-    <div className="flex min-h-[calc(100svh-68px)] items-center justify-center bg-paper px-4 pb-16 pt-28 text-ink">
+    <div className="flex min-h-[calc(100svh-68px)] items-center justify-center bg-surface px-4 pb-16 pt-28 text-ink">
       <SEO title="Customer Demo Login" path="/auth/login" />
 
-      <div className="w-full max-w-md rounded-lg border border-ink/14 bg-cream p-7 shadow-editorial sm:p-9">
+      <div className="w-full max-w-md rounded-xl border border-hairline bg-white p-7 shadow-editorial-lg sm:p-9">
         <div className="text-center">
           <Link to="/" className="inline-block leading-none">
             <span className="block font-serif text-2xl font-medium tracking-[0.14em] text-ink">
@@ -100,7 +100,7 @@ export const LoginPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-1.5 rounded-md border border-ink/12 bg-paper p-1">
+        <div className="mt-6 grid grid-cols-2 gap-1.5 rounded-md border border-hairline bg-surface-muted p-1">
           <button
             type="button"
             onClick={() => setMode('email')}

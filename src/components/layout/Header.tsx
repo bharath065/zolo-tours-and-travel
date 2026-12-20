@@ -109,7 +109,7 @@ export const Header: React.FC = () => {
     : '/auth/login';
 
   const headerClasses = isLightHeader
-    ? 'bg-cream/95 text-ink border-b border-ink/12 backdrop-blur-md'
+    ? 'bg-white/95 text-ink border-b border-hairline backdrop-blur-md shadow-[0_2px_16px_-8px_rgba(15,23,42,0.08)]'
     : 'bg-gradient-to-b from-obsidian/75 via-obsidian/35 to-transparent text-ivory border-b border-ivory/10';
 
   const navLinkClass = (isActive: boolean) =>
@@ -124,7 +124,7 @@ export const Header: React.FC = () => {
     }`;
 
   const controlSurface = isLightHeader
-    ? 'border-ink/15 bg-paper/70 text-ink hover:border-ink/35'
+    ? 'border-hairline bg-surface text-ink hover:border-gold/70 hover:bg-surface-muted'
     : 'border-ivory/22 bg-obsidian/45 text-ivory hover:border-ivory/50';
 
   return (
@@ -209,12 +209,12 @@ export const Header: React.FC = () => {
                   <div className="absolute left-0 top-full pt-2">
                     <div
                       role="menu"
-                      className="w-56 rounded-lg border border-ink/14 bg-cream p-1.5 text-ink shadow-editorial-lg"
+                      className="w-56 rounded-lg border border-hairline bg-white p-1.5 text-ink shadow-editorial-lg"
                     >
                       <Link
                         to={group.to}
                         role="menuitem"
-                        className="mb-1 block border-b border-ink/10 px-3 py-2 text-[11px] font-mono uppercase tracking-[0.12em] text-terracotta-dark hover:bg-paper"
+                        className="mb-1 block border-b border-hairline px-3 py-2 text-[11px] font-mono uppercase tracking-[0.12em] text-terracotta-dark hover:bg-surface"
                       >
                         All {group.label} →
                       </Link>
@@ -223,7 +223,7 @@ export const Header: React.FC = () => {
                           key={item.to}
                           to={item.to}
                           role="menuitem"
-                          className="block rounded-md px-3 py-2 text-[13px] text-ink/85 transition-colors hover:bg-paper hover:text-ink"
+                          className="block rounded-md px-3 py-2 text-[13px] text-ink-secondary transition-colors hover:bg-surface-muted hover:text-ink"
                         >
                           {item.label}
                         </Link>
@@ -275,7 +275,7 @@ export const Header: React.FC = () => {
               <div className="absolute right-0 top-full pt-2">
                 <div
                   role="menu"
-                  className="w-48 rounded-lg border border-ink/14 bg-cream p-1.5 text-ink shadow-editorial-lg"
+                  className="w-48 rounded-lg border border-hairline bg-white p-1.5 text-ink shadow-editorial-lg"
                 >
                   {ABOUT_DROPDOWN.map((item) => (
                     <Link

@@ -90,7 +90,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="flex w-full items-center gap-2 rounded-md border border-ink/16 bg-paper/55 py-2.5 pl-3 pr-8 text-left text-sm font-medium text-ink transition-colors hover:border-ink/35 focus:border-terracotta-dark focus:bg-cream focus:outline-none"
+          className="flex w-full items-center gap-2 rounded-md border border-hairline bg-surface py-2.5 pl-3 pr-8 text-left text-sm font-medium text-ink transition-colors hover:border-gold focus:border-gold-dark focus:bg-white focus:outline-none"
         >
           <CalendarIcon className="h-4 w-4 shrink-0 text-brass-dark" aria-hidden="true" />
           <span className={`truncate tabular-nums ${value ? 'text-ink' : 'font-normal text-stone/75'}`}>
@@ -110,7 +110,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
       </div>
 
       {open && (
-        <div className="absolute left-0 top-full z-40 mt-1.5 w-[288px] rounded-lg border border-ink/15 bg-cream p-4 text-ink shadow-editorial-lg">
+        <div className="absolute left-0 top-full z-40 mt-1.5 w-[288px] rounded-lg border border-hairline bg-white p-4 text-ink shadow-editorial-lg">
           <div className="mb-3 flex items-center justify-between">
             <button
               type="button"

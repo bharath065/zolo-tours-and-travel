@@ -531,6 +531,8 @@ export const InteractiveGlobe: React.FC = () => {
         ringMat: THREE.MeshBasicMaterial;
         localPos: THREE.Vector3;
         dest: Destination;
+        targetDotScale: number;
+        targetRingOpacity: number;
       }
     >();
     const routeLines = new Map<
@@ -539,6 +541,7 @@ export const InteractiveGlobe: React.FC = () => {
         line: THREE.Line;
         mat: THREE.LineBasicMaterial;
         curve: THREE.CatmullRomCurve3;
+        targetOpacity: number;
       }
     >();
     const activeRouteDotGeo = new THREE.SphereGeometry(0.015, 10, 10);
@@ -592,17 +595,17 @@ export const InteractiveGlobe: React.FC = () => {
       markerVisuals.forEach((vis, slug) => {
         const isActive = slug === activeSlug;
         const isHovered = slug === hovered;
-        vis.dotMat.color.setHex(isActive ? 0xe08660 : isHovered ? 0xd9bf86 : 0xf2efe7);
-        vis.ringMat.color.setHex(isActive ? 0xe08660 : 0xc7ae7d);
-        vis.ringMat.opacity = isActive ? 0.95 : isHovered ? 0.85 : 0.42;
-        vis.dot.scale.setScalar(isActive ? 1.38 : isHovered ? 1.2 : 1);
+        vis.dotMat.color.setHex(isActive ? 0xe6b64f : isHovered ? 0xf0ca73 : 0xf8fafc);
+        vis.ringMat.color.setHex(isActive ? 0xe6b64f : 0xd4a13a);
+        vis.targetRingOpacity = isActive ? 0.95 : isHovered ? 0.85 : 0.4;
+        vis.targetDotScale = isActive ? 1.4 : isHovered ? 1.22 : 1;
       });
 
       routeLines.forEach((entry, slug) => {
         const isActive = slug === activeSlug;
         const isHovered = slug === hovered;
-        entry.mat.color.setHex(isActive ? 0xe08660 : 0xc7ae7d);
-        entry.mat.opacity = isActive ? 0.9 : isHovered ? 0.55 : 0.16;
+        entry.mat.color.setHex(isActive ? 0xe6b64f : 0xd4a13a);
+        entry.targetOpacity = isActive ? 0.92 : isHovered ? 0.58 : 0.16;
       });
     };
     updateVisualEmphasisRef.current = updateVisualEmphasis;
@@ -669,7 +672,16 @@ export const InteractiveGlobe: React.FC = () => {
         hitTargets.push(hit);
 
         disposableMaterials.push(dotMat, ringMat, hitMat);
-        markerVisuals.set(dest.slug, { dot, ring, dotMat, ringMat, localPos: pos, dest });
+        markerVisuals.set(dest.slug, {
+          dot,
+          ring,
+          dotMat,
+          ringMat,
+          localPos: pos,
+          dest,
+          targetDotScale: isInitial ? 1.4 : 1,
+          targetRingOpacity: isInitial ? 0.95 : 0.4,
+        });
 
         // Curved great-circle route arc from Chennai to destination
         const { points, curve } = buildGreatCirclePoints(
@@ -680,15 +692,20 @@ export const InteractiveGlobe: React.FC = () => {
         );
         const arcGeo = new THREE.BufferGeometry().setFromPoints(points);
         const arcMat = new THREE.LineBasicMaterial({
-          color: isInitial ? 0xe08660 : 0xc7ae7d,
+          color: isInitial ? 0xe6b64f : 0xd4a13a,
           transparent: true,
-          opacity: isInitial ? 0.9 : 0.16,
+          opacity: isInitial ? 0.92 : 0.16,
         });
         const line = new THREE.Line(arcGeo, arcMat);
         overlayGroup.add(line);
         disposableGeometries.push(arcGeo);
         disposableMaterials.push(arcMat);
-        routeLines.set(dest.slug, { line, mat: arcMat, curve });
+        routeLines.set(dest.slug, {
+          line,
+          mat: arcMat,
+          curve,
+          targetOpacity: isInitial ? 0.92 : 0.16,
+        });
       });
 
       updateVisualEmphasis(activeSlugRef.current, hoveredSlugRef.current);
@@ -748,6 +765,8 @@ export const InteractiveGlobe: React.FC = () => {
     let pointerDownPos = { x: 0, y: 0 };
     let prevPointer = { x: 0, y: 0 };
     let lastPinchDist: number | null = null;
+    let dragVelX = 0;
+    let dragVelY = 0;
     const raycaster = new THREE.Raycaster();
     const pointerNdc = new THREE.Vector2();
     const qDeltaY = new THREE.Quaternion();
@@ -834,6 +853,9 @@ export const InteractiveGlobe: React.FC = () => {
         const dx = e.clientX - prevPointer.x;
         const dy = e.clientY - prevPointer.y;
         applyDragDelta(dx, dy);
+        // Smooth velocity capture for physical inertia release
+        dragVelX = dragVelX * 0.4 + dx * 0.6;
+        dragVelY = dragVelY * 0.4 + dy * 0.6;
         prevPointer = { x: e.clientX, y: e.clientY };
         idleUntilRef.current = performance.now() + IDLE_RESUME_MS;
         return;
@@ -896,6 +918,9 @@ export const InteractiveGlobe: React.FC = () => {
     const clock = new THREE.Clock();
     const spinQuat = new THREE.Quaternion();
     const projVec = new THREE.Vector3();
+    let elapsed = 0;
+    let autoRotateBlend = 1;
+    let routeDotProgress = 0;
 
     const updateProjectedLabel = () => {
       const slugToShow = hoveredSlugRef.current || activeSlugRef.current;
@@ -937,13 +962,17 @@ export const InteractiveGlobe: React.FC = () => {
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
       if (!isVisibleRef.current || !isDocVisibleRef.current) return;
 
-      const elapsed = clock.getElapsedTime();
+      elapsed += dt;
       const now = performance.now();
       const tr = transitionRef.current;
 
       if (tr) {
+        dragVelX = 0;
+        dragVelY = 0;
+        autoRotateBlend = 0;
         const p = Math.min(1, (now - tr.startTime) / tr.duration);
 
         // Camera zoom curve: pull out -> hold wide Earth view -> ease back in
@@ -978,6 +1007,14 @@ export const InteractiveGlobe: React.FC = () => {
           idleUntilRef.current = now + IDLE_RESUME_MS;
         }
       } else {
+        // Apply smooth drag inertia decay after releasing pointer
+        if (!isDragging && (Math.abs(dragVelX) > 0.02 || Math.abs(dragVelY) > 0.02)) {
+          const decay = Math.exp(-dt * 5.2);
+          dragVelX *= decay;
+          dragVelY *= decay;
+          applyDragDelta(dragVelX * dt * 60, dragVelY * dt * 60);
+        }
+
         const shouldAutoRotate =
           !manualPausedRef.current &&
           !isHoveredCanvasRef.current &&
@@ -985,37 +1022,65 @@ export const InteractiveGlobe: React.FC = () => {
           !reducedMotionRef.current &&
           now > idleUntilRef.current;
 
-        if (shouldAutoRotate) {
-          spinQuat.setFromAxisAngle(axisY, 0.00115);
+        // Smoothly ramp auto-rotation back in after user interaction
+        autoRotateBlend = THREE.MathUtils.damp(
+          autoRotateBlend,
+          shouldAutoRotate ? 1 : 0,
+          shouldAutoRotate ? 1.8 : 6.0,
+          dt,
+        );
+
+        if (autoRotateBlend > 0.002) {
+          spinQuat.setFromAxisAngle(axisY, 0.082 * dt * autoRotateBlend);
           globeGroup.quaternion.premultiply(spinQuat).normalize();
         }
 
+        // Frame-rate-independent zoom damping
         const targetZ = BASE_CAMERA_Z / zoomRef.current;
-        camera.position.z += (targetZ - camera.position.z) * 0.1;
+        camera.position.z = THREE.MathUtils.damp(camera.position.z, targetZ, 7.5, dt);
       }
 
-      // Subtle pulse on active or transitioning marker ring
+      // Smoothly damp marker scale/opacity and subtle active pulse
       markerVisuals.forEach((vis, slug) => {
         const isActive = slug === activeSlugRef.current;
         const isPulsing =
           pulseSlugRef.current &&
           pulseSlugRef.current.slug === slug &&
           now < pulseSlugRef.current.until;
-        if (isPulsing) {
-          vis.ring.scale.setScalar(1.22 + Math.sin(elapsed * 14) * 0.28);
-        } else if (isActive && !reducedMotionRef.current) {
-          vis.ring.scale.setScalar(1.12 + Math.sin(elapsed * 3.0) * 0.14);
-        } else {
-          vis.ring.scale.setScalar(1);
-        }
+
+        const nextDotScale = THREE.MathUtils.damp(vis.dot.scale.x, vis.targetDotScale, 9, dt);
+        vis.dot.scale.setScalar(nextDotScale);
+        vis.ringMat.opacity = THREE.MathUtils.damp(
+          vis.ringMat.opacity,
+          vis.targetRingOpacity,
+          8,
+          dt,
+        );
+
+        const targetRingScale = isPulsing
+          ? 1.24 + Math.sin(elapsed * 12) * 0.26
+          : isActive && !reducedMotionRef.current
+            ? 1.12 + Math.sin(elapsed * 2.8) * 0.14
+            : 1;
+        vis.ring.scale.setScalar(THREE.MathUtils.damp(vis.ring.scale.x, targetRingScale, 8, dt));
       });
 
-      // Animate a subtle directional cue dot along the active Chennai -> selected route arc
+      // Smoothly damp route arc opacities
+      routeLines.forEach((entry) => {
+        entry.mat.opacity = THREE.MathUtils.damp(entry.mat.opacity, entry.targetOpacity, 7, dt);
+      });
+
+      // Delta-time directional flight indicator along active Chennai -> selected route arc
       const activeRoute = routeLines.get(activeSlugRef.current);
       if (activeRoute && !reducedMotionRef.current) {
         activeRouteDot.visible = true;
-        const t = (elapsed * 0.22) % 1;
-        activeRouteDot.position.copy(activeRoute.curve.getPoint(t));
+        routeDotProgress = (routeDotProgress + dt * 0.2) % 1;
+        // Soft ease near endpoints so indicator takes off and lands naturally
+        const eased =
+          routeDotProgress < 0.5
+            ? 2 * routeDotProgress * routeDotProgress
+            : 1 - Math.pow(-2 * routeDotProgress + 2, 2) / 2;
+        activeRouteDot.position.copy(activeRoute.curve.getPoint(eased));
       } else {
         activeRouteDot.visible = false;
       }
@@ -1078,7 +1143,7 @@ export const InteractiveGlobe: React.FC = () => {
 
       {/* Left: NASA Earth 3D Model Canvas & Accessible Destination Controls */}
       <div className="lg:col-span-7">
-        <div className="relative h-[380px] w-full overflow-hidden rounded-[2rem] border border-ivory/14 bg-[radial-gradient(circle_at_50%_42%,#132736_0%,#0B161E_62%,#080F14_100%)] shadow-editorial-lg sm:h-[490px] lg:h-[520px]">
+        <div className="relative h-[380px] w-full overflow-hidden rounded-[2rem] border border-hairline bg-[radial-gradient(circle_at_50%_42%,#132736_0%,#0B161E_62%,#080F14_100%)] shadow-editorial-lg sm:h-[490px] lg:h-[520px]">
           {webglSupported && loadState !== 'error' ? (
             <>
               <div
@@ -1111,7 +1176,7 @@ export const InteractiveGlobe: React.FC = () => {
                     <Globe2 className="h-6 w-6 animate-pulse text-brass-light" />
                   </div>
                   <p className="mt-4 font-serif text-xl text-ivory">Loading NASA Earth 3D Model</p>
-                  <p className="mt-1 font-mono text-[11px] text-slate-mist tabular-nums">
+                  <p className="mt-1 font-mono text-[11px] text-ivory/75 tabular-nums">
                     {loadProgress > 0 ? `${loadProgress}% · ` : ''}
                     {NASA_MODEL_SIZE_MB.toFixed(2)} MB glTF asset
                   </p>
@@ -1126,7 +1191,7 @@ export const InteractiveGlobe: React.FC = () => {
             </>
           ) : (
             <div className="flex h-full flex-col items-center justify-center p-8 text-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full border border-brass/40 bg-forest/40 text-brass-light">
+              <div className="flex h-20 w-20 items-center justify-center rounded-full border border-brass/40 bg-obsidian/70 text-brass-light">
                 {loadState === 'error' ? (
                   <AlertTriangle className="h-9 w-9" />
                 ) : (
@@ -1136,7 +1201,7 @@ export const InteractiveGlobe: React.FC = () => {
               <p className="mt-5 font-serif text-2xl text-ivory">
                 {loadState === 'error' ? 'NASA Earth 3D Model Unavailable' : 'WebGL Not Supported'}
               </p>
-              <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-mist">
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-ivory/75">
                 {loadError ||
                   'Your browser could not start WebGL for the interactive NASA Earth 3D model. All destinations remain fully accessible using the selector below.'}
               </p>
@@ -1158,7 +1223,7 @@ export const InteractiveGlobe: React.FC = () => {
           </div>
 
           {/* Bottom-right coordinates readout */}
-          <div className="pointer-events-none absolute bottom-4 right-4 z-10 hidden rounded-sm border border-ivory/14 bg-obsidian/72 px-2.5 py-1 font-mono text-[10px] text-slate-mist tabular-nums backdrop-blur-sm sm:block">
+          <div className="pointer-events-none absolute bottom-4 right-4 z-10 hidden rounded-sm border border-ivory/14 bg-obsidian/72 px-2.5 py-1 font-mono text-[10px] text-ivory/75 tabular-nums backdrop-blur-sm sm:block">
             {Math.abs(selectedDest.coordinates[0]).toFixed(2)}°
             {selectedDest.coordinates[0] >= 0 ? 'N' : 'S'} ·{' '}
             {Math.abs(selectedDest.coordinates[1]).toFixed(2)}°
@@ -1220,7 +1285,7 @@ export const InteractiveGlobe: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="relative flex-1 min-w-[200px] max-w-xs">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-mist"
+                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-stone"
                 aria-hidden="true"
               />
               <input
@@ -1229,10 +1294,10 @@ export const InteractiveGlobe: React.FC = () => {
                 onChange={(e) => setSearchTerm(e.target.value)}
                 aria-label="Filter globe destinations"
                 placeholder="Filter destinations..."
-                className="w-full rounded-full border border-ivory/16 bg-midnight py-1.5 pl-8 pr-3 text-xs text-ivory placeholder:text-muted-grey focus:border-brass-light focus:outline-none"
+                className="w-full rounded-full border border-hairline bg-white py-1.5 pl-8 pr-3 text-xs text-ink placeholder:text-stone transition-colors focus:border-gold-dark focus:outline-none"
               />
             </div>
-            <p className="text-[11px] text-muted-grey">
+            <p className="text-[11px] text-stone">
               Drag to rotate · Scroll / pinch to zoom · Click markers or select below
             </p>
           </div>
@@ -1250,10 +1315,10 @@ export const InteractiveGlobe: React.FC = () => {
                   type="button"
                   aria-pressed={active}
                   onClick={() => focusDestination(dest)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ${
                     active
-                      ? 'border border-terracotta-dark bg-terracotta-dark text-cream'
-                      : 'border border-ivory/16 bg-midnight text-slate-mist hover:border-ivory/40 hover:text-ivory'
+                      ? 'border border-terracotta-dark bg-terracotta-dark text-white shadow-sm'
+                      : 'border border-hairline bg-white text-ink-secondary hover:border-gold hover:bg-surface hover:text-ink'
                   }`}
                 >
                   <MapPin className="h-3 w-3 opacity-80" aria-hidden="true" />
@@ -1264,13 +1329,13 @@ export const InteractiveGlobe: React.FC = () => {
           </div>
 
           {/* Required NASA source attribution */}
-          <p className="pt-1 text-[11px] leading-relaxed text-muted-grey">
+          <p className="pt-1 text-[11px] leading-relaxed text-stone">
             3D Earth model credit:{' '}
             <a
               href="https://solarsystem.nasa.gov/resources/2393/earth-3d-model/"
               target="_blank"
               rel="noreferrer"
-              className="text-slate-mist underline underline-offset-2 hover:text-ivory"
+              className="text-ink-secondary underline underline-offset-2 transition-colors hover:text-ink"
             >
               NASA Solar System Exploration — Earth 3D Model (Resource 2393)
             </a>
@@ -1281,14 +1346,14 @@ export const InteractiveGlobe: React.FC = () => {
 
       {/* Right: Synchronized Destination Dossier */}
       <div className="lg:col-span-5">
-        <div className="overflow-hidden rounded-lg border border-ivory/14 bg-midnight">
+        <div className="overflow-hidden rounded-xl border border-hairline bg-white shadow-editorial">
           <div className="relative aspect-[16/10] w-full overflow-hidden">
             <SafeImage
               src={selectedDest.heroImage}
               alt={`${selectedDest.name}, ${selectedDest.country}`}
               className="h-full w-full object-cover transition-transform duration-700 ease-out-editorial hover:scale-[1.03]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/25 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/20 to-transparent" />
             <div className="absolute left-5 top-5">
               <Badge variant="gold" tone="dark">
                 {selectedDest.continent}
@@ -1305,20 +1370,20 @@ export const InteractiveGlobe: React.FC = () => {
           </div>
 
           <div className="space-y-5 p-6">
-            <p className="text-sm leading-relaxed text-slate-mist">{selectedDest.description}</p>
+            <p className="text-sm leading-relaxed text-ink-secondary">{selectedDest.description}</p>
 
-            <dl className="grid grid-cols-2 gap-4 border-y border-ivory/12 py-4 text-xs">
+            <dl className="grid grid-cols-2 gap-4 border-y border-hairline py-4 text-xs">
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted-grey">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
                   Best Season
                 </dt>
-                <dd className="mt-1 font-medium text-ivory">{selectedDest.bestTime}</dd>
+                <dd className="mt-1 font-medium text-ink">{selectedDest.bestTime}</dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-muted-grey">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
                   Sample Tours
                 </dt>
-                <dd className="mt-1 font-mono font-medium text-brass-light tabular-nums">
+                <dd className="mt-1 font-mono font-medium text-gold-deep tabular-nums">
                   {selectedDest.packageCount} itineraries
                 </dd>
               </div>
@@ -1335,7 +1400,7 @@ export const InteractiveGlobe: React.FC = () => {
                 </Button>
               </Link>
               <Link to={`/enquiry?destination=${encodeURIComponent(selectedDest.name)}`}>
-                <Button variant="outline" tone="dark" icon={<Compass className="h-4 w-4" />}>
+                <Button variant="outline" tone="light" icon={<Compass className="h-4 w-4" />}>
                   Plan Trip
                 </Button>
               </Link>

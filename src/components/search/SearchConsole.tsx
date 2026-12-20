@@ -153,12 +153,12 @@ export const SearchConsole: React.FC<{ initialTab?: SearchServiceType }> = ({
   };
 
   return (
-    <div className="rounded-lg border border-ink/15 bg-cream p-4 text-ink shadow-editorial-lg sm:p-6">
+    <div className="rounded-xl border border-hairline bg-white p-4 text-ink shadow-editorial-lg sm:p-6">
       {/* Service Tabs */}
       <div
         role="tablist"
         aria-label="Travel service search tabs"
-        className="flex items-center gap-1 overflow-x-auto border-b border-ink/12 pb-3 no-scrollbar"
+        className="flex items-center gap-1 overflow-x-auto border-b border-hairline pb-3 no-scrollbar"
       >
         {tabs.map((tab) => {
           const active = tab.id === activeTab;
@@ -171,8 +171,8 @@ export const SearchConsole: React.FC<{ initialTab?: SearchServiceType }> = ({
               onClick={() => setActiveTab(tab.id)}
               className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-medium tracking-[0.02em] transition-colors ${
                 active
-                  ? 'bg-ink text-paper'
-                  : 'text-stone hover:bg-paper hover:text-ink'
+                  ? 'bg-ink text-white shadow-sm'
+                  : 'text-ink-secondary hover:bg-surface-muted hover:text-ink'
               }`}
             >
               {tab.icon}

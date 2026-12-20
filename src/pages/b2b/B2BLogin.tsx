@@ -30,13 +30,13 @@ export const B2BLogin: React.FC = () => {
   };
 
   const inputCls =
-    'w-full rounded-md border border-ink/16 bg-paper/60 px-3.5 py-2.5 text-sm text-ink focus:border-teal focus:bg-cream focus:outline-none';
+    'w-full rounded-md border border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink transition-colors focus:border-gold-dark focus:bg-white focus:outline-none';
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#172A2E] px-4 py-16 text-ink">
+    <div className="flex min-h-screen items-center justify-center bg-surface px-4 py-16 text-ink">
       <SEO title="B2B Travel Agent Portal Login" path="/b2b/login" />
 
-      <div className="w-full max-w-md rounded-lg border border-ivory/15 bg-cream p-8 shadow-editorial-lg">
+      <div className="w-full max-w-md rounded-lg border border-hairline bg-white p-8 shadow-editorial-lg">
         <div className="text-center">
           <Link to="/" className="inline-block leading-none">
             <span className="block font-serif text-2xl font-medium tracking-[0.14em] text-ink">

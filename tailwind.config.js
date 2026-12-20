@@ -4,41 +4,44 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Editorial Zolo tours & travels palette
-        paper: '#F2EFE7',
-        cream: '#FAF8F2',
-        ink: '#172521',
+        // Semantic white theme design system tokens
+        paper: '#FFFFFF',
+        cream: '#FFFFFF',
+        surface: '#F8FAFC',
+        'surface-muted': '#F1F5F9',
+        ink: '#1E293B',
+        'ink-secondary': '#475569',
         forest: '#263E36',
         teal: '#315B60',
         terracotta: {
           DEFAULT: '#B66E50',
           dark: '#9E5A3E',
-          soft: '#F0E1D8',
+          soft: '#FBF3EC',
         },
         brass: {
-          DEFAULT: '#A58A58',
-          light: '#C7AE7D',
-          dark: '#745B32',
+          DEFAULT: '#E6B64F',
+          light: '#F0CA73',
+          dark: '#9A6F18',
         },
-        stone: '#5C645D',
-        hairline: 'rgba(23, 37, 33, 0.14)',
+        stone: '#64748B',
+        hairline: '#E2E8F0',
+        'border-subtle': '#E2E8F0',
 
-        // Legacy token aliases remapped to the Zolo editorial palette
-        // so all routes share one cohesive human-art-directed material system.
-        obsidian: '#14201C',
-        midnight: '#1B2A25',
+        // Inverse / photographic overlay tokens preserved for hero & imagery legibility
+        obsidian: '#0F172A',
+        midnight: '#1E293B',
         ocean: '#243934',
-        'cinema-card': '#1F302B',
+        'cinema-card': '#1E293B',
         'deep-teal': '#2A4B4E',
-        ivory: '#F2EFE7',
-        'soft-white': '#FAF8F2',
+        ivory: '#F8FAFC',
+        'soft-white': '#F8FAFC',
         gold: {
-          DEFAULT: '#C7AE7D',
-          dark: '#B29661',
-          deep: '#745B32',
+          DEFAULT: '#E6B64F',
+          dark: '#D4A13A',
+          deep: '#9A6F18',
         },
-        'muted-grey': '#9CA49B',
-        'slate-mist': '#C8CEC5',
+        'muted-grey': '#64748B',
+        'slate-mist': '#475569',
       },
       fontFamily: {
         serif: ['Fraunces', 'Georgia', 'serif'],
@@ -48,11 +51,11 @@ export default {
         mono: ['IBM Plex Mono', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        editorial: '0 12px 32px -12px rgba(23, 37, 33, 0.14)',
-        'editorial-lg': '0 24px 56px -20px rgba(23, 37, 33, 0.22)',
-        'gold-glow': '0 8px 24px -10px rgba(23, 37, 33, 0.28)',
-        cinema: '0 20px 44px -18px rgba(20, 32, 28, 0.42)',
-        'card-3d': '0 18px 36px -14px rgba(20, 32, 28, 0.45)',
+        editorial: '0 8px 24px -10px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04)',
+        'editorial-lg': '0 20px 44px -16px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.05)',
+        'gold-glow': '0 10px 26px -10px rgba(230, 182, 79, 0.35)',
+        cinema: '0 20px 44px -18px rgba(15, 23, 42, 0.25)',
+        'card-3d': '0 18px 36px -14px rgba(15, 23, 42, 0.28)',
       },
       transitionTimingFunction: {
         'out-editorial': 'cubic-bezier(0.23, 1, 0.32, 1)',

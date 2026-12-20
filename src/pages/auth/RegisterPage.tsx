@@ -55,14 +55,14 @@ export const RegisterPage: React.FC = () => {
   };
 
   const inputCls =
-    'w-full rounded-md border border-ink/16 bg-paper/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-stone/70 focus:border-terracotta-dark focus:bg-cream focus:outline-none';
-  const errCls = 'mt-1 text-xs text-[#8F2D2D]';
+    'w-full rounded-md border border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-stone/70 transition-colors focus:border-gold-dark focus:bg-white focus:outline-none';
+  const errCls = 'mt-1 text-xs text-red-700';
 
   return (
-    <div className="flex min-h-[calc(100svh-68px)] items-center justify-center bg-paper px-4 pb-16 pt-28 text-ink">
+    <div className="flex min-h-[calc(100svh-68px)] items-center justify-center bg-surface px-4 pb-16 pt-28 text-ink">
       <SEO title="Customer Demo Registration" path="/auth/register" />
 
-      <div className="w-full max-w-lg rounded-lg border border-ink/14 bg-cream p-7 shadow-editorial sm:p-9">
+      <div className="w-full max-w-lg rounded-xl border border-hairline bg-white p-7 shadow-editorial-lg sm:p-9">
         <div className="text-center">
           <Link to="/" className="inline-block leading-none">
             <span className="block font-serif text-2xl font-medium tracking-[0.14em] text-ink">

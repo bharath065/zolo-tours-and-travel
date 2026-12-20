@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import gsap from 'gsap';
 import { ChevronDown, Search, User, X } from 'lucide-react';
 import { useAuthStore } from '@/stores/auth';
 import { useUiStore } from '@/stores/ui';
+import { useSmoothScroll } from '@/components/motion/SmoothScrollProvider';
 import { CURRENCY_CONFIG } from '@/utils/currency';
 import type { CurrencyCode, LanguageCode } from '@/types';
 
@@ -32,6 +34,9 @@ export const MobileDrawer: React.FC = () => {
   } = useUiStore();
 
   const [expandPackages, setExpandPackages] = useState(false);
+  const drawerRef = useRef<HTMLElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const { stop, start } = useSmoothScroll();
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -39,12 +44,34 @@ export const MobileDrawer: React.FC = () => {
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
+    stop();
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileMenuOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mobileMenuOpen, setMobileMenuOpen]);
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ctx = gsap.context(() => {
+      if (!prefersReduced) {
+        if (backdropRef.current) {
+          gsap.fromTo(backdropRef.current, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'power2.out' });
+        }
+        if (drawerRef.current) {
+          gsap.fromTo(
+            drawerRef.current,
+            { x: 40, opacity: 0.92 },
+            { x: 0, opacity: 1, duration: 0.34, ease: 'power3.out', clearProps: 'transform' },
+          );
+        }
+      }
+    });
+
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      ctx.revert();
+      start();
+    };
+  }, [mobileMenuOpen, setMobileMenuOpen, stop, start]);
 
   if (!mobileMenuOpen) return null;
 
@@ -64,11 +91,16 @@ export const MobileDrawer: React.FC = () => {
       aria-label="Mobile navigation menu"
     >
       <div
-        className="fixed inset-0 bg-ink/55 backdrop-blur-sm"
+        ref={backdropRef}
+        className="fixed inset-0 bg-obsidian/40 backdrop-blur-sm"
         onClick={() => setMobileMenuOpen(false)}
       />
 
-      <aside className="relative z-10 flex h-full w-[310px] max-w-[90vw] flex-col overflow-y-auto border-l border-ink/15 bg-cream p-5 text-ink shadow-editorial-lg">
+      <aside
+        ref={drawerRef}
+        data-lenis-prevent
+        className="relative z-10 flex h-full w-[310px] max-w-[90vw] flex-col overflow-y-auto border-l border-hairline bg-white p-5 text-ink shadow-editorial-lg"
+      >
         <div className="flex items-center justify-between border-b border-ink/12 pb-4">
           <Link to="/" className="leading-none">
             <span className="block font-serif text-xl font-medium tracking-[0.14em] text-ink">

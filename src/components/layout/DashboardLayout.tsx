@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Bell,
   BookmarkCheck,
@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useAuthStore } from '@/stores/auth';
 import { Badge } from '@/components/ui/Badge';
+import { PageTransition } from '@/components/motion/PageTransition';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Overview', icon: <LayoutDashboard className="h-4 w-4" />, end: true },
@@ -26,6 +27,7 @@ const NAV_ITEMS = [
 
 export const DashboardLayout: React.FC = () => {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const { user, logout } = useAuthStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -37,13 +39,13 @@ export const DashboardLayout: React.FC = () => {
   };
 
   const SidebarContent = (
-    <div className="flex h-full flex-col justify-between border-r border-ivory/10 bg-obsidian p-5 text-ivory">
+    <div className="flex h-full flex-col justify-between border-r border-hairline bg-white p-5 text-ink">
       <div>
-        <Link to="/" className="block border-b border-ivory/12 px-2 pb-5 leading-none">
-          <span className="block font-serif text-xl font-medium tracking-[0.14em] text-ivory">
+        <Link to="/" className="block border-b border-hairline px-2 pb-5 leading-none">
+          <span className="block font-serif text-xl font-medium tracking-[0.14em] text-ink">
             ZOLO
           </span>
-          <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.16em] text-brass-light">
+          <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.16em] text-gold-deep">
             Traveller Account
           </span>
         </Link>
@@ -58,8 +60,8 @@ export const DashboardLayout: React.FC = () => {
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-md px-3.5 py-2.5 text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-terracotta-dark text-cream'
-                    : 'text-slate-mist hover:bg-ivory/10 hover:text-ivory'
+                    ? 'bg-gold/15 text-ink border border-gold/40'
+                    : 'text-ink-secondary hover:bg-surface-muted hover:text-ink border border-transparent'
                 }`
               }
             >
@@ -70,17 +72,17 @@ export const DashboardLayout: React.FC = () => {
         </nav>
       </div>
 
-      <div className="space-y-2.5 border-t border-ivory/12 pt-4">
+      <div className="space-y-2.5 border-t border-hairline pt-4">
         <Link
           to="/"
-          className="block rounded-md border border-ivory/18 px-3.5 py-2 text-center text-xs text-slate-mist transition-colors hover:border-ivory/45 hover:text-ivory"
+          className="block rounded-md border border-hairline bg-surface px-3.5 py-2 text-center text-xs font-medium text-ink-secondary transition-colors hover:border-gold hover:text-ink"
         >
           ← Back to Public Site
         </Link>
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center justify-center gap-2 rounded-md bg-[#4B2323]/75 px-3.5 py-2 text-xs font-medium text-[#F1BEBE] transition-colors hover:bg-[#5E2C2C]"
+          className="flex w-full items-center justify-center gap-2 rounded-md border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-medium text-red-700 transition-colors hover:bg-red-100"
         >
           <LogOut className="h-3.5 w-3.5" /> Sign Out (Demo)
         </button>
@@ -89,18 +91,18 @@ export const DashboardLayout: React.FC = () => {
   );
 
   return (
-    <div className="flex min-h-screen bg-paper text-ink">
+    <div className="flex min-h-screen bg-surface text-ink">
       <aside className="hidden w-[256px] shrink-0 lg:block">{SidebarContent}</aside>
 
       {sidebarOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="fixed inset-0 bg-ink/60" onClick={() => setSidebarOpen(false)} />
-          <aside className="relative z-10 w-[256px]">
+        <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true">
+          <div className="fixed inset-0 bg-obsidian/40 backdrop-blur-sm" onClick={() => setSidebarOpen(false)} />
+          <aside data-lenis-prevent className="relative z-10 w-[256px] bg-white shadow-editorial-lg">
             <button
               type="button"
               aria-label="Close sidebar"
               onClick={() => setSidebarOpen(false)}
-              className="absolute right-3 top-4 rounded-md p-1.5 text-ivory hover:bg-ivory/10"
+              className="absolute right-3 top-4 rounded-md p-1.5 text-stone hover:bg-surface-muted hover:text-ink"
             >
               <X className="h-4 w-4" />
             </button>
@@ -110,13 +112,13 @@ export const DashboardLayout: React.FC = () => {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-ink/12 bg-cream/95 px-4 backdrop-blur-md sm:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-hairline bg-white/95 px-4 backdrop-blur-md sm:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               aria-label="Open dashboard menu"
               onClick={() => setSidebarOpen(true)}
-              className="rounded-md border border-ink/15 p-2 text-ink lg:hidden"
+              className="rounded-md border border-hairline p-2 text-ink hover:bg-surface-muted lg:hidden"
             >
               <Menu className="h-4 w-4" />
             </button>
@@ -132,16 +134,18 @@ export const DashboardLayout: React.FC = () => {
             <Link
               to="/dashboard/bookings"
               aria-label="Notifications"
-              className="relative rounded-md border border-ink/12 p-2 text-stone hover:text-ink"
+              className="relative rounded-md border border-hairline bg-white p-2 text-stone transition-colors hover:border-gold hover:text-ink"
             >
               <Bell className="h-4 w-4" />
-              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-terracotta-dark" />
+              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-gold-dark" />
             </Link>
           </div>
         </header>
 
         <main className="flex-1 p-4 sm:p-8">
-          <Outlet />
+          <PageTransition routeKey={pathname}>
+            <Outlet />
+          </PageTransition>
         </main>
       </div>
     </div>

@@ -159,18 +159,18 @@ export const ForexPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="rounded-md border border-ink/14 bg-ink p-5 text-ivory">
-                <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-ivory/65">
+              <div className="rounded-lg border border-gold/45 bg-surface p-5 text-ink shadow-sm">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-stone">
                   Illustrative Converted Amount
                 </span>
-                <div className="mt-1.5 font-mono text-3xl font-semibold text-brass-light tabular-nums sm:text-4xl">
+                <div className="mt-1.5 font-mono text-3xl font-semibold text-gold-deep tabular-nums sm:text-4xl">
                   {convertedValue.toLocaleString('en-US', {
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2,
                   })}{' '}
                   {toCode}
                 </div>
-                <p className="mt-2 font-mono text-[11px] text-ivory/75 tabular-nums">
+                <p className="mt-2 font-mono text-[11px] text-ink-secondary tabular-nums">
                   1 {fromCode} ≈ {effectiveUnitRate.toFixed(4)} {toCode} (Illustrative demo rate)
                 </p>
               </div>
@@ -187,7 +187,7 @@ export const ForexPage: React.FC = () => {
           </div>
 
           {/* Quote Table */}
-          <div className="rounded-lg border border-ink/14 bg-cream p-6 sm:p-8 lg:col-span-7">
+          <div className="rounded-xl border border-hairline bg-white p-6 shadow-editorial sm:p-8 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="font-serif text-2xl font-medium text-ink">
                 Illustrative Exchange Table (INR)

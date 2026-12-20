@@ -1,13 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { Compass, X } from 'lucide-react';
 import { Button } from './Button';
+import { useSmoothScroll } from '@/components/motion/SmoothScrollProvider';
 
 export const LoadingScreen: React.FC<{ message?: string }> = ({
   message = 'Preparing your itinerary view...',
 }) => (
   <div className="flex min-h-[65vh] flex-col items-center justify-center bg-paper px-6 text-center text-ink">
-    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/20 bg-cream">
-      <Compass className="h-5 w-5 animate-spin text-brass-dark" style={{ animationDuration: '5s' }} />
+    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-hairline bg-surface shadow-sm">
+      <Compass className="h-5 w-5 animate-spin text-gold-dark" style={{ animationDuration: '4.5s' }} />
     </div>
     <p className="mt-5 font-serif text-lg tracking-tight text-ink">
       Zolo <span className="text-stone">tours &amp; travels</span>
@@ -27,7 +29,7 @@ export const EmptyState: React.FC<{
   <div
     className={`flex flex-col items-center justify-center rounded-lg border px-6 py-14 text-center ${
       tone === 'light'
-        ? 'border-ink/14 bg-cream text-ink'
+        ? 'border-hairline bg-white text-ink shadow-editorial'
         : 'border-ivory/14 bg-midnight text-ivory'
     }`}
   >
@@ -35,7 +37,7 @@ export const EmptyState: React.FC<{
       <div
         className={`mb-4 flex h-12 w-12 items-center justify-center rounded-md border ${
           tone === 'light'
-            ? 'border-ink/12 bg-paper text-brass-dark'
+            ? 'border-hairline bg-surface text-gold-deep'
             : 'border-ivory/15 bg-cinema-card text-brass-light'
         }`}
       >
@@ -43,7 +45,7 @@ export const EmptyState: React.FC<{
       </div>
     )}
     <h3 className="font-serif text-2xl font-medium tracking-tight">{title}</h3>
-    <p className={`mt-2 max-w-md text-sm ${tone === 'light' ? 'text-stone' : 'text-slate-mist'}`}>
+    <p className={`mt-2 max-w-md text-sm ${tone === 'light' ? 'text-stone' : 'text-ivory/75'}`}>
       {description}
     </p>
     {actionLabel && onAction && (
@@ -61,36 +63,65 @@ export const Modal: React.FC<{
   children: React.ReactNode;
   maxWidthClass?: string;
 }> = ({ open, onClose, title, children, maxWidthClass = 'max-w-xl' }) => {
+  const { stop, start } = useSmoothScroll();
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (!open) return;
+    stop();
     const handler = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
-  }, [open, onClose]);
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ctx = gsap.context(() => {
+      if (!prefersReduced) {
+        if (backdropRef.current) {
+          gsap.fromTo(backdropRef.current, { opacity: 0 }, { opacity: 1, duration: 0.22, ease: 'power2.out' });
+        }
+        if (dialogRef.current) {
+          gsap.fromTo(
+            dialogRef.current,
+            { opacity: 0, y: 14, scale: 0.985 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: 'power3.out', clearProps: 'transform' },
+          );
+        }
+      }
+    });
+
+    return () => {
+      window.removeEventListener('keydown', handler);
+      ctx.revert();
+      start();
+    };
+  }, [open, onClose, stop, start]);
 
   if (!open) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4 backdrop-blur-sm"
+      ref={backdropRef}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/45 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={title}
       onClick={onClose}
     >
       <div
-        className={`relative max-h-[90vh] w-full overflow-y-auto rounded-lg border border-ink/15 bg-cream p-6 text-ink shadow-editorial-lg ${maxWidthClass}`}
+        ref={dialogRef}
+        data-lenis-prevent
+        className={`relative max-h-[90vh] w-full overflow-y-auto rounded-xl border border-hairline bg-white p-6 text-ink shadow-editorial-lg ${maxWidthClass}`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-5 flex items-center justify-between gap-4 border-b border-ink/12 pb-3.5">
+        <div className="mb-5 flex items-center justify-between gap-4 border-b border-hairline pb-3.5">
           <h3 className="font-serif text-xl font-medium tracking-tight text-ink">{title}</h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-md p-2 text-stone transition-colors hover:bg-ink/5 hover:text-ink"
+            className="rounded-md p-2 text-stone transition-colors hover:bg-surface-muted hover:text-ink"
           >
             <X className="h-4 w-4" />
           </button>
@@ -109,13 +140,13 @@ export const SafeImage: React.FC<
   if (failed || !src) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-forest via-midnight to-obsidian p-4 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-surface-muted via-surface to-white p-4 text-center ${className}`}
         role="img"
         aria-label={alt || fallbackLabel || 'Destination visual'}
       >
-        <Compass className="h-7 w-7 text-brass-light/70" aria-hidden="true" />
+        <Compass className="h-7 w-7 text-gold-dark" aria-hidden="true" />
         {(fallbackLabel || alt) && (
-          <span className="mt-2 font-serif text-sm text-ivory/80">
+          <span className="mt-2 font-serif text-sm text-ink-secondary">
             {fallbackLabel || alt}
           </span>
         )}

@@ -26,7 +26,7 @@ export const PackageCard: React.FC<{
 
   return (
     <article
-      className={`group flex h-full flex-col overflow-hidden rounded-lg border border-ink/12 bg-cream transition-[border-color,box-shadow] duration-200 hover:border-ink/30 hover:shadow-editorial ${
+      className={`group card-hover-lift flex h-full flex-col overflow-hidden rounded-lg border border-hairline bg-white shadow-[0_2px_12px_-6px_rgba(15,23,42,0.06)] hover:border-gold/70 hover:shadow-editorial ${
         variant === 'feature' ? 'md:flex-row' : ''
       }`}
     >
@@ -36,7 +36,7 @@ export const PackageCard: React.FC<{
       >
         {/* Image Frame */}
         <div
-          className={`relative overflow-hidden bg-forest/15 ${
+          className={`relative overflow-hidden bg-surface-muted ${
             variant === 'feature'
               ? 'aspect-[16/10] w-full md:aspect-auto md:w-[54%]'
               : 'aspect-[4/3] w-full'
@@ -51,11 +51,11 @@ export const PackageCard: React.FC<{
 
           {/* Category + Trending Tags */}
           <div className="absolute left-3.5 top-3.5 flex flex-wrap gap-1.5">
-            <Badge variant="slate" tone="light" className="bg-cream/92 backdrop-blur-sm">
+            <Badge variant="slate" tone="light" className="bg-white/94 backdrop-blur-sm">
               {pkg.category}
             </Badge>
             {pkg.trending && (
-              <Badge variant="coral" tone="light" className="bg-cream/92 backdrop-blur-sm">
+              <Badge variant="coral" tone="light" className="bg-white/94 backdrop-blur-sm">
                 Trending
               </Badge>
             )}
@@ -116,7 +116,7 @@ export const PackageCard: React.FC<{
             </div>
           </div>
 
-          <div className="mt-5 flex items-end justify-between gap-3 border-t border-ink/10 pt-4">
+          <div className="mt-5 flex items-end justify-between gap-3 border-t border-hairline pt-4">
             <div>
               <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-stone">
                 From

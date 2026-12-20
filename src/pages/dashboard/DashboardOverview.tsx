@@ -82,27 +82,27 @@ export const DashboardOverview: React.FC = () => {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Upcoming Trip Card */}
-        <div className="rounded-3xl bg-obsidian p-6 text-ivory shadow-lg lg:col-span-7">
+        <div className="rounded-3xl border border-hairline bg-white p-6 text-ink shadow-editorial lg:col-span-7">
           <div className="flex items-center justify-between">
-            <Badge variant="gold">Featured Local Booking</Badge>
-            {nextTrip && <BookingStatusBadge status={nextTrip.status} tone="dark" />}
+            <Badge variant="gold" tone="light">Featured Local Booking</Badge>
+            {nextTrip && <BookingStatusBadge status={nextTrip.status} tone="light" />}
           </div>
 
           {nextTrip ? (
             <div className="mt-5">
-              <p className="font-mono text-xs text-gold">{nextTrip.reference}</p>
-              <h2 className="mt-1 font-display text-3xl uppercase text-ivory">
+              <p className="font-mono text-xs text-gold-deep">{nextTrip.reference}</p>
+              <h2 className="mt-1 font-display text-3xl uppercase text-ink">
                 {nextTrip.itemTitle}
               </h2>
-              <p className="mt-1 text-sm text-slate-mist">
+              <p className="mt-1 text-sm text-ink-secondary">
                 {nextTrip.route} • {formatReadableDate(nextTrip.travelDate)} •{' '}
                 {nextTrip.passengerCount} Traveller(s)
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-ivory/10 pt-4">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-4">
                 <div>
-                  <span className="block text-[10px] font-tech text-muted-grey">Demo Total</span>
-                  <span className="font-display text-2xl font-bold text-gold">
+                  <span className="block text-[10px] font-tech text-stone">Demo Total</span>
+                  <span className="font-display text-2xl font-bold text-ink">
                     {formatInrExact(nextTrip.totalPayableInr)}
                   </span>
                 </div>
@@ -114,7 +114,7 @@ export const DashboardOverview: React.FC = () => {
               </div>
             </div>
           ) : (
-            <p className="mt-6 text-sm text-muted-grey">No active bookings in local storage yet.</p>
+            <p className="mt-6 text-sm text-stone">No active bookings in local storage yet.</p>
           )}
         </div>
 

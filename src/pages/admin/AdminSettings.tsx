@@ -290,7 +290,7 @@ export const AdminSettings: React.FC = () => {
         title="Confirm JSON Backup Restore"
       >
         <div className="space-y-4 text-sm">
-          <p className="text-slate-mist">
+          <p className="text-ink-secondary">
             Restoring this backup will overwrite your current local packages, offers, blogs, users, and enquiries. Proceed?
           </p>
           <div className="flex gap-3">

@@ -19,13 +19,13 @@ const DARK_BADGE_CLASSES: Record<NonNullable<BadgeProps['variant']>, string> = {
 };
 
 const LIGHT_BADGE_CLASSES: Record<NonNullable<BadgeProps['variant']>, string> = {
-  gold: 'bg-[#EAE2CE] text-[#5F4B26] border border-[#A58A58]/40',
+  gold: 'bg-[#FDF6E3] text-[#7A5610] border border-[#E6B64F]/55',
   coral: 'bg-terracotta-soft text-[#7E432C] border border-terracotta/35',
-  emerald: 'bg-[#E1EDE6] text-[#1F4A36] border border-[#263E36]/20',
-  amber: 'bg-[#F2E9D5] text-[#6B4E1A] border border-[#A58A58]/35',
-  rose: 'bg-[#F3E1E0] text-[#7D2B2B] border border-[#9E4242]/30',
-  slate: 'bg-ink/5 text-ink/80 border border-ink/12',
-  ocean: 'bg-[#DFEAEB] text-[#224549] border border-teal/25',
+  emerald: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
+  amber: 'bg-amber-50 text-amber-800 border border-amber-200',
+  rose: 'bg-rose-50 text-rose-800 border border-rose-200',
+  slate: 'bg-surface-muted text-ink-secondary border border-hairline',
+  ocean: 'bg-sky-50 text-sky-900 border border-sky-200',
 };
 
 export const Badge: React.FC<BadgeProps> = ({

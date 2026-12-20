@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -93,11 +95,14 @@ const WHY_ZOLO_PILLARS = [
   },
 ];
 
+gsap.registerPlugin(ScrollTrigger);
+
 export const HomePage: React.FC = () => {
   const { t } = useTranslation();
   const packages = useCatalogStore((s) => s.packages);
   const offers = useCatalogStore((s) => s.offers);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
+  const pageRef = useRef<HTMLDivElement>(null);
 
   const featuredDestinations = MOCK_DESTINATIONS.filter((d) => d.featured).slice(0, 6);
   const trendingPackages = packages.filter((p) => p.trending).slice(0, 5);
@@ -105,8 +110,60 @@ export const HomePage: React.FC = () => {
   const activeOffer = offers.find((o) => o.active) || offers[0];
   const currentTestimonial = SAMPLE_TESTIMONIALS[testimonialIdx];
 
+  useLayoutEffect(() => {
+    const root = pageRef.current;
+    if (!root || typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      // Gentle scroll-linked parallax on photographic CTA backdrop
+      gsap.utils.toArray<HTMLElement>('[data-gsap-parallax]').forEach((img) => {
+        gsap.fromTo(
+          img,
+          { yPercent: -6, scale: 1.08 },
+          {
+            yPercent: 6,
+            scale: 1.08,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: img.parentElement || img,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.7,
+            },
+          },
+        );
+      });
+
+      // Restrained stagger reveals for card groups (independent from AnimatedSection headers)
+      gsap.utils.toArray<HTMLElement>('[data-gsap-stagger]').forEach((group) => {
+        const items = group.querySelectorAll<HTMLElement>('[data-gsap-item]');
+        if (!items.length) return;
+        gsap.fromTo(
+          items,
+          { opacity: 0, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.62,
+            stagger: 0.055,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: group,
+              start: 'top 86%',
+              once: true,
+            },
+          },
+        );
+      });
+    }, pageRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="bg-paper text-ink">
+    <div ref={pageRef} className="bg-paper text-ink">
       <SEO title="Zolo tours & travels — Curated Journeys from India to the World" path="/" />
 
       {/* 1. Full-Bleed Editorial Hero Slideshow */}
@@ -143,14 +200,15 @@ export const HomePage: React.FC = () => {
           </div>
         </AnimatedSection>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-12">
+        <div data-gsap-stagger className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-12">
           {featuredDestinations.map((dest, idx) => {
             const isLead = idx === 0 || idx === 3;
             return (
               <Link
                 key={dest.id}
+                data-gsap-item
                 to={`/destinations/${dest.slug}`}
-                className={`group relative overflow-hidden rounded-lg border border-ink/12 bg-obsidian ${
+                className={`group card-hover-lift relative overflow-hidden rounded-xl border border-hairline bg-obsidian shadow-editorial ${
                   isLead
                     ? 'h-[340px] md:col-span-6 lg:h-[420px]'
                     : 'h-[300px] md:col-span-3 lg:h-[420px]'
@@ -193,23 +251,23 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. Signature Interactive Earth Globe Portal (Dark Forest Band) */}
-      <section className="border-y border-ivory/12 bg-obsidian py-20 text-ivory lg:py-24">
+      {/* 4. Signature Interactive Earth Globe Portal (Crisp Light Surface Band) */}
+      <section className="border-y border-hairline bg-surface py-20 text-ink lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <AnimatedSection>
-            <div className="mb-10 flex flex-col justify-between gap-4 border-b border-ivory/12 pb-6 md:flex-row md:items-end">
+            <div className="mb-10 flex flex-col justify-between gap-4 border-b border-hairline pb-6 md:flex-row md:items-end">
               <div className="max-w-2xl">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brass-light">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-gold-deep">
                   02 · Earth Route Explorer
                 </p>
-                <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight text-ivory sm:text-5xl">
+                <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight text-ink sm:text-5xl">
                   {t('sections.worldYours')}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-slate-mist sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
                   {t('sections.worldSubtitle')}
                 </p>
               </div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-grey">
+              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-stone">
                 Select any location to rotate Earth
               </p>
             </div>
@@ -252,11 +310,11 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 6. Package Categories Index (All 12 routes, crisp typographic index) */}
-      <section className="border-y border-ink/12 bg-cream py-16 lg:py-20">
+      <section className="border-y border-hairline bg-surface py-16 lg:py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta-dark">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-gold-deep">
                 04 · Browse by Collection
               </p>
               <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-ink sm:text-4xl">
@@ -271,12 +329,16 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-ink/12 bg-ink/12 sm:grid-cols-3 lg:grid-cols-6">
+          <div
+            data-gsap-stagger
+            className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-hairline bg-hairline shadow-editorial sm:grid-cols-3 lg:grid-cols-6"
+          >
             {PACKAGE_CATEGORIES.map((cat, idx) => (
               <Link
                 key={cat.slug}
+                data-gsap-item
                 to={`/packages/${cat.slug}`}
-                className="group flex flex-col justify-between bg-cream p-5 transition-colors hover:bg-paper"
+                className="group flex flex-col justify-between bg-white p-5 transition-colors hover:bg-surface"
               >
                 <div className="flex items-start justify-between">
                   <span className="font-mono text-[10px] text-stone tabular-nums">
@@ -298,7 +360,7 @@ export const HomePage: React.FC = () => {
 
       {/* 7. Group Tour Feature */}
       <section className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-10">
-        <div className="overflow-hidden rounded-lg border border-ink/14 bg-cream">
+        <div className="overflow-hidden rounded-xl border border-hairline bg-white shadow-editorial">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="relative min-h-[280px] lg:col-span-6">
               <SafeImage
@@ -377,12 +439,13 @@ export const HomePage: React.FC = () => {
           </h2>
         </AnimatedSection>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+        <div data-gsap-stagger className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
           {EXPERIENCE_THEMES.map((exp, idx) => (
             <Link
               key={exp.title}
+              data-gsap-item
               to={exp.to}
-              className={`group relative overflow-hidden rounded-lg border border-ink/12 bg-obsidian ${
+              className={`group card-hover-lift relative overflow-hidden rounded-xl border border-hairline bg-obsidian shadow-editorial ${
                 idx === 0 ? 'min-h-[320px] lg:min-h-[420px]' : 'min-h-[200px]'
               } ${exp.span}`}
             >
@@ -407,11 +470,11 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 9. Why Choose Zolo — Editorial 6 Pillars (no invented counters) */}
-      <section className="border-y border-ink/12 bg-cream py-20">
+      <section className="border-y border-hairline bg-surface py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-col justify-between gap-6 border-b border-ink/12 pb-8 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-6 border-b border-hairline pb-8 md:flex-row md:items-end">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-terracotta-dark">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-gold-deep">
                 06 · Zolo Standard
               </p>
               <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight text-ink sm:text-5xl">
@@ -434,10 +497,10 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-gsap-stagger className="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {WHY_ZOLO_PILLARS.map((card, idx) => (
-              <div key={card.title} className="border-t border-ink/12 pt-5">
-                <div className="flex items-center justify-between text-terracotta-dark">
+              <div key={card.title} data-gsap-item className="border-t border-hairline pt-5">
+                <div className="flex items-center justify-between text-gold-deep">
                   {card.icon}
                   <span className="font-mono text-[10px] text-stone tabular-nums">
                     {String(idx + 1).padStart(2, '0')}
@@ -454,7 +517,7 @@ export const HomePage: React.FC = () => {
       {/* 10. Sample Testimonials & Offers Teaser */}
       <section className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="rounded-lg border border-ink/14 bg-cream p-7 sm:p-9 lg:col-span-7">
+          <div className="rounded-xl border border-hairline bg-white p-7 shadow-editorial sm:p-9 lg:col-span-7">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-terracotta-dark">
@@ -510,32 +573,32 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-lg border border-ivory/12 bg-forest p-7 text-ivory sm:p-9 lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-xl border border-gold/45 border-t-[3px] border-t-gold bg-surface p-7 text-ink shadow-editorial sm:p-9 lg:col-span-5">
             <div>
-              <Badge variant="gold" tone="dark">
+              <Badge variant="gold" tone="light">
                 <Tag className="h-3 w-3" /> Sample Campaign
               </Badge>
-              <h3 className="mt-4 font-serif text-3xl font-medium tracking-tight text-ivory">
+              <h3 className="mt-4 font-serif text-3xl font-medium tracking-tight text-ink">
                 {activeOffer?.title || 'Seasonal Travel Privileges'}
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-ivory/80">
+              <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
                 {activeOffer?.description}
               </p>
 
               {activeOffer && (
-                <div className="mt-6 rounded-md border border-ivory/18 bg-obsidian/55 p-4">
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-ivory/70">
+                <div className="mt-6 rounded-lg border border-gold/40 bg-white p-4 shadow-sm">
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-stone">
                     Demo Promo Code
                   </span>
                   <div className="mt-1.5 flex items-baseline justify-between gap-3">
-                    <span className="font-mono text-xl font-semibold tracking-widest text-brass-light">
+                    <span className="font-mono text-xl font-semibold tracking-widest text-gold-deep">
                       {activeOffer.code}
                     </span>
-                    <span className="text-xs font-medium text-[#BCE0CE]">
+                    <span className="text-xs font-medium text-emerald-700">
                       {activeOffer.discountLabel}
                     </span>
                   </div>
-                  <p className="mt-2 text-[11px] text-ivory/65 tabular-nums">
+                  <p className="mt-2 text-[11px] text-stone tabular-nums">
                     Valid until {formatReadableDate(activeOffer.validUntil)} (sample demo data)
                   </p>
                 </div>
@@ -554,11 +617,12 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 11. Final Editorial CTA */}
-      <section className="relative overflow-hidden border-t border-ivory/12 bg-obsidian py-24 text-ivory lg:py-28">
+      <section className="relative overflow-hidden border-t border-hairline bg-obsidian py-24 text-ivory lg:py-28">
         <SafeImage
+          data-gsap-parallax
           src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1920&q=80"
           alt="Mountain horizon at twilight"
-          className="absolute inset-0 h-full w-full object-cover opacity-35"
+          className="absolute inset-0 h-full w-full object-cover opacity-40 will-change-transform"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-obsidian/65" />
 

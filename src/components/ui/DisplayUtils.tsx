@@ -40,7 +40,7 @@ export const StarRating: React.FC<{
 
   const emptyClass = tone === 'light' ? 'text-ink/20' : 'text-ivory/25';
   const textClass = tone === 'light' ? 'text-ink' : 'text-ivory';
-  const mutedClass = tone === 'light' ? 'text-stone' : 'text-slate-mist';
+  const mutedClass = tone === 'light' ? 'text-stone' : 'text-ivory/75';
   const starActive = tone === 'light' ? 'fill-[#8F6D34] text-[#8F6D34]' : 'fill-brass-light text-brass-light';
 
   return (

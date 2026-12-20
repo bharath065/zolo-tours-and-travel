@@ -784,7 +784,7 @@ export const SearchResults: React.FC = () => {
           aria-label="Search filters"
         >
           <div className="fixed inset-0 bg-ink/55" onClick={() => setMobileFilterOpen(false)} />
-          <div className="relative z-10 h-full w-80 max-w-[90vw] overflow-y-auto bg-paper p-5">
+          <div data-lenis-prevent className="relative z-10 h-full w-80 max-w-[90vw] overflow-y-auto border-l border-hairline bg-white p-5 shadow-editorial-lg">
             <div className="mb-4 flex items-center justify-between">
               <span className="font-serif text-lg font-medium text-ink">Refine Results</span>
               <button

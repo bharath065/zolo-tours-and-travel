@@ -185,18 +185,18 @@ export const EnquiryForm: React.FC<{
   }
 
   const inputCls =
-    'w-full rounded-md border border-ink/16 bg-paper/60 px-3.5 py-2.5 text-sm text-ink placeholder:text-stone/70 focus:border-terracotta-dark focus:bg-cream focus:outline-none';
+    'w-full rounded-md border border-hairline bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-stone/70 transition-colors focus:border-gold-dark focus:bg-white focus:outline-none';
   const labelCls =
     'mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-stone';
-  const errCls = 'mt-1 text-xs text-[#8F2D2D]';
+  const errCls = 'mt-1 text-xs text-red-700';
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="space-y-6 rounded-lg border border-ink/14 bg-cream p-6 sm:p-8"
+      className="space-y-6 rounded-xl border border-hairline bg-white p-6 shadow-editorial sm:p-8"
     >
-      <div className="rounded-md border border-brass/40 bg-[#F2E9D5] px-4 py-2.5 text-xs text-[#5F4B26]">
+      <div className="rounded-md border border-gold/45 bg-amber-50/70 px-4 py-2.5 text-xs text-[#6B4E1A]">
         Frontend Demonstration Form — Submissions are stored locally in browser state; no real email or CRM lead is dispatched.
       </div>
 

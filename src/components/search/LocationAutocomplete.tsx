@@ -99,7 +99,7 @@ export const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           autoComplete="off"
-          className="w-full rounded-md border border-ink/16 bg-paper/55 py-2.5 pl-9 pr-8 text-sm font-medium text-ink placeholder:font-normal placeholder:text-stone/75 focus:border-terracotta-dark focus:bg-cream focus:outline-none"
+          className="w-full rounded-md border border-hairline bg-surface py-2.5 pl-9 pr-8 text-sm font-medium text-ink placeholder:font-normal placeholder:text-stone/75 transition-colors hover:border-gold focus:border-gold-dark focus:bg-white focus:outline-none"
         />
         {value && (
           <button
@@ -120,7 +120,8 @@ export const LocationAutocomplete: React.FC<LocationAutocompleteProps> = ({
         <ul
           id={listboxId}
           role="listbox"
-          className="absolute left-0 right-0 top-full z-40 mt-1.5 max-h-60 overflow-y-auto rounded-lg border border-ink/15 bg-cream p-1 shadow-editorial-lg"
+          data-lenis-prevent
+          className="absolute left-0 right-0 top-full z-40 mt-1.5 max-h-60 overflow-y-auto rounded-lg border border-hairline bg-white p-1 shadow-editorial-lg"
         >
           {suggestions.map((loc, idx) => (
             <li
